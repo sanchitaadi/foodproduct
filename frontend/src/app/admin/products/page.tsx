@@ -1,663 +1,1234 @@
 "use client";
 
-import React, { useState } from "react";
-import Link from "next/link";
-import { useAdminStore } from "@/lib/admin/adminStore";
-import { DemoProduct, PackSizeOption } from "@/lib/demo-catalog";
-import SafeImage from "@/components/common/SafeImage";
+import React, { useEffect, useMemo, useState } from "react";
 import {
-  Package,
+  Archive,
+  CheckCircle2,
+  ClipboardCheck,
+  Edit3,
+  PackagePlus,
   Plus,
   Search,
-  Filter,
-  Edit2,
   Trash2,
-  Copy,
-  Star,
-  Sparkles,
-  ShieldCheck,
-  Eye,
   X,
-  Check,
-  AlertCircle,
 } from "lucide-react";
+import { useAdminAuth } from "@/hooks/useAdminAuth";
+import { floofApi } from "@/lib/api";
+import { formatPricePaise } from "@/lib/formatters";
+import { FloofProductVisual } from "@/components/floof/FloofPackArtwork";
+import { useToast } from "@/hooks/useToast";
+import type { Product } from "@/types/floof";
+
+type ReviewTab = "all" | "published" | "draft" | "unpriced" | "compliance_pending" | "archived";
 
 export default function AdminProductsPage() {
-  const { products, addProduct, updateProduct, deleteProduct, duplicateProduct, togglePublish, toggleFeatured } =
-    useAdminStore();
+  const { token } = useAdminAuth();
+  const { addToast } = useToast();
 
+  const [products, setProducts] = useState<Product[]>([]);
+  const [categories, setCategories] = useState<Array<{ id: number; name: string; slug: string }>>([]);
+  const [loading, setLoading] = useState(true);
+  const [tab, setTab] = useState<ReviewTab>("all");
   const [search, setSearch] = useState("");
-  const [categoryFilter, setCategoryFilter] = useState("all");
-  const [editingProduct, setEditingProduct] = useState<DemoProduct | null>(null);
-  const [isAddModalOpen, setIsAddModalOpen] = useState(false);
 
-  // Form State for Add / Edit
-  const [formData, setFormData] = useState({
-    name: "",
-    slug: "",
-    subtitle: "",
-    description: "",
-    story: "",
-    categorySlug: "salty-obsessions",
-    categoryName: "Salty Obsessions",
-    categoryMood: "salty" as "sweet" | "salty" | "better-bites" | "liquid" | "chocolate" | "pantry",
-    basePrice: 249,
-    compareAtPrice: 299,
-    primaryImage: "/images/products/gourmet-sorghum-crisps.jpg",
-    ingredients: "Slow-popped sorghum, olive oil, sea salt, dried Italian summer truffle.",
-    allergens: "Made in a facility that also processes tree nuts.",
-    storage: "Store in a cool, dry pantry away from direct sunlight.",
-    shelfLife: "9 Months from packaging",
-    fssaiLicenseNumber: "10021011000428",
-    originState: "Karnataka, India",
-    hsnCode: "19059040",
-    isBestseller: false,
-    isFeatured: true,
-    isNew: true,
+  // Active modals
+  const [productModal, setProductModal] = useState<{
+    mode: "create" | "edit";
+    id?: number;
+    name: string;
+    plainName: string;
+    categoryId: number;
+    tagline: string;
+    descriptionText: string;
+    howToMakeTitle: string;
+    howStepsText: string;
+    howToMakeNote: string;
+    adultServingNote: string;
+    keyFactsSummary: string;
+    pairings: string;
+    allergenSummary: string;
+    nameStatus: "approved" | "proposed";
+    publishStatus: "published" | "draft" | "archived";
+    seasonalEdition: string;
+    isFeatured: boolean;
+    isBestseller: boolean;
+    isNewArrival: boolean;
+    isProductOfWeek: boolean;
+    packSizeLabel: string;
+    priceRupees: string;
+    mrpRupees: string;
+    initialStock: string;
+  } | null>(null);
+
+  const [variantsModalProduct, setVariantsModalProduct] = useState<Product | null>(null);
+  const [newVariantForm, setNewVariantForm] = useState({
+    title: "",
+    packSizeLabel: "",
+    weightGrams: "150",
+    priceRupees: "",
+    mrpRupees: "",
+    stockOnHand: "0",
+    isEditionVariant: false,
+    editionBadge: "",
+    editionDescription: "",
   });
 
-  const categories = [
-    { slug: "salty-obsessions", name: "Salty Obsessions", mood: "salty" },
-    { slug: "liquid-happiness", name: "Liquid Happiness", mood: "liquid" },
-    { slug: "chocolate-therapy", name: "Chocolate Therapy", mood: "chocolate" },
-    { slug: "better-bites", name: "Better Bites", mood: "better-bites" },
-    { slug: "pantry-essentials", name: "Pantry Essentials", mood: "pantry" },
-    { slug: "sweet-cravings", name: "Sweet Cravings", mood: "sweet" },
-  ];
-
-  const filteredProducts = products.filter((p) => {
-    const matchesSearch =
-      p.name.toLowerCase().includes(search.toLowerCase()) ||
-      p.subtitle.toLowerCase().includes(search.toLowerCase()) ||
-      p.packSizes.some((ps) => ps.sku.toLowerCase().includes(search.toLowerCase()));
-    const matchesCategory = categoryFilter === "all" || p.category.slug === categoryFilter;
-    return matchesSearch && matchesCategory;
+  const [complianceModalProduct, setComplianceModalProduct] = useState<Product | null>(null);
+  const [compState, setCompState] = useState({
+    ingredientsText: "",
+    allergenDeclaration: "",
+    ingStatus: "pending_final_label",
+    servingSize: "",
+    energyKcal: "",
+    proteinG: "",
+    carbohydrateG: "",
+    totalSugarsG: "",
+    addedSugarsG: "",
+    totalFatG: "",
+    sodiumMg: "",
+    nutStatus: "pending_final_label",
+    netQuantity: "",
+    mrpInclusiveTaxes: "",
+    unitSalePrice: "",
+    manufacturerName: "",
+    manufacturerAddress: "",
+    packerDetails: "",
+    consumerCareDetails: "",
+    countryOfOrigin: "India",
+    vegetarianSymbol: true,
+    fssaiLicenceNo: "",
+    fssaiLogoVerified: false,
+    labelStatus: "pending_final_label",
   });
 
-  const handleOpenAdd = () => {
-    setEditingProduct(null);
-    setFormData({
-      name: "",
-      slug: "",
-      subtitle: "",
-      description: "",
-      story: "",
-      categorySlug: "salty-obsessions",
-      categoryName: "Salty Obsessions",
-      categoryMood: "salty",
-      basePrice: 249,
-      compareAtPrice: 299,
-      primaryImage: "/images/products/gourmet-sorghum-crisps.jpg",
-      ingredients: "Slow-popped sorghum, olive oil, sea salt, dried Italian summer truffle.",
-      allergens: "Made in a facility that also processes tree nuts.",
-      storage: "Store in a cool, dry pantry away from direct sunlight.",
-      shelfLife: "9 Months from packaging",
-      fssaiLicenseNumber: "10021011000428",
-      originState: "Karnataka, India",
-      hsnCode: "19059040",
-      isBestseller: false,
-      isFeatured: true,
-      isNew: true,
-    });
-    setIsAddModalOpen(true);
+  const load = () => {
+    if (!token) return;
+    setLoading(true);
+    Promise.all([floofApi.adminProducts(token), floofApi.adminCategories(token)])
+      .then(([pRes, cRes]) => {
+        setProducts(pRes.products);
+        setCategories(cRes.categories);
+        setLoading(false);
+        if (variantsModalProduct) {
+          const updated = pRes.products.find((x) => x.id === variantsModalProduct.id) || null;
+          setVariantsModalProduct(updated);
+        }
+      })
+      .catch(() => setLoading(false));
   };
 
-  const handleOpenEdit = (p: DemoProduct) => {
-    setEditingProduct(p);
-    setFormData({
+  useEffect(() => {
+    load();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [token]);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setProductModal(null);
+        setVariantsModalProduct(null);
+        setComplianceModalProduct(null);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  const counts = useMemo(
+    () => ({
+      all: products.length,
+      published: products.filter((p) => p.publishStatus === "published").length,
+      draft: products.filter((p) => p.publishStatus === "draft").length,
+      unpriced: products.filter((p) => !p.pricing.isPriced).length,
+      compliance_pending: products.filter((p) => p.labelInfo.verificationStatus !== "verified")
+        .length,
+      archived: products.filter((p) => p.publishStatus === "archived").length,
+    }),
+    [products]
+  );
+
+  const visible = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return products.filter((p) => {
+      if (tab === "published" && p.publishStatus !== "published") return false;
+      if (tab === "draft" && p.publishStatus !== "draft") return false;
+      if (tab === "archived" && p.publishStatus !== "archived") return false;
+      if (tab === "unpriced" && p.pricing.isPriced) return false;
+      if (tab === "compliance_pending" && p.labelInfo.verificationStatus === "verified") return false;
+      if (q) {
+        const hay = `${p.name} ${p.plainName} ${p.category.name} ${p.skuPrefix}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }, [products, tab, search]);
+
+  const openEditModal = (p: Product) => {
+    setProductModal({
+      mode: "edit",
+      id: p.id,
       name: p.name,
-      slug: p.slug,
-      subtitle: p.subtitle,
-      description: p.description,
-      story: p.story || "",
-      categorySlug: p.category.slug,
-      categoryName: p.category.name,
-      categoryMood: p.category.mood,
-      basePrice: p.price,
-      compareAtPrice: p.compareAtPrice || p.price + 50,
-      primaryImage: p.images.primary,
-      ingredients: p.ingredients,
-      allergens: p.allergens,
-      storage: p.storage,
-      shelfLife: p.shelfLife,
-      fssaiLicenseNumber: p.fssaiLicenseNumber || "10021011000428",
-      originState: p.originState || "India",
-      hsnCode: p.hsnCode || "19059040",
-      isBestseller: p.isBestseller,
+      plainName: p.plainName,
+      categoryId: p.category.id,
+      tagline: p.tagline || "",
+      descriptionText: p.descriptionParagraphs.join("\n\n"),
+      howToMakeTitle: p.howToMakeTitle || "How to make",
+      howStepsText: p.howToMakeSteps.join("\n"),
+      howToMakeNote: p.howToMakeNote || "",
+      adultServingNote: p.adultServingNote || "",
+      keyFactsSummary: p.keyFactsSummary || "",
+      pairings: p.pairings || "",
+      allergenSummary: p.allergenSummary || "",
+      nameStatus: p.nameStatus,
+      publishStatus: p.publishStatus,
+      seasonalEdition: p.seasonalEdition || "",
       isFeatured: p.isFeatured,
-      isNew: p.isNew || false,
+      isBestseller: p.isBestseller,
+      isNewArrival: p.isNewArrival,
+      isProductOfWeek: p.isProductOfWeek,
+      packSizeLabel: p.variants[0]?.packSizeLabel || "",
+      priceRupees: "",
+      mrpRupees: "",
+      initialStock: "0",
     });
-    setIsAddModalOpen(true);
   };
 
-  const handleSaveProduct = (e: React.FormEvent) => {
+  const openComplianceModal = (p: Product) => {
+    setComplianceModalProduct(p);
+    setCompState({
+      ingredientsText: p.ingredients.ingredientsText || "",
+      allergenDeclaration: p.ingredients.allergenDeclaration || "",
+      ingStatus: p.ingredients.verificationStatus,
+      servingSize: p.nutrition.servingSize || "",
+      energyKcal: p.nutrition.energyKcal || "",
+      proteinG: p.nutrition.proteinG || "",
+      carbohydrateG: p.nutrition.carbohydrateG || "",
+      totalSugarsG: p.nutrition.totalSugarsG || "",
+      addedSugarsG: p.nutrition.addedSugarsG || "",
+      totalFatG: p.nutrition.totalFatG || "",
+      sodiumMg: p.nutrition.sodiumMg || "",
+      nutStatus: p.nutrition.verificationStatus,
+      netQuantity: p.labelInfo.netQuantity || "",
+      mrpInclusiveTaxes: p.labelInfo.mrpInclusiveTaxes || "",
+      unitSalePrice: p.labelInfo.unitSalePrice || "",
+      manufacturerName: p.labelInfo.manufacturerName || "",
+      manufacturerAddress: p.labelInfo.manufacturerAddress || "",
+      packerDetails: p.labelInfo.packerDetails || "",
+      consumerCareDetails: p.labelInfo.consumerCareDetails || "",
+      countryOfOrigin: p.labelInfo.countryOfOrigin || "India",
+      vegetarianSymbol: p.labelInfo.vegetarianSymbol,
+      fssaiLicenceNo: p.labelInfo.fssaiLicenceNo || "",
+      fssaiLogoVerified: p.labelInfo.fssaiLogoVerified,
+      labelStatus: p.labelInfo.verificationStatus,
+    });
+  };
+
+  const handleSaveProduct = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!token || !productModal) return;
+    const payload: Record<string, unknown> = {
+      name: productModal.name,
+      plainName: productModal.plainName,
+      categoryId: productModal.categoryId,
+      tagline: productModal.tagline,
+      descriptionParagraphs: productModal.descriptionText
+        .split(/\n\s*\n/)
+        .map((s) => s.trim())
+        .filter(Boolean),
+      howToMakeTitle: productModal.howToMakeTitle,
+      howToMakeSteps: productModal.howStepsText
+        .split("\n")
+        .map((s) => s.trim())
+        .filter(Boolean),
+      howToMakeNote: productModal.howToMakeNote || null,
+      adultServingNote: productModal.adultServingNote || null,
+      keyFactsSummary: productModal.keyFactsSummary || null,
+      pairings: productModal.pairings || null,
+      allergenSummary: productModal.allergenSummary || null,
+      nameStatus: productModal.nameStatus,
+      publishStatus: productModal.publishStatus,
+      seasonalEdition: productModal.seasonalEdition || null,
+      isFeatured: productModal.isFeatured,
+      isBestseller: productModal.isBestseller,
+      isNewArrival: productModal.isNewArrival,
+      isProductOfWeek: productModal.isProductOfWeek,
+    };
 
-    const selectedCategory = categories.find((c) => c.slug === formData.categorySlug) || categories[0];
-
-    const slug =
-      formData.slug.trim() ||
-      formData.name
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/(^-|-$)/g, "");
-
-    const packSizes: PackSizeOption[] = [
-      {
-        id: `pk-${Date.now()}-1`,
-        title: "Standard Pack",
-        packSize: "150 g",
-        netQuantity: "150 g",
-        weightGrams: 150,
-        price: Number(formData.basePrice),
-        compareAtPrice: Number(formData.compareAtPrice),
-        sku: `PP-${slug.slice(0, 3).toUpperCase()}-150`,
-        inStock: true,
-      },
-      {
-        id: `pk-${Date.now()}-2`,
-        title: "Trio Multi-Pack",
-        packSize: "3 x 150 g",
-        netQuantity: "450 g",
-        weightGrams: 450,
-        price: Number(formData.basePrice) * 3 - 50,
-        compareAtPrice: Number(formData.compareAtPrice) * 3,
-        sku: `PP-${slug.slice(0, 3).toUpperCase()}-450`,
-        inStock: true,
-      },
-    ];
-
-    if (editingProduct) {
-      updateProduct(editingProduct.id, {
-        name: formData.name,
-        slug,
-        subtitle: formData.subtitle,
-        description: formData.description,
-        story: formData.story,
-        price: Number(formData.basePrice),
-        compareAtPrice: Number(formData.compareAtPrice),
-        category: {
-          id: selectedCategory.slug,
-          name: selectedCategory.name,
-          slug: selectedCategory.slug,
-          mood: selectedCategory.mood as any,
-        },
-        images: {
-          ...editingProduct.images,
-          primary: formData.primaryImage,
-        },
-        ingredients: formData.ingredients,
-        allergens: formData.allergens,
-        storage: formData.storage,
-        shelfLife: formData.shelfLife,
-        fssaiLicenseNumber: formData.fssaiLicenseNumber,
-        originState: formData.originState,
-        hsnCode: formData.hsnCode,
-        isBestseller: formData.isBestseller,
-        isFeatured: formData.isFeatured,
-        isNew: formData.isNew,
-      });
-    } else {
-      addProduct({
-        name: formData.name,
-        slug,
-        subtitle: formData.subtitle,
-        description: formData.description,
-        story: formData.story,
-        price: Number(formData.basePrice),
-        compareAtPrice: Number(formData.compareAtPrice),
-        category: {
-          id: selectedCategory.slug,
-          name: selectedCategory.name,
-          slug: selectedCategory.slug,
-          mood: selectedCategory.mood as any,
-        },
-        packSizes,
-        images: {
-          primary: formData.primaryImage,
-          secondary: formData.primaryImage,
-          gallery: [formData.primaryImage],
-          ingredientPhoto: formData.primaryImage,
-        },
-        ingredients: formData.ingredients,
-        allergens: formData.allergens,
-        storage: formData.storage,
-        shelfLife: formData.shelfLife,
-        dietaryTags: ["Gluten-Free", "Vegetarian", "FSSAI Verified"],
-        nutrition: {
-          servingSize: "30g",
-          servingsPerContainer: 5,
-          energyKcal: 135,
-          proteinG: 2.8,
-          totalFatG: 4.5,
-          saturatedFatG: 0.8,
-          transFatG: 0,
-          carbsG: 21,
-          totalSugarsG: 1.2,
-          addedSugarsG: 0,
-          dietaryFiberG: 3.2,
-          sodiumMg: 140,
-          isSampleData: false,
-        },
-        isBestseller: formData.isBestseller,
-        isFeatured: formData.isFeatured,
-        isNew: formData.isNew,
-        fssaiLicenseNumber: formData.fssaiLicenseNumber,
-        originState: formData.originState,
-        hsnCode: formData.hsnCode,
-        gstRatePercent: 5.0,
-        tasteNotes: ["Crispy", "Savory", "Authentic"],
-        rating: 5,
-        reviewsCount: 1,
-      });
+    try {
+      if (productModal.mode === "create") {
+        payload.packSizeLabel = productModal.packSizeLabel || "150 g pouch";
+        payload.pricePaise = productModal.priceRupees
+          ? Math.round(Number(productModal.priceRupees) * 100)
+          : null;
+        payload.mrpPaise = productModal.mrpRupees
+          ? Math.round(Number(productModal.mrpRupees) * 100)
+          : null;
+        payload.initialStock = Number(productModal.initialStock || 0);
+        await floofApi.adminCreateProduct(payload, token);
+        addToast("Product created", productModal.name, "success");
+      } else if (productModal.id) {
+        await floofApi.adminUpdateProduct(productModal.id, payload, token);
+        addToast("Product updated", productModal.name, "success");
+      }
+      setProductModal(null);
+      load();
+    } catch (err) {
+      addToast("Save failed", err instanceof Error ? err.message : "Error", "warning");
     }
+  };
 
-    setIsAddModalOpen(false);
+  const handleSaveVariantPrice = async (
+    variantId: number,
+    priceRupees: string,
+    mrpRupees: string,
+    packSizeLabel: string
+  ) => {
+    if (!token) return;
+    try {
+      await floofApi.adminUpdateVariant(
+        variantId,
+        {
+          packSizeLabel,
+          pricePaise: priceRupees.trim() === "" ? null : Math.round(Number(priceRupees) * 100),
+          mrpPaise: mrpRupees.trim() === "" ? null : Math.round(Number(mrpRupees) * 100),
+        },
+        token
+      );
+      addToast("Variant pricing updated", packSizeLabel, "success");
+      load();
+    } catch (err) {
+      addToast("Variant error", err instanceof Error ? err.message : "Error", "warning");
+    }
+  };
+
+  const handleAddVariant = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!token || !variantsModalProduct) return;
+    try {
+      await floofApi.adminAddVariant(
+        variantsModalProduct.id,
+        {
+          title: newVariantForm.title,
+          packSizeLabel: newVariantForm.packSizeLabel || newVariantForm.title,
+          weightGrams: Number(newVariantForm.weightGrams || 0),
+          pricePaise: newVariantForm.priceRupees
+            ? Math.round(Number(newVariantForm.priceRupees) * 100)
+            : null,
+          mrpPaise: newVariantForm.mrpRupees
+            ? Math.round(Number(newVariantForm.mrpRupees) * 100)
+            : null,
+          stockOnHand: Number(newVariantForm.stockOnHand || 0),
+          isEditionVariant: newVariantForm.isEditionVariant,
+          editionBadge: newVariantForm.editionBadge || null,
+          editionDescription: newVariantForm.editionDescription || null,
+        },
+        token
+      );
+      addToast("Variant added", newVariantForm.title, "success");
+      setNewVariantForm({
+        title: "",
+        packSizeLabel: "",
+        weightGrams: "150",
+        priceRupees: "",
+        mrpRupees: "",
+        stockOnHand: "0",
+        isEditionVariant: false,
+        editionBadge: "",
+        editionDescription: "",
+      });
+      load();
+    } catch (err) {
+      addToast("Error adding variant", err instanceof Error ? err.message : "Error", "warning");
+    }
+  };
+
+  const handleSaveCompliance = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!token || !complianceModalProduct) return;
+    try {
+      await floofApi.adminUpdateCompliance(
+        complianceModalProduct.id,
+        {
+          ingredients: {
+            ingredientsText: compState.ingredientsText,
+            allergenDeclaration: compState.allergenDeclaration,
+            verificationStatus: compState.ingStatus,
+          },
+          nutrition: {
+            servingSize: compState.servingSize,
+            energyKcal: compState.energyKcal,
+            proteinG: compState.proteinG,
+            carbohydrateG: compState.carbohydrateG,
+            totalSugarsG: compState.totalSugarsG,
+            addedSugarsG: compState.addedSugarsG,
+            totalFatG: compState.totalFatG,
+            sodiumMg: compState.sodiumMg,
+            verificationStatus: compState.nutStatus,
+          },
+          labelInfo: {
+            netQuantity: compState.netQuantity,
+            mrpInclusiveTaxes: compState.mrpInclusiveTaxes,
+            unitSalePrice: compState.unitSalePrice,
+            manufacturerName: compState.manufacturerName,
+            manufacturerAddress: compState.manufacturerAddress,
+            packerDetails: compState.packerDetails,
+            consumerCareDetails: compState.consumerCareDetails,
+            countryOfOrigin: compState.countryOfOrigin,
+            vegetarianSymbol: compState.vegetarianSymbol,
+            fssaiLicenceNo: compState.fssaiLicenceNo,
+            fssaiLogoVerified: compState.fssaiLogoVerified,
+            verificationStatus: compState.labelStatus,
+          },
+        },
+        token
+      );
+      addToast("Legal label & compliance saved", complianceModalProduct.name, "success");
+      setComplianceModalProduct(null);
+      load();
+    } catch (err) {
+      addToast("Save failed", err instanceof Error ? err.message : "Error", "warning");
+    }
   };
 
   return (
-    <div className="space-y-6 font-sans">
-      {/* Header Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-800">
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold font-serif text-white tracking-wide">
-            Packaged Foods Product Catalog
+          <h1 className="font-display text-3xl text-floof-plum">
+            Products &amp; Catalogue Import Review
           </h1>
-          <p className="text-xs text-slate-400 font-mono mt-1">
-            Manage food SKUs, multi-pack variants, MRP, selling price, and FSSAI nutrition.
+          <p className="text-xs font-semibold text-floof-brown/75">
+            All 28 client products reconciled cleanly. Draft proposed names (Smoke Show, Dip Trip,
+            Slice Spice) &amp; unverified labels stay gated until approved.
           </p>
         </div>
 
         <button
-          onClick={handleOpenAdd}
-          className="px-4 py-2.5 bg-amber-500 hover:bg-amber-400 text-black font-bold uppercase rounded-xl text-xs font-mono flex items-center gap-1.5 shadow-lg shadow-amber-500/20 transition-all self-start sm:self-auto"
+          type="button"
+          onClick={() =>
+            setProductModal({
+              mode: "create",
+              name: "",
+              plainName: "",
+              categoryId: categories[0]?.id || 1,
+              tagline: "",
+              descriptionText: "",
+              howToMakeTitle: "How to make",
+              howStepsText: "",
+              howToMakeNote: "",
+              adultServingNote: "",
+              keyFactsSummary: "",
+              pairings: "",
+              allergenSummary: "",
+              nameStatus: "approved",
+              publishStatus: "draft",
+              seasonalEdition: "",
+              isFeatured: false,
+              isBestseller: false,
+              isNewArrival: false,
+              isProductOfWeek: false,
+              packSizeLabel: "150 g pouch",
+              priceRupees: "",
+              mrpRupees: "",
+              initialStock: "25",
+            })
+          }
+          className="floof-btn-primary py-2.5 px-5 text-xs"
         >
-          <Plus className="w-4 h-4 stroke-[3]" />
-          <span>Add New Food Provision</span>
+          <Plus className="h-4 w-4" /> Add Product
         </button>
       </div>
 
-      {/* Filter and Search Bar */}
-      <div className="flex flex-col sm:flex-row gap-3 justify-between items-stretch sm:items-center text-xs font-mono">
-        <div className="relative flex-1 max-w-md">
+      {/* Filter Tabs & Search */}
+      <div className="rounded-3xl border-2 border-floof-brown bg-white p-4 shadow-retro-sm space-y-3">
+        <div className="flex flex-wrap gap-2">
+          {[
+            { key: "all", label: `All (${counts.all})` },
+            { key: "published", label: `Published (${counts.published})` },
+            { key: "draft", label: `Draft / Proposed Name (${counts.draft})` },
+            { key: "unpriced", label: `MRP Pending (${counts.unpriced})` },
+            { key: "compliance_pending", label: `Label Unverified (${counts.compliance_pending})` },
+            { key: "archived", label: `Archived (${counts.archived})` },
+          ].map((t) => (
+            <button
+              key={t.key}
+              type="button"
+              onClick={() => setTab(t.key as ReviewTab)}
+              className={`rounded-full border-2 border-floof-brown px-3.5 py-1 font-mono text-[11px] font-extrabold ${
+                tab === t.key ? "bg-floof-plum text-floof-cream" : "bg-floof-ivory text-floof-brown"
+              }`}
+            >
+              {t.label}
+            </button>
+          ))}
+        </div>
+
+        <div className="relative max-w-md">
+          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-floof-plum" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search by provision title, subtitle, or SKU..."
-            className="w-full bg-[#0F172A] border border-slate-800 rounded-xl px-4 py-2.5 text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-400"
+            placeholder="Filter by product name, plain food name, SKU, or category..."
+            className="w-full rounded-xl border-2 border-floof-brown bg-floof-ivory py-2 pl-9 pr-3 text-xs font-semibold"
           />
-          <Search className="w-4 h-4 text-slate-500 absolute right-3 top-3" />
-        </div>
-
-        <div className="flex items-center gap-3">
-          <div className="flex items-center gap-2">
-            <Filter className="w-3.5 h-3.5 text-slate-400" />
-            <select
-              value={categoryFilter}
-              onChange={(e) => setCategoryFilter(e.target.value)}
-              className="bg-[#0F172A] border border-slate-800 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-amber-400 text-xs font-mono"
-            >
-              <option value="all">All Pantry Categories ({products.length})</option>
-              {categories.map((c) => (
-                <option key={c.slug} value={c.slug}>
-                  {c.name}
-                </option>
-              ))}
-            </select>
-          </div>
         </div>
       </div>
 
-      {/* Products Table */}
-      <div className="bg-[#0F172A] border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs font-mono min-w-[750px]">
-            <thead className="bg-slate-900/80 border-b border-slate-800 text-slate-400 uppercase text-[10px]">
-              <tr>
-                <th className="py-3 px-4">Food Provision</th>
-                <th className="py-3 px-4">Category</th>
-                <th className="py-3 px-4">Pack Variants</th>
-                <th className="py-3 px-4">Base Price</th>
-                <th className="py-3 px-4">FSSAI Status</th>
-                <th className="py-3 px-4">Badges</th>
-                <th className="py-3 px-4 text-right">Actions</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-800/60">
-              {filteredProducts.map((p) => (
-                <tr key={p.id} className="hover:bg-slate-800/40 transition-colors">
-                  {/* Item Image & Title */}
-                  <td className="py-3 px-4 flex items-center gap-3">
-                    <div className="w-12 h-12 rounded-xl overflow-hidden bg-black/40 border border-slate-800 relative shrink-0">
-                      <SafeImage
-                        src={p.images.primary}
-                        alt={p.name}
-                        concept="flavourverse"
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-                    <div className="min-w-0">
-                      <div className="font-bold text-white font-sans text-sm truncate max-w-xs">{p.name}</div>
-                      <div className="text-[11px] text-slate-400 truncate max-w-xs">{p.subtitle}</div>
-                      <div className="text-[9px] text-slate-500 font-mono mt-0.5">
-                        SKU: {p.packSizes[0]?.sku || "N/A"}
-                      </div>
-                    </div>
-                  </td>
-
-                  {/* Category */}
-                  <td className="py-3 px-4 text-slate-300 font-sans">{p.category.name}</td>
-
-                  {/* Variants */}
-                  <td className="py-3 px-4">
-                    <span className="px-2 py-0.5 rounded bg-slate-800 text-amber-300 font-bold">
-                      {p.packSizes.length} Pack Sizes
+      {/* Product Rows */}
+      {loading ? (
+        <div className="py-10 font-mono text-sm">Loading Floof™ catalogue...</div>
+      ) : (
+        <div className="space-y-3">
+          {visible.map((p) => (
+            <div
+              key={p.id}
+              className="rounded-2xl border-2 border-floof-brown bg-white p-4 shadow-retro-sm flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between"
+            >
+              <div className="flex items-start gap-3.5 min-w-0">
+                <div className="h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-floof-brown/30">
+                  <FloofProductVisual
+                    src={p.primaryImage}
+                    alt={p.name}
+                    name={p.name}
+                    plainName={p.plainName}
+                    categorySlug={p.category.slug}
+                    productSlug={p.slug}
+                  />
+                </div>
+                <div className="min-w-0 space-y-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h2 className="font-display text-lg text-floof-plum">{p.name}</h2>
+                    <span className="font-mono text-[10px] font-bold uppercase text-floof-blue">
+                      {p.category.name}
                     </span>
-                  </td>
-
-                  {/* Price */}
-                  <td className="py-3 px-4">
-                    <span className="font-bold text-white text-sm">₹{p.price}</span>
-                    {p.compareAtPrice && (
-                      <span className="text-[10px] text-slate-500 line-through ml-1.5">
-                        ₹{p.compareAtPrice}
+                    <span
+                      className={`rounded-full px-2 py-0.5 font-mono text-[10px] font-black uppercase ${
+                        p.publishStatus === "published"
+                          ? "bg-emerald-100 text-emerald-900"
+                          : p.publishStatus === "draft"
+                            ? "bg-amber-100 text-amber-900"
+                            : "bg-slate-200 text-slate-700"
+                      }`}
+                    >
+                      {p.publishStatus}
+                    </span>
+                    {p.nameStatus === "proposed" && (
+                      <span className="rounded-full bg-red-100 px-2 py-0.5 font-mono text-[10px] font-black uppercase text-red-900">
+                        Proposed Name
                       </span>
                     )}
-                  </td>
-
-                  {/* FSSAI */}
-                  <td className="py-3 px-4">
-                    <span className="inline-flex items-center gap-1 text-emerald-400">
-                      <ShieldCheck className="w-3.5 h-3.5" />
-                      <span>Compliant</span>
+                  </div>
+                  <p className="text-xs font-bold text-floof-brown/80">{p.plainName}</p>
+                  <div className="flex flex-wrap gap-3 font-mono text-[11px] text-floof-brown/75">
+                    <span>Variants: {p.variants.length}</span>
+                    <span>Stock: {p.availability.totalAvailableStock}</span>
+                    <span>
+                      Price: {formatPricePaise(p.pricing.minPricePaise)}
                     </span>
-                    <div className="text-[9px] text-slate-500">#{p.fssaiLicenseNumber || "10021011000428"}</div>
-                  </td>
-
-                  {/* Status Badges */}
-                  <td className="py-3 px-4">
-                    <div className="flex flex-wrap gap-1">
-                      {p.isBestseller && (
-                        <span className="text-[9px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold">
-                          Bestseller
-                        </span>
-                      )}
-                      {p.isFeatured && (
-                        <span className="text-[9px] px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 font-bold">
-                          Featured
-                        </span>
-                      )}
-                    </div>
-                  </td>
-
-                  {/* Actions */}
-                  <td className="py-3 px-4 text-right space-x-1.5">
-                    <Link
-                      href={`/concept-a-flavourverse/product/${p.slug}`}
-                      target="_blank"
-                      className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 inline-block"
-                      title="Preview in Storefront"
-                    >
-                      <Eye className="w-3.5 h-3.5" />
-                    </Link>
-
-                    <button
-                      onClick={() => handleOpenEdit(p)}
-                      className="p-1.5 rounded-lg bg-slate-800 hover:bg-amber-500 hover:text-black text-amber-400 transition-colors inline-block"
-                      title="Edit Provision"
-                    >
-                      <Edit2 className="w-3.5 h-3.5" />
-                    </button>
-
-                    <button
-                      onClick={() => duplicateProduct(p.id)}
-                      className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors inline-block"
-                      title="Duplicate SKU"
-                    >
-                      <Copy className="w-3.5 h-3.5" />
-                    </button>
-
-                    <button
-                      onClick={() => deleteProduct(p.id)}
-                      className="p-1.5 rounded-lg bg-slate-800 hover:bg-rose-500 hover:text-white text-rose-400 transition-colors inline-block"
-                      title="Delete / Archive"
-                    >
-                      <Trash2 className="w-3.5 h-3.5" />
-                    </button>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      {/* ========================================================
-          ADD / EDIT PRODUCT MODAL
-          ======================================================== */}
-      {isAddModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-sm overflow-y-auto">
-          <div className="relative w-full max-w-3xl bg-[#0F172A] border border-slate-700 rounded-3xl p-6 sm:p-8 shadow-2xl my-8 max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between pb-4 border-b border-slate-800 mb-6">
-              <div>
-                <h3 className="text-xl font-bold font-serif text-white">
-                  {editingProduct ? `Edit Provision: ${editingProduct.name}` : "Create New Food Provision"}
-                </h3>
-                <p className="text-xs text-slate-400 font-mono mt-0.5">
-                  Changes immediately reflect across Flavourverse, Pure & Pantry, and Snack Attack.
-                </p>
+                    <span>Label: {p.labelInfo.verificationStatus}</span>
+                  </div>
+                  {p.reconciliationNotes && (
+                    <p className="text-[11px] italic text-floof-red">{p.reconciliationNotes}</p>
+                  )}
+                </div>
               </div>
-              <button
-                onClick={() => setIsAddModalOpen(false)}
-                className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800"
-              >
-                <X className="w-5 h-5" />
+
+              <div className="flex flex-wrap gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => openEditModal(p)}
+                  className="inline-flex items-center gap-1 rounded-xl border-2 border-floof-brown bg-floof-ivory px-3 py-1.5 font-mono text-[11px] font-bold hover:bg-floof-yellow"
+                >
+                  <Edit3 className="h-3.5 w-3.5" /> Edit
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setVariantsModalProduct(p)}
+                  className="inline-flex items-center gap-1 rounded-xl border-2 border-floof-brown bg-floof-ivory px-3 py-1.5 font-mono text-[11px] font-bold hover:bg-floof-yellow"
+                >
+                  <PackagePlus className="h-3.5 w-3.5" /> Price &amp; Variants ({p.variants.length})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => openComplianceModal(p)}
+                  className="inline-flex items-center gap-1 rounded-xl border-2 border-floof-brown bg-floof-ivory px-3 py-1.5 font-mono text-[11px] font-bold hover:bg-floof-pink/50"
+                >
+                  <ClipboardCheck className="h-3.5 w-3.5" /> Label &amp; FSSAI
+                </button>
+                {p.publishStatus !== "archived" ? (
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      if (!token) return;
+                      try {
+                        await floofApi.adminArchiveProduct(p.id, token);
+                        addToast("Archived", p.name, "info");
+                        load();
+                      } catch (err) {
+                        addToast("Archive failed", err instanceof Error ? err.message : "Error", "warning");
+                      }
+                    }}
+                    className="inline-flex items-center gap-1 rounded-xl border border-floof-brown/40 px-2.5 py-1.5 font-mono text-[11px] font-bold text-floof-red hover:bg-red-50"
+                  >
+                    <Archive className="h-3.5 w-3.5" /> Archive
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      if (!token) return;
+                      try {
+                        await floofApi.adminUpdateProduct(p.id, { publishStatus: "draft" }, token);
+                        addToast("Restored to draft", p.name, "success");
+                        load();
+                      } catch (err) {
+                        addToast("Restore failed", err instanceof Error ? err.message : "Error", "warning");
+                      }
+                    }}
+                    className="inline-flex items-center gap-1 rounded-xl border border-floof-brown/40 px-2.5 py-1.5 font-mono text-[11px] font-bold text-floof-blue hover:bg-sky-50"
+                  >
+                    Restore Draft
+                  </button>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {/* Modal: Create/Edit Product */}
+      {productModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
+          <form
+            onSubmit={handleSaveProduct}
+            className="max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-3xl border-3 border-floof-brown bg-white p-6 shadow-2xl space-y-4"
+          >
+            <div className="flex items-center justify-between border-b pb-3">
+              <h2 className="font-display text-2xl text-floof-plum">
+                {productModal.mode === "create" ? "Create New Product" : `Edit: ${productModal.name}`}
+              </h2>
+              <button type="button" onClick={() => setProductModal(null)}>
+                <X className="h-5 w-5" />
               </button>
             </div>
 
-            <form onSubmit={handleSaveProduct} className="space-y-5 text-xs font-mono">
-              {/* General Info */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label className="block font-mono text-[10px] font-black uppercase mb-1">
+                  Creative Title *
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={productModal.name}
+                  onChange={(e) => setProductModal({ ...productModal, name: e.target.value })}
+                  className="w-full rounded-xl border-2 border-floof-brown bg-floof-ivory px-3 py-2 text-sm font-bold"
+                />
+              </div>
+              <div>
+                <label className="block font-mono text-[10px] font-black uppercase mb-1">
+                  Plain Food Product Name *
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={productModal.plainName}
+                  onChange={(e) => setProductModal({ ...productModal, plainName: e.target.value })}
+                  className="w-full rounded-xl border-2 border-floof-brown bg-floof-ivory px-3 py-2 text-sm font-bold"
+                />
+              </div>
+              <div>
+                <label className="block font-mono text-[10px] font-black uppercase mb-1">
+                  Category *
+                </label>
+                <select
+                  value={productModal.categoryId}
+                  onChange={(e) =>
+                    setProductModal({ ...productModal, categoryId: Number(e.target.value) })
+                  }
+                  className="w-full rounded-xl border-2 border-floof-brown bg-floof-ivory px-3 py-2 text-sm font-bold"
+                >
+                  {categories.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {c.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="block text-slate-400 mb-1 font-bold">Product Name *</label>
-                  <input
-                    type="text"
-                    required
-                    value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    placeholder="e.g. Slow-Popped Artisan Sorghum Crisps"
-                    className="w-full bg-[#1A2338] border border-slate-700 rounded-xl px-3.5 py-2.5 text-white font-sans text-sm focus:outline-none focus:border-amber-400"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-slate-400 mb-1 font-bold">Pantry Category *</label>
+                  <label className="block font-mono text-[10px] font-black uppercase mb-1">
+                    Publish Status
+                  </label>
                   <select
-                    value={formData.categorySlug}
-                    onChange={(e) => setFormData({ ...formData, categorySlug: e.target.value })}
-                    className="w-full bg-[#1A2338] border border-slate-700 rounded-xl px-3.5 py-2.5 text-white font-sans text-sm focus:outline-none focus:border-amber-400"
+                    value={productModal.publishStatus}
+                    onChange={(e) =>
+                      setProductModal({
+                        ...productModal,
+                        publishStatus: e.target.value as "published" | "draft" | "archived",
+                      })
+                    }
+                    className="w-full rounded-xl border-2 border-floof-brown bg-floof-ivory px-2.5 py-2 text-xs font-bold"
                   >
-                    {categories.map((c) => (
-                      <option key={c.slug} value={c.slug}>
-                        {c.name}
-                      </option>
-                    ))}
+                    <option value="published">published</option>
+                    <option value="draft">draft</option>
+                    <option value="archived">archived</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block font-mono text-[10px] font-black uppercase mb-1">
+                    Name Status
+                  </label>
+                  <select
+                    value={productModal.nameStatus}
+                    onChange={(e) =>
+                      setProductModal({
+                        ...productModal,
+                        nameStatus: e.target.value as "approved" | "proposed",
+                      })
+                    }
+                    className="w-full rounded-xl border-2 border-floof-brown bg-floof-ivory px-2.5 py-2 text-xs font-bold"
+                  >
+                    <option value="approved">approved</option>
+                    <option value="proposed">proposed</option>
                   </select>
                 </div>
               </div>
 
+              <div className="sm:col-span-2">
+                <label className="block font-mono text-[10px] font-black uppercase mb-1">Tagline</label>
+                <input
+                  type="text"
+                  value={productModal.tagline}
+                  onChange={(e) => setProductModal({ ...productModal, tagline: e.target.value })}
+                  className="w-full rounded-xl border-2 border-floof-brown bg-floof-ivory px-3 py-2 text-sm font-semibold"
+                />
+              </div>
+
+              <div className="sm:col-span-2">
+                <label className="block font-mono text-[10px] font-black uppercase mb-1">
+                  Description Paragraphs (blank line between paragraphs, **bold** preserved)
+                </label>
+                <textarea
+                  rows={4}
+                  value={productModal.descriptionText}
+                  onChange={(e) =>
+                    setProductModal({ ...productModal, descriptionText: e.target.value })
+                  }
+                  className="w-full rounded-xl border-2 border-floof-brown bg-floof-ivory p-3 text-xs font-medium"
+                />
+              </div>
+
+              <div className="sm:col-span-2">
+                <label className="block font-mono text-[10px] font-black uppercase mb-1">
+                  How to Make Steps (one step per line)
+                </label>
+                <textarea
+                  rows={3}
+                  value={productModal.howStepsText}
+                  onChange={(e) =>
+                    setProductModal({ ...productModal, howStepsText: e.target.value })
+                  }
+                  className="w-full rounded-xl border-2 border-floof-brown bg-floof-ivory p-3 text-xs font-medium"
+                />
+              </div>
+
               <div>
-                <label className="block text-slate-400 mb-1 font-bold">Subtitle / Flavour Profile *</label>
+                <label className="block font-mono text-[10px] font-black uppercase mb-1">
+                  Seasonal Edition Badge (optional)
+                </label>
+                <input
+                  type="text"
+                  value={productModal.seasonalEdition}
+                  onChange={(e) =>
+                    setProductModal({ ...productModal, seasonalEdition: e.target.value })
+                  }
+                  placeholder="e.g. Summer Edition"
+                  className="w-full rounded-xl border-2 border-floof-brown bg-floof-ivory px-3 py-2 text-xs font-semibold"
+                />
+              </div>
+              <div className="flex flex-wrap items-center gap-3 pt-4 text-xs font-bold">
+                <label className="inline-flex items-center gap-1.5">
+                  <input
+                    type="checkbox"
+                    checked={productModal.isFeatured}
+                    onChange={(e) =>
+                      setProductModal({ ...productModal, isFeatured: e.target.checked })
+                    }
+                  />
+                  Featured
+                </label>
+                <label className="inline-flex items-center gap-1.5">
+                  <input
+                    type="checkbox"
+                    checked={productModal.isBestseller}
+                    onChange={(e) =>
+                      setProductModal({ ...productModal, isBestseller: e.target.checked })
+                    }
+                  />
+                  Bestseller
+                </label>
+                <label className="inline-flex items-center gap-1.5">
+                  <input
+                    type="checkbox"
+                    checked={productModal.isNewArrival}
+                    onChange={(e) =>
+                      setProductModal({ ...productModal, isNewArrival: e.target.checked })
+                    }
+                  />
+                  New Arrival
+                </label>
+                <label className="inline-flex items-center gap-1.5">
+                  <input
+                    type="checkbox"
+                    checked={productModal.isProductOfWeek}
+                    onChange={(e) =>
+                      setProductModal({ ...productModal, isProductOfWeek: e.target.checked })
+                    }
+                  />
+                  Product of Week
+                </label>
+              </div>
+
+              {productModal.mode === "create" && (
+                <>
+                  <div>
+                    <label className="block font-mono text-[10px] font-black uppercase mb-1">
+                      Default Pack Size Label
+                    </label>
+                    <input
+                      type="text"
+                      value={productModal.packSizeLabel}
+                      onChange={(e) =>
+                        setProductModal({ ...productModal, packSizeLabel: e.target.value })
+                      }
+                      className="w-full rounded-xl border-2 border-floof-brown bg-floof-ivory px-3 py-2 text-xs font-bold"
+                    />
+                  </div>
+                  <div className="grid grid-cols-3 gap-2">
+                    <div>
+                      <label className="block font-mono text-[10px] font-black uppercase mb-1">
+                        Price (₹)
+                      </label>
+                      <input
+                        type="number"
+                        step="0.01"
+                        value={productModal.priceRupees}
+                        onChange={(e) =>
+                          setProductModal({ ...productModal, priceRupees: e.target.value })
+                        }
+                        className="w-full rounded-xl border-2 border-floof-brown bg-floof-ivory px-2.5 py-2 text-xs font-mono"
+                      />
+                    </div>
+                    <div>
+                      <label className="block font-mono text-[10px] font-black uppercase mb-1">
+                        MRP (₹)
+                      </label>
+                      <input
+                        type="number"
+                        step="0.01"
+                        value={productModal.mrpRupees}
+                        onChange={(e) =>
+                          setProductModal({ ...productModal, mrpRupees: e.target.value })
+                        }
+                        className="w-full rounded-xl border-2 border-floof-brown bg-floof-ivory px-2.5 py-2 text-xs font-mono"
+                      />
+                    </div>
+                    <div>
+                      <label className="block font-mono text-[10px] font-black uppercase mb-1">
+                        Stock
+                      </label>
+                      <input
+                        type="number"
+                        value={productModal.initialStock}
+                        onChange={(e) =>
+                          setProductModal({ ...productModal, initialStock: e.target.value })
+                        }
+                        className="w-full rounded-xl border-2 border-floof-brown bg-floof-ivory px-2.5 py-2 text-xs font-mono"
+                      />
+                    </div>
+                  </div>
+                </>
+              )}
+            </div>
+
+            <div className="flex justify-end gap-2 pt-2">
+              <button
+                type="button"
+                onClick={() => setProductModal(null)}
+                className="floof-btn-secondary py-2 px-4 text-xs"
+              >
+                Cancel
+              </button>
+              <button type="submit" className="floof-btn-primary py-2 px-6 text-xs">
+                Save Product
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
+
+      {/* Modal: Variants & Pricing Manager */}
+      {variantsModalProduct && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
+          <div className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-3xl border-3 border-floof-brown bg-white p-6 shadow-2xl space-y-5">
+            <div className="flex items-center justify-between border-b pb-3">
+              <div>
+                <h2 className="font-display text-2xl text-floof-plum">
+                  Variants &amp; Pricing: {variantsModalProduct.name}
+                </h2>
+                <p className="text-xs text-floof-brown/75">{variantsModalProduct.plainName}</p>
+              </div>
+              <button type="button" onClick={() => setVariantsModalProduct(null)}>
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            <div className="space-y-3">
+              {variantsModalProduct.variants.map((v) => (
+                <VariantRowEditor
+                  key={v.id}
+                  variant={v}
+                  onSave={handleSaveVariantPrice}
+                  onDelete={async () => {
+                    if (!token) return;
+                    try {
+                      await floofApi.adminDeleteVariant(v.id, token);
+                      addToast("Variant removed", v.title, "info");
+                      load();
+                    } catch (err) {
+                      addToast("Cannot remove variant", err instanceof Error ? err.message : "Error", "warning");
+                    }
+                  }}
+                />
+              ))}
+            </div>
+
+            <form
+              onSubmit={handleAddVariant}
+              className="rounded-2xl border-2 border-dashed border-floof-brown/40 bg-floof-ivory p-4 space-y-3"
+            >
+              <h3 className="font-mono text-xs font-black uppercase text-floof-plum">
+                Add New Pack Size / Edition Variant
+              </h3>
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                 <input
                   type="text"
                   required
-                  value={formData.subtitle}
-                  onChange={(e) => setFormData({ ...formData, subtitle: e.target.value })}
-                  placeholder="e.g. Wild Italian Truffle & Cold-Pressed Olive Oil"
-                  className="w-full bg-[#1A2338] border border-slate-700 rounded-xl px-3.5 py-2.5 text-white font-sans text-sm focus:outline-none focus:border-amber-400"
+                  placeholder="Variant Title (e.g. Family Tin)"
+                  value={newVariantForm.title}
+                  onChange={(e) => setNewVariantForm({ ...newVariantForm, title: e.target.value })}
+                  className="rounded-xl border border-floof-brown px-3 py-2 text-xs font-bold bg-white"
                 />
-              </div>
-
-              <div>
-                <label className="block text-slate-400 mb-1 font-bold">Full Sensory Description *</label>
-                <textarea
+                <input
+                  type="text"
                   required
-                  rows={3}
-                  value={formData.description}
-                  onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                  placeholder="Detailed gastronomic notes, culinary preparation, and texture..."
-                  className="w-full bg-[#1A2338] border border-slate-700 rounded-xl px-3.5 py-2 text-white font-sans text-xs focus:outline-none focus:border-amber-400"
+                  placeholder="Pack Size Label (e.g. 300 g)"
+                  value={newVariantForm.packSizeLabel}
+                  onChange={(e) =>
+                    setNewVariantForm({ ...newVariantForm, packSizeLabel: e.target.value })
+                  }
+                  className="rounded-xl border border-floof-brown px-3 py-2 text-xs font-bold bg-white"
                 />
-              </div>
-
-              {/* Pricing & Image */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div>
-                  <label className="block text-slate-400 mb-1 font-bold">Base Selling Price (₹) *</label>
-                  <input
-                    type="number"
-                    required
-                    value={formData.basePrice}
-                    onChange={(e) => setFormData({ ...formData, basePrice: Number(e.target.value) })}
-                    className="w-full bg-[#1A2338] border border-slate-700 rounded-xl px-3.5 py-2.5 text-white font-mono text-sm focus:outline-none focus:border-amber-400"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-slate-400 mb-1 font-bold">MRP / Compare At (₹)</label>
-                  <input
-                    type="number"
-                    value={formData.compareAtPrice}
-                    onChange={(e) => setFormData({ ...formData, compareAtPrice: Number(e.target.value) })}
-                    className="w-full bg-[#1A2338] border border-slate-700 rounded-xl px-3.5 py-2.5 text-white font-mono text-sm focus:outline-none focus:border-amber-400"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-slate-400 mb-1 font-bold">Image URL / Path *</label>
-                  <input
-                    type="text"
-                    required
-                    value={formData.primaryImage}
-                    onChange={(e) => setFormData({ ...formData, primaryImage: e.target.value })}
-                    className="w-full bg-[#1A2338] border border-slate-700 rounded-xl px-3.5 py-2.5 text-white font-mono text-xs focus:outline-none focus:border-amber-400"
-                  />
-                </div>
-              </div>
-
-              {/* Regulatory & FSSAI */}
-              <div className="p-4 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-3">
-                <div className="text-[11px] font-bold text-amber-400 uppercase tracking-widest flex items-center gap-1.5">
-                  <ShieldCheck className="w-4 h-4 text-emerald-400" />
-                  <span>FSSAI Regulatory & Nutritional Compliance (2026)</span>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                  <div>
-                    <label className="block text-slate-400 mb-1">Ingredients Statement</label>
-                    <input
-                      type="text"
-                      value={formData.ingredients}
-                      onChange={(e) => setFormData({ ...formData, ingredients: e.target.value })}
-                      className="w-full bg-[#1A2338] border border-slate-700 rounded-xl px-3 py-2 text-white"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-slate-400 mb-1">Allergen Declarations</label>
-                    <input
-                      type="text"
-                      value={formData.allergens}
-                      onChange={(e) => setFormData({ ...formData, allergens: e.target.value })}
-                      className="w-full bg-[#1A2338] border border-slate-700 rounded-xl px-3 py-2 text-white"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-                  <div>
-                    <label className="block text-slate-400 mb-1">FSSAI License #</label>
-                    <input
-                      type="text"
-                      value={formData.fssaiLicenseNumber}
-                      onChange={(e) => setFormData({ ...formData, fssaiLicenseNumber: e.target.value })}
-                      className="w-full bg-[#1A2338] border border-slate-700 rounded-xl px-3 py-2 text-white"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-slate-400 mb-1">HSN Commodity Code</label>
-                    <input
-                      type="text"
-                      value={formData.hsnCode}
-                      onChange={(e) => setFormData({ ...formData, hsnCode: e.target.value })}
-                      className="w-full bg-[#1A2338] border border-slate-700 rounded-xl px-3 py-2 text-white"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-slate-400 mb-1">Shelf Life Period</label>
-                    <input
-                      type="text"
-                      value={formData.shelfLife}
-                      onChange={(e) => setFormData({ ...formData, shelfLife: e.target.value })}
-                      className="w-full bg-[#1A2338] border border-slate-700 rounded-xl px-3 py-2 text-white"
-                    />
-                  </div>
-                </div>
-              </div>
-
-              {/* Status Toggles */}
-              <div className="flex flex-wrap gap-6 pt-2">
-                <label className="flex items-center gap-2 cursor-pointer text-slate-300">
-                  <input
-                    type="checkbox"
-                    checked={formData.isBestseller}
-                    onChange={(e) => setFormData({ ...formData, isBestseller: e.target.checked })}
-                    className="w-4 h-4 rounded text-amber-500"
-                  />
-                  <span>Mark as Bestseller</span>
-                </label>
-
-                <label className="flex items-center gap-2 cursor-pointer text-slate-300">
-                  <input
-                    type="checkbox"
-                    checked={formData.isFeatured}
-                    onChange={(e) => setFormData({ ...formData, isFeatured: e.target.checked })}
-                    className="w-4 h-4 rounded text-purple-500"
-                  />
-                  <span>Feature in Collections</span>
-                </label>
-
-                <label className="flex items-center gap-2 cursor-pointer text-slate-300">
-                  <input
-                    type="checkbox"
-                    checked={formData.isNew}
-                    onChange={(e) => setFormData({ ...formData, isNew: e.target.checked })}
-                    className="w-4 h-4 rounded text-emerald-500"
-                  />
-                  <span>New Harvest Arrival</span>
-                </label>
-              </div>
-
-              {/* Submit Buttons */}
-              <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-800">
-                <button
-                  type="button"
-                  onClick={() => setIsAddModalOpen(false)}
-                  className="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-black text-xs font-bold uppercase tracking-wider shadow-lg shadow-amber-500/20"
-                >
-                  {editingProduct ? "Save Changes" : "Publish Provision"}
+                <input
+                  type="number"
+                  placeholder="Selling Price ₹ (blank = pending)"
+                  value={newVariantForm.priceRupees}
+                  onChange={(e) =>
+                    setNewVariantForm({ ...newVariantForm, priceRupees: e.target.value })
+                  }
+                  className="rounded-xl border border-floof-brown px-3 py-2 text-xs font-mono bg-white"
+                />
+                <input
+                  type="number"
+                  placeholder="MRP ₹ (optional)"
+                  value={newVariantForm.mrpRupees}
+                  onChange={(e) =>
+                    setNewVariantForm({ ...newVariantForm, mrpRupees: e.target.value })
+                  }
+                  className="rounded-xl border border-floof-brown px-3 py-2 text-xs font-mono bg-white"
+                />
+                <input
+                  type="number"
+                  placeholder="Initial Stock Qty"
+                  value={newVariantForm.stockOnHand}
+                  onChange={(e) =>
+                    setNewVariantForm({ ...newVariantForm, stockOnHand: e.target.value })
+                  }
+                  className="rounded-xl border border-floof-brown px-3 py-2 text-xs font-mono bg-white"
+                />
+                <button type="submit" className="floof-btn-primary py-2 px-4 text-xs">
+                  Add Variant
                 </button>
               </div>
             </form>
           </div>
         </div>
       )}
+
+      {/* Modal: Compliance & Legal Label Information */}
+      {complianceModalProduct && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
+          <form
+            onSubmit={handleSaveCompliance}
+            className="max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-3xl border-3 border-floof-brown bg-white p-6 shadow-2xl space-y-4"
+          >
+            <div className="flex items-center justify-between border-b pb-3">
+              <div>
+                <h2 className="font-display text-2xl text-floof-plum">
+                  Printed Label &amp; FSSAI Compliance: {complianceModalProduct.name}
+                </h2>
+                <p className="text-xs text-floof-brown/75">
+                  Only enter fields directly from final printed packaging. Mark Verified once QA
+                  signed off.
+                </p>
+              </div>
+              <button type="button" onClick={() => setComplianceModalProduct(null)}>
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 text-xs">
+              <div>
+                <label className="block font-mono text-[10px] font-black uppercase mb-1">
+                  Net Quantity
+                </label>
+                <input
+                  type="text"
+                  value={compState.netQuantity}
+                  onChange={(e) => setCompState({ ...compState, netQuantity: e.target.value })}
+                  className="w-full rounded-xl border border-floof-brown bg-floof-ivory px-3 py-2 font-bold"
+                />
+              </div>
+              <div>
+                <label className="block font-mono text-[10px] font-black uppercase mb-1">
+                  FSSAI Licence Number
+                </label>
+                <input
+                  type="text"
+                  value={compState.fssaiLicenceNo}
+                  onChange={(e) => setCompState({ ...compState, fssaiLicenceNo: e.target.value })}
+                  className="w-full rounded-xl border border-floof-brown bg-floof-ivory px-3 py-2 font-mono font-bold"
+                />
+              </div>
+              <div>
+                <label className="block font-mono text-[10px] font-black uppercase mb-1">
+                  MRP Inclusive of Taxes
+                </label>
+                <input
+                  type="text"
+                  value={compState.mrpInclusiveTaxes}
+                  onChange={(e) =>
+                    setCompState({ ...compState, mrpInclusiveTaxes: e.target.value })
+                  }
+                  className="w-full rounded-xl border border-floof-brown bg-floof-ivory px-3 py-2"
+                />
+              </div>
+              <div>
+                <label className="block font-mono text-[10px] font-black uppercase mb-1">
+                  Unit Sale Price
+                </label>
+                <input
+                  type="text"
+                  value={compState.unitSalePrice}
+                  onChange={(e) => setCompState({ ...compState, unitSalePrice: e.target.value })}
+                  className="w-full rounded-xl border border-floof-brown bg-floof-ivory px-3 py-2"
+                />
+              </div>
+              <div>
+                <label className="block font-mono text-[10px] font-black uppercase mb-1">
+                  Manufacturer Name
+                </label>
+                <input
+                  type="text"
+                  value={compState.manufacturerName}
+                  onChange={(e) =>
+                    setCompState({ ...compState, manufacturerName: e.target.value })
+                  }
+                  className="w-full rounded-xl border border-floof-brown bg-floof-ivory px-3 py-2"
+                />
+              </div>
+              <div>
+                <label className="block font-mono text-[10px] font-black uppercase mb-1">
+                  Manufacturer Address
+                </label>
+                <input
+                  type="text"
+                  value={compState.manufacturerAddress}
+                  onChange={(e) =>
+                    setCompState({ ...compState, manufacturerAddress: e.target.value })
+                  }
+                  className="w-full rounded-xl border border-floof-brown bg-floof-ivory px-3 py-2"
+                />
+              </div>
+              <div className="sm:col-span-2">
+                <label className="block font-mono text-[10px] font-black uppercase mb-1">
+                  Final Ingredients List
+                </label>
+                <textarea
+                  rows={2}
+                  value={compState.ingredientsText}
+                  onChange={(e) => setCompState({ ...compState, ingredientsText: e.target.value })}
+                  className="w-full rounded-xl border border-floof-brown bg-floof-ivory p-2.5"
+                />
+              </div>
+              <div className="sm:col-span-2">
+                <label className="block font-mono text-[10px] font-black uppercase mb-1">
+                  Allergen Declaration
+                </label>
+                <input
+                  type="text"
+                  value={compState.allergenDeclaration}
+                  onChange={(e) =>
+                    setCompState({ ...compState, allergenDeclaration: e.target.value })
+                  }
+                  className="w-full rounded-xl border border-floof-brown bg-floof-ivory px-3 py-2"
+                />
+              </div>
+              <div>
+                <label className="block font-mono text-[10px] font-black uppercase mb-1">
+                  Energy (kcal / serving)
+                </label>
+                <input
+                  type="text"
+                  value={compState.energyKcal}
+                  onChange={(e) => setCompState({ ...compState, energyKcal: e.target.value })}
+                  className="w-full rounded-xl border border-floof-brown bg-floof-ivory px-3 py-2"
+                />
+              </div>
+              <div>
+                <label className="block font-mono text-[10px] font-black uppercase mb-1">
+                  Label Verification Status
+                </label>
+                <select
+                  value={compState.labelStatus}
+                  onChange={(e) =>
+                    setCompState({
+                      ...compState,
+                      labelStatus: e.target.value,
+                      ingStatus: e.target.value,
+                      nutStatus: e.target.value,
+                    })
+                  }
+                  className="w-full rounded-xl border border-floof-brown bg-floof-ivory px-3 py-2 font-bold"
+                >
+                  <option value="pending_final_label">pending_final_label</option>
+                  <option value="verified">verified</option>
+                </select>
+              </div>
+              <div className="sm:col-span-2 flex gap-5 pt-1 font-bold">
+                <label className="inline-flex items-center gap-2">
+                  <input
+                    type="checkbox"
+                    checked={compState.vegetarianSymbol}
+                    onChange={(e) =>
+                      setCompState({ ...compState, vegetarianSymbol: e.target.checked })
+                    }
+                  />
+                  Vegetarian Symbol Verified
+                </label>
+                <label className="inline-flex items-center gap-2">
+                  <input
+                    type="checkbox"
+                    checked={compState.fssaiLogoVerified}
+                    onChange={(e) =>
+                      setCompState({ ...compState, fssaiLogoVerified: e.target.checked })
+                    }
+                  />
+                  FSSAI Logo Verified
+                </label>
+              </div>
+            </div>
+
+            <div className="flex justify-end gap-2 pt-2">
+              <button
+                type="button"
+                onClick={() => setComplianceModalProduct(null)}
+                className="floof-btn-secondary py-2 px-4 text-xs"
+              >
+                Cancel
+              </button>
+              <button type="submit" className="floof-btn-primary py-2 px-5 text-xs">
+                <CheckCircle2 className="h-4 w-4" /> Save Compliance Info
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function VariantRowEditor({
+  variant,
+  onSave,
+  onDelete,
+}: {
+  variant: Product["variants"][number];
+  onSave: (id: number, priceRupees: string, mrpRupees: string, packSizeLabel: string) => Promise<void>;
+  onDelete: () => Promise<void>;
+}) {
+  const [pack, setPack] = useState(variant.packSizeLabel);
+  const [price, setPrice] = useState(
+    variant.pricePaise !== null ? String(variant.pricePaise / 100) : ""
+  );
+  const [mrp, setMrp] = useState(variant.mrpPaise !== null ? String(variant.mrpPaise / 100) : "");
+
+  return (
+    <div className="rounded-2xl border-2 border-floof-brown/30 bg-floof-ivory p-3.5 grid grid-cols-1 gap-2 sm:grid-cols-12 items-center text-xs">
+      <div className="sm:col-span-3">
+        <p className="font-extrabold text-floof-plum">{variant.title}</p>
+        <p className="font-mono text-[10px] text-floof-brown/70">
+          SKU: {variant.sku} • Stock: {variant.stockOnHand}
+        </p>
+      </div>
+      <div className="sm:col-span-3">
+        <input
+          type="text"
+          value={pack}
+          onChange={(e) => setPack(e.target.value)}
+          placeholder="Pack size"
+          className="w-full rounded-lg border border-floof-brown/50 bg-white px-2.5 py-1.5 font-bold"
+        />
+      </div>
+      <div className="sm:col-span-2">
+        <input
+          type="number"
+          step="0.01"
+          value={price}
+          onChange={(e) => setPrice(e.target.value)}
+          placeholder="Price ₹"
+          className="w-full rounded-lg border border-floof-brown/50 bg-white px-2.5 py-1.5 font-mono font-bold"
+        />
+      </div>
+      <div className="sm:col-span-2">
+        <input
+          type="number"
+          step="0.01"
+          value={mrp}
+          onChange={(e) => setMrp(e.target.value)}
+          placeholder="MRP ₹"
+          className="w-full rounded-lg border border-floof-brown/50 bg-white px-2.5 py-1.5 font-mono font-bold"
+        />
+      </div>
+      <div className="sm:col-span-2 flex items-center justify-end gap-1.5">
+        <button
+          type="button"
+          onClick={() => onSave(variant.id, price, mrp, pack)}
+          className="rounded-lg bg-floof-plum px-3 py-1.5 font-mono text-[10px] font-bold text-floof-cream hover:bg-floof-red"
+        >
+          Save
+        </button>
+        <button
+          type="button"
+          onClick={onDelete}
+          aria-label="Remove variant"
+          className="p-1.5 text-floof-brown/50 hover:text-floof-red"
+        >
+          <Trash2 className="h-3.5 w-3.5" />
+        </button>
+      </div>
     </div>
   );
 }

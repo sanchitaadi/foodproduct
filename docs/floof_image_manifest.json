@@ -1,0 +1,812 @@
+[
+  {
+    "sourceFile": "Choconana Pancake Mix Delight-1.png",
+    "status": "review_required",
+    "targetPath": "/images/floof/review/choconana-pancake-mix-delight-1.png",
+    "folder": "review",
+    "productSlug": "choconana",
+    "role": "review",
+    "reason": "Choconana render uses FLOOF(R) trademark, placeholder text, or Strawberry Pancake pairing; kept in review per TM-only rule."
+  },
+  {
+    "sourceFile": "Choconana Pancake Mix Pouch-22.png",
+    "status": "review_required",
+    "targetPath": "/images/floof/review/choconana-pancake-mix-pouch-22.png",
+    "folder": "review",
+    "productSlug": "choconana",
+    "role": "review",
+    "reason": "Choconana render uses FLOOF(R) trademark, placeholder text, or Strawberry Pancake pairing; kept in review per TM-only rule."
+  },
+  {
+    "sourceFile": "Choconana Pancake Mix Product Shot-19.png",
+    "status": "review_required",
+    "targetPath": "/images/floof/review/choconana-pancake-mix-product-shot-19.png",
+    "folder": "review",
+    "productSlug": "choconana",
+    "role": "review",
+    "reason": "Choconana render uses FLOOF(R) trademark, placeholder text, or Strawberry Pancake pairing; kept in review per TM-only rule."
+  },
+  {
+    "sourceFile": "FLOOF Chatpata Masala Triptych-1.png",
+    "status": "matched",
+    "targetPath": "/images/floof/snack-seasonings/floof-chatpata-masala-triptych-1.png",
+    "folder": "snack-seasonings",
+    "productSlug": "chatpata-dust",
+    "role": "gallery",
+    "reason": "Triptych variant with fries & lime (label says Chatpata Masala 100g)"
+  },
+  {
+    "sourceFile": "FLOOF Chatpata Masala_ Snack Magic-3.png",
+    "status": "matched",
+    "targetPath": "/images/floof/lifestyle/floof-chatpata-masala-snack-magic-3.png",
+    "folder": "lifestyle",
+    "productSlug": "chatpata-dust",
+    "role": "lifestyle",
+    "reason": "Triptych with popcorn, fruit chaat, wedges & back label"
+  },
+  {
+    "sourceFile": "FLOOF Chatpata Masala_ Sprinkle, Share, Savour-2.png",
+    "status": "matched",
+    "targetPath": "/images/floof/snack-seasonings/floof-chatpata-masala-sprinkle-share-savour-2.png",
+    "folder": "snack-seasonings",
+    "productSlug": "chatpata-dust",
+    "role": "main",
+    "reason": "Triptych: front jar, back label, pouring on wedges (label says Chatpata Masala 100g vs copy 80g)"
+  },
+  {
+    "sourceFile": "FLOOF Choconana & Strawberry Pancake Collection-11.png",
+    "status": "review_required",
+    "targetPath": "/images/floof/review/floof-choconana-strawberry-pancake-collection-11.png",
+    "folder": "review",
+    "productSlug": null,
+    "role": "review",
+    "reason": "Legacy/unlisted flavour: Strawberry Pancake Mix is not in the 4 approved pancake flavours (Milkshake Mix has Strawberry/Berry Much)."
+  },
+  {
+    "sourceFile": "FLOOF Choconana and Strawberry Pancake Collection-15.png",
+    "status": "review_required",
+    "targetPath": "/images/floof/review/floof-choconana-and-strawberry-pancake-collection-15.png",
+    "folder": "review",
+    "productSlug": null,
+    "role": "review",
+    "reason": "Legacy/unlisted flavour: Strawberry Pancake Mix is not in the 4 approved pancake flavours (Milkshake Mix has Strawberry/Berry Much)."
+  },
+  {
+    "sourceFile": "FLOOF Choconana and Strawberry Pancake Collection-3.png",
+    "status": "review_required",
+    "targetPath": "/images/floof/review/floof-choconana-and-strawberry-pancake-collection-3.png",
+    "folder": "review",
+    "productSlug": null,
+    "role": "review",
+    "reason": "Legacy/unlisted flavour: Strawberry Pancake Mix is not in the 4 approved pancake flavours (Milkshake Mix has Strawberry/Berry Much)."
+  },
+  {
+    "sourceFile": "FLOOF Choconana and Strawberry Pancake Collection-6.png",
+    "status": "review_required",
+    "targetPath": "/images/floof/review/floof-choconana-and-strawberry-pancake-collection-6.png",
+    "folder": "review",
+    "productSlug": null,
+    "role": "review",
+    "reason": "Legacy/unlisted flavour: Strawberry Pancake Mix is not in the 4 approved pancake flavours (Milkshake Mix has Strawberry/Berry Much)."
+  },
+  {
+    "sourceFile": "FLOOF Choconana and Strawberry Pancake Mix Collection-5.png",
+    "status": "review_required",
+    "targetPath": "/images/floof/review/floof-choconana-and-strawberry-pancake-mix-collection-5.png",
+    "folder": "review",
+    "productSlug": null,
+    "role": "review",
+    "reason": "Legacy/unlisted flavour: Strawberry Pancake Mix is not in the 4 approved pancake flavours (Milkshake Mix has Strawberry/Berry Much)."
+  },
+  {
+    "sourceFile": "FLOOF Choconana and Strawberry Pancake Mixes-17.png",
+    "status": "review_required",
+    "targetPath": "/images/floof/review/floof-choconana-and-strawberry-pancake-mixes-17.png",
+    "folder": "review",
+    "productSlug": null,
+    "role": "review",
+    "reason": "Legacy/unlisted flavour: Strawberry Pancake Mix is not in the 4 approved pancake flavours (Milkshake Mix has Strawberry/Berry Much)."
+  },
+  {
+    "sourceFile": "FLOOF Choconana Pancake Breakfast-23.png",
+    "status": "matched",
+    "targetPath": "/images/floof/lifestyle/floof-choconana-pancake-breakfast-23.png",
+    "folder": "lifestyle",
+    "productSlug": "choconana",
+    "role": "lifestyle",
+    "reason": "Lifestyle plated chocolate banana pancake stack + FLOOF TM pouch"
+  },
+  {
+    "sourceFile": "FLOOF Choconana Pancake Mix Collage-16.png",
+    "status": "matched",
+    "targetPath": "/images/floof/brand-campaigns/floof-choconana-pancake-mix-collage-16.png",
+    "folder": "brand-campaigns",
+    "productSlug": "choconana",
+    "role": "gallery",
+    "reason": "6-panel FLOOF TM Choconana collage"
+  },
+  {
+    "sourceFile": "FLOOF Choconana Pancake Mix Pouch-20.png",
+    "status": "matched",
+    "targetPath": "/images/floof/pancakes-bakes/floof-choconana-pancake-mix-pouch-20.png",
+    "folder": "pancakes-bakes",
+    "productSlug": "choconana",
+    "role": "main",
+    "reason": "Front pouch FLOOF TM 150g"
+  },
+  {
+    "sourceFile": "FLOOF Choconana Pancake Mix Pouch-21.png",
+    "status": "review_required",
+    "targetPath": "/images/floof/review/floof-choconana-pancake-mix-pouch-21.png",
+    "folder": "review",
+    "productSlug": "choconana",
+    "role": "review",
+    "reason": "Choconana render uses FLOOF(R) trademark, placeholder text, or Strawberry Pancake pairing; kept in review per TM-only rule."
+  },
+  {
+    "sourceFile": "FLOOF Choconana Pancake Mix Showcase.png",
+    "status": "review_required",
+    "targetPath": "/images/floof/review/floof-choconana-pancake-mix-showcase.png",
+    "folder": "review",
+    "productSlug": "choconana",
+    "role": "review",
+    "reason": "Choconana render uses FLOOF(R) trademark, placeholder text, or Strawberry Pancake pairing; kept in review per TM-only rule."
+  },
+  {
+    "sourceFile": "FLOOF Choconana Pancake Mix Showcase-14.png",
+    "status": "matched",
+    "targetPath": "/images/floof/packaging-labels/floof-choconana-pancake-mix-showcase-14.png",
+    "folder": "packaging-labels",
+    "productSlug": "choconana",
+    "role": "packaging",
+    "reason": "6-panel FLOOF TM Choconana showcase (back notes 'egg if you like' - review)"
+  },
+  {
+    "sourceFile": "FLOOF Choconana Pancake Mix Showcase-2.png",
+    "status": "review_required",
+    "targetPath": "/images/floof/review/floof-choconana-pancake-mix-showcase-2.png",
+    "folder": "review",
+    "productSlug": "choconana",
+    "role": "review",
+    "reason": "Choconana render uses FLOOF(R) trademark, placeholder text, or Strawberry Pancake pairing; kept in review per TM-only rule."
+  },
+  {
+    "sourceFile": "FLOOF Cosmic Crush Mocktail Delight.png",
+    "status": "matched",
+    "targetPath": "/images/floof/mocktail-mixes/floof-cosmic-crush-mocktail-delight.png",
+    "folder": "mocktail-mixes",
+    "productSlug": "cosmic-crush",
+    "role": "main",
+    "reason": "Carton + cocktail glass & cranberries"
+  },
+  {
+    "sourceFile": "FLOOF Cosmic Crush Mocktail Showcase.png",
+    "status": "matched",
+    "targetPath": "/images/floof/packaging-labels/floof-cosmic-crush-mocktail-showcase.png",
+    "folder": "packaging-labels",
+    "productSlug": "cosmic-crush",
+    "role": "label",
+    "reason": "6-panel carton, back label, sachet & glass"
+  },
+  {
+    "sourceFile": "FLOOF Garlic Herb Seasoning Jar-3.png",
+    "status": "review_required",
+    "targetPath": "/images/floof/review/floof-garlic-herb-seasoning-jar-3.png",
+    "folder": "review",
+    "productSlug": null,
+    "role": "review",
+    "reason": "Unlisted/legacy seasoning concept (Italian Herbs / Garlic Herb / Mexican / BBQ / Taco / Chilli Flakes) not in the 6 documented seasonings."
+  },
+  {
+    "sourceFile": "FLOOF Garlic Herb Seasoning Showcase-1.png",
+    "status": "review_required",
+    "targetPath": "/images/floof/review/floof-garlic-herb-seasoning-showcase-1.png",
+    "folder": "review",
+    "productSlug": null,
+    "role": "review",
+    "reason": "Unlisted/legacy seasoning concept (Italian Herbs / Garlic Herb / Mexican / BBQ / Taco / Chilli Flakes) not in the 6 documented seasonings."
+  },
+  {
+    "sourceFile": "FLOOF Italian Herbs Seasoning Jar.png",
+    "status": "review_required",
+    "targetPath": "/images/floof/review/floof-italian-herbs-seasoning-jar.png",
+    "folder": "review",
+    "productSlug": null,
+    "role": "review",
+    "reason": "Unlisted/legacy seasoning concept (Italian Herbs / Garlic Herb / Mexican / BBQ / Taco / Chilli Flakes) not in the 6 documented seasonings."
+  },
+  {
+    "sourceFile": "FLOOF Italian Herbs Seasoning Profile-5.png",
+    "status": "review_required",
+    "targetPath": "/images/floof/review/floof-italian-herbs-seasoning-profile-5.png",
+    "folder": "review",
+    "productSlug": null,
+    "role": "review",
+    "reason": "Unlisted/legacy seasoning concept (Italian Herbs / Garlic Herb / Mexican / BBQ / Taco / Chilli Flakes) not in the 6 documented seasonings."
+  },
+  {
+    "sourceFile": "FLOOF Italian Herbs Seasoning Showcase-2 copy.png",
+    "status": "review_required",
+    "targetPath": "/images/floof/review/floof-italian-herbs-seasoning-showcase-2-copy.png",
+    "folder": "review",
+    "productSlug": null,
+    "role": "review",
+    "reason": "Unlisted/legacy seasoning concept (Italian Herbs / Garlic Herb / Mexican / BBQ / Taco / Chilli Flakes) not in the 6 documented seasonings."
+  },
+  {
+    "sourceFile": "FLOOF Italian Herbs Seasoning Showcase-2.png",
+    "status": "review_required",
+    "targetPath": "/images/floof/review/floof-italian-herbs-seasoning-showcase-2.png",
+    "folder": "review",
+    "productSlug": null,
+    "role": "review",
+    "reason": "Unlisted/legacy seasoning concept (Italian Herbs / Garlic Herb / Mexican / BBQ / Taco / Chilli Flakes) not in the 6 documented seasonings."
+  },
+  {
+    "sourceFile": "FLOOF Italian Herbs Seasoning Triptych-4.png",
+    "status": "review_required",
+    "targetPath": "/images/floof/review/floof-italian-herbs-seasoning-triptych-4.png",
+    "folder": "review",
+    "productSlug": null,
+    "role": "review",
+    "reason": "Unlisted/legacy seasoning concept (Italian Herbs / Garlic Herb / Mexican / BBQ / Taco / Chilli Flakes) not in the 6 documented seasonings."
+  },
+  {
+    "sourceFile": "FLOOF Jeera Jolt Mocktail Set.png",
+    "status": "matched",
+    "targetPath": "/images/floof/mocktail-mixes/floof-jeera-jolt-mocktail-set.png",
+    "folder": "mocktail-mixes",
+    "productSlug": "jeera-jolt",
+    "role": "main",
+    "reason": "Carton + tall iced jaljeera glass"
+  },
+  {
+    "sourceFile": "FLOOF Jeera Jolt Mocktail Triptych.png",
+    "status": "matched",
+    "targetPath": "/images/floof/packaging-labels/floof-jeera-jolt-mocktail-triptych.png",
+    "folder": "packaging-labels",
+    "productSlug": "jeera-jolt",
+    "role": "label",
+    "reason": "Front, back label & sachet triptych"
+  },
+  {
+    "sourceFile": "FLOOF Kairi Kraze Mocktail Showcase.png",
+    "status": "matched",
+    "targetPath": "/images/floof/packaging-labels/floof-kairi-kraze-mocktail-showcase.png",
+    "folder": "packaging-labels",
+    "productSlug": "kairi-kraze",
+    "role": "label",
+    "reason": "Front, back label & sachet triptych"
+  },
+  {
+    "sourceFile": "FLOOF Lime Light Mocktail Collection.png",
+    "status": "matched",
+    "targetPath": "/images/floof/mocktail-mixes/floof-lime-light-mocktail-collection.png",
+    "folder": "mocktail-mixes",
+    "productSlug": "lime-light",
+    "role": "main",
+    "reason": "Carton, back label, sachet & salted-rim glass"
+  },
+  {
+    "sourceFile": "FLOOF Lychee Rose Mocktail Still Life.png",
+    "status": "matched",
+    "targetPath": "/images/floof/lifestyle/floof-lychee-rose-mocktail-still-life.png",
+    "folder": "lifestyle",
+    "productSlug": "rose-tinted",
+    "role": "lifestyle",
+    "reason": "Lifestyle carton + lychee bowl + coupe glass"
+  },
+  {
+    "sourceFile": "FLOOF Melon Drama Mocktail Showcase.png",
+    "status": "matched",
+    "targetPath": "/images/floof/packaging-labels/floof-melon-drama-mocktail-showcase.png",
+    "folder": "packaging-labels",
+    "productSlug": "melon-drama",
+    "role": "label",
+    "reason": "Front carton, back label & sachet with powder"
+  },
+  {
+    "sourceFile": "FLOOF Mexican Seasoning Bottle Label.png",
+    "status": "review_required",
+    "targetPath": "/images/floof/review/floof-mexican-seasoning-bottle-label.png",
+    "folder": "review",
+    "productSlug": null,
+    "role": "review",
+    "reason": "Unlisted/legacy seasoning concept (Italian Herbs / Garlic Herb / Mexican / BBQ / Taco / Chilli Flakes) not in the 6 documented seasonings."
+  },
+  {
+    "sourceFile": "FLOOF Mexican Seasoning Fiesta Collection.png",
+    "status": "review_required",
+    "targetPath": "/images/floof/review/floof-mexican-seasoning-fiesta-collection.png",
+    "folder": "review",
+    "productSlug": null,
+    "role": "review",
+    "reason": "Unlisted/legacy seasoning concept (Italian Herbs / Garlic Herb / Mexican / BBQ / Taco / Chilli Flakes) not in the 6 documented seasonings."
+  },
+  {
+    "sourceFile": "FLOOF Mexican Seasoning Fiesta.png",
+    "status": "review_required",
+    "targetPath": "/images/floof/review/floof-mexican-seasoning-fiesta.png",
+    "folder": "review",
+    "productSlug": null,
+    "role": "review",
+    "reason": "Unlisted/legacy seasoning concept (Italian Herbs / Garlic Herb / Mexican / BBQ / Taco / Chilli Flakes) not in the 6 documented seasonings."
+  },
+  {
+    "sourceFile": "FLOOF Mexican Seasoning Fiesta-2.png",
+    "status": "review_required",
+    "targetPath": "/images/floof/review/floof-mexican-seasoning-fiesta-2.png",
+    "folder": "review",
+    "productSlug": null,
+    "role": "review",
+    "reason": "Unlisted/legacy seasoning concept (Italian Herbs / Garlic Herb / Mexican / BBQ / Taco / Chilli Flakes) not in the 6 documented seasonings."
+  },
+  {
+    "sourceFile": "FLOOF Mint Mojito Mocktail Display.png",
+    "status": "matched",
+    "targetPath": "/images/floof/mocktail-mixes/floof-mint-mojito-mocktail-display.png",
+    "folder": "mocktail-mixes",
+    "productSlug": "mint-condition",
+    "role": "main",
+    "reason": "Carton + sachet + iced mojito glass"
+  },
+  {
+    "sourceFile": "FLOOF Mint Mojito Packaging Collection.png",
+    "status": "matched",
+    "targetPath": "/images/floof/packaging-labels/floof-mint-mojito-packaging-collection.png",
+    "folder": "packaging-labels",
+    "productSlug": "mint-condition",
+    "role": "label",
+    "reason": "Multi-angle carton, sachet & back label"
+  },
+  {
+    "sourceFile": "FLOOF Mocktail Mix Collection.png",
+    "status": "matched",
+    "targetPath": "/images/floof/brand-campaigns/floof-mocktail-mix-collection.png",
+    "folder": "brand-campaigns",
+    "productSlug": "shikanji-shake-up",
+    "role": "campaign",
+    "reason": "All 8 mocktail cartons incl. Shikanji Shake-Up 8 sachets"
+  },
+  {
+    "sourceFile": "FLOOF Pancake Flavours Product Collage-12.png",
+    "status": "review_required",
+    "targetPath": "/images/floof/review/floof-pancake-flavours-product-collage-12.png",
+    "folder": "review",
+    "productSlug": null,
+    "role": "review",
+    "reason": "Multi-flavour pancake sheet featuring Strawberry Pancake Mix alongside Vanilla Cloud/Choconana."
+  },
+  {
+    "sourceFile": "FLOOF Pancake Mix Collection-18.png",
+    "status": "review_required",
+    "targetPath": "/images/floof/review/floof-pancake-mix-collection-18.png",
+    "folder": "review",
+    "productSlug": null,
+    "role": "review",
+    "reason": "Multi-flavour pancake sheet featuring Strawberry Pancake Mix alongside Vanilla Cloud/Choconana."
+  },
+  {
+    "sourceFile": "FLOOF Pancake Mix Flavor Collage-10.png",
+    "status": "review_required",
+    "targetPath": "/images/floof/review/floof-pancake-mix-flavor-collage-10.png",
+    "folder": "review",
+    "productSlug": null,
+    "role": "review",
+    "reason": "Multi-flavour pancake sheet featuring Strawberry Pancake Mix alongside Vanilla Cloud/Choconana."
+  },
+  {
+    "sourceFile": "FLOOF Pancake Mix Flavor Collection-2.png",
+    "status": "review_required",
+    "targetPath": "/images/floof/review/floof-pancake-mix-flavor-collection-2.png",
+    "folder": "review",
+    "productSlug": null,
+    "role": "review",
+    "reason": "Multi-flavour pancake sheet featuring Strawberry Pancake Mix alongside Vanilla Cloud/Choconana."
+  },
+  {
+    "sourceFile": "FLOOF Pancake Mix Flavour Collection-3.png",
+    "status": "review_required",
+    "targetPath": "/images/floof/review/floof-pancake-mix-flavour-collection-3.png",
+    "folder": "review",
+    "productSlug": null,
+    "role": "review",
+    "reason": "Multi-flavour pancake sheet featuring Strawberry Pancake Mix alongside Vanilla Cloud/Choconana."
+  },
+  {
+    "sourceFile": "FLOOF Pancake Mix Flavour Collection-4.png",
+    "status": "review_required",
+    "targetPath": "/images/floof/review/floof-pancake-mix-flavour-collection-4.png",
+    "folder": "review",
+    "productSlug": null,
+    "role": "review",
+    "reason": "Multi-flavour pancake sheet featuring Strawberry Pancake Mix alongside Vanilla Cloud/Choconana."
+  },
+  {
+    "sourceFile": "FLOOF Pancake Mix Flavour Collection-8.png",
+    "status": "review_required",
+    "targetPath": "/images/floof/review/floof-pancake-mix-flavour-collection-8.png",
+    "folder": "review",
+    "productSlug": null,
+    "role": "review",
+    "reason": "Multi-flavour pancake sheet featuring Strawberry Pancake Mix alongside Vanilla Cloud/Choconana."
+  },
+  {
+    "sourceFile": "FLOOF Pancake Mix Flavour Showcase-1.png",
+    "status": "review_required",
+    "targetPath": "/images/floof/review/floof-pancake-mix-flavour-showcase-1.png",
+    "folder": "review",
+    "productSlug": null,
+    "role": "review",
+    "reason": "Multi-flavour pancake sheet featuring Strawberry Pancake Mix alongside Vanilla Cloud/Choconana."
+  },
+  {
+    "sourceFile": "FLOOF Pancake Mix Flavour Showcase-7.png",
+    "status": "review_required",
+    "targetPath": "/images/floof/review/floof-pancake-mix-flavour-showcase-7.png",
+    "folder": "review",
+    "productSlug": null,
+    "role": "review",
+    "reason": "Multi-flavour pancake sheet featuring Strawberry Pancake Mix alongside Vanilla Cloud/Choconana."
+  },
+  {
+    "sourceFile": "FLOOF Pancake Mix Flavour Showcase-9.png",
+    "status": "review_required",
+    "targetPath": "/images/floof/review/floof-pancake-mix-flavour-showcase-9.png",
+    "folder": "review",
+    "productSlug": null,
+    "role": "review",
+    "reason": "Multi-flavour pancake sheet featuring Strawberry Pancake Mix alongside Vanilla Cloud/Choconana."
+  },
+  {
+    "sourceFile": "FLOOF Pancake Mix Product Gallery-2.png",
+    "status": "review_required",
+    "targetPath": "/images/floof/review/floof-pancake-mix-product-gallery-2.png",
+    "folder": "review",
+    "productSlug": null,
+    "role": "review",
+    "reason": "Multi-flavour pancake sheet featuring Strawberry Pancake Mix alongside Vanilla Cloud/Choconana."
+  },
+  {
+    "sourceFile": "FLOOF Pancake Mix Studio Collection-13.png",
+    "status": "review_required",
+    "targetPath": "/images/floof/review/floof-pancake-mix-studio-collection-13.png",
+    "folder": "review",
+    "productSlug": null,
+    "role": "review",
+    "reason": "Multi-flavour pancake sheet featuring Strawberry Pancake Mix alongside Vanilla Cloud/Choconana."
+  },
+  {
+    "sourceFile": "FLOOF Pancake Mixes_ Choconana & Strawberry-4.png",
+    "status": "review_required",
+    "targetPath": "/images/floof/review/floof-pancake-mixes-choconana-strawberry-4.png",
+    "folder": "review",
+    "productSlug": null,
+    "role": "review",
+    "reason": "Legacy/unlisted flavour: Strawberry Pancake Mix is not in the 4 approved pancake flavours (Milkshake Mix has Strawberry/Berry Much)."
+  },
+  {
+    "sourceFile": "FLOOF Peri Peri Seasoning Bottle.png",
+    "status": "matched",
+    "targetPath": "/images/floof/snack-seasonings/floof-peri-peri-seasoning-bottle.png",
+    "folder": "snack-seasonings",
+    "productSlug": "peri-party",
+    "role": "main",
+    "reason": "Front jar 100g mascot bottle (copy says Peri Party 80g confirm)"
+  },
+  {
+    "sourceFile": "FLOOF Peri Peri Seasoning Bottle-2.png",
+    "status": "matched",
+    "targetPath": "/images/floof/snack-seasonings/floof-peri-peri-seasoning-bottle-2.png",
+    "folder": "snack-seasonings",
+    "productSlug": "peri-party",
+    "role": "gallery",
+    "reason": "Side/front bottle angle with chillies & garlic"
+  },
+  {
+    "sourceFile": "FLOOF Peri Peri Seasoning Bottle-3.png",
+    "status": "matched",
+    "targetPath": "/images/floof/packaging-labels/floof-peri-peri-seasoning-bottle-3.png",
+    "folder": "packaging-labels",
+    "productSlug": "peri-party",
+    "role": "label",
+    "reason": "Back label (100g, ingredients, barcode)"
+  },
+  {
+    "sourceFile": "FLOOF Peri Peri Seasoning Showcase.png",
+    "status": "matched",
+    "targetPath": "/images/floof/brand-campaigns/floof-peri-peri-seasoning-showcase.png",
+    "folder": "brand-campaigns",
+    "productSlug": "peri-party",
+    "role": "gallery",
+    "reason": "6-panel bottle, flip-top shaker cap & fries lifestyle"
+  },
+  {
+    "sourceFile": "FLOOF Peri Peri Seasoning Showcase-2.png",
+    "status": "matched",
+    "targetPath": "/images/floof/lifestyle/floof-peri-peri-seasoning-showcase-2.png",
+    "folder": "lifestyle",
+    "productSlug": "peri-party",
+    "role": "lifestyle",
+    "reason": "6-panel bottle & fries pour lifestyle"
+  },
+  {
+    "sourceFile": "FLOOF Pizza Seasoning Bottle Back Label-3.png",
+    "status": "review_required",
+    "targetPath": "/images/floof/review/floof-pizza-seasoning-bottle-back-label-3.png",
+    "folder": "review",
+    "productSlug": "slice-spice",
+    "role": "review",
+    "reason": "Legacy 'Pizza Seasoning' 100g render; candidate visual reference for proposed 'Slice Spice' (Garlic Oregano 40g, awaiting approval)."
+  },
+  {
+    "sourceFile": "FLOOF Pizza Seasoning Product Close-Up-4.png",
+    "status": "review_required",
+    "targetPath": "/images/floof/review/floof-pizza-seasoning-product-close-up-4.png",
+    "folder": "review",
+    "productSlug": "slice-spice",
+    "role": "review",
+    "reason": "Legacy 'Pizza Seasoning' 100g render; candidate visual reference for proposed 'Slice Spice' (Garlic Oregano 40g, awaiting approval)."
+  },
+  {
+    "sourceFile": "FLOOF Pizza Seasoning Product Display-7.png",
+    "status": "review_required",
+    "targetPath": "/images/floof/review/floof-pizza-seasoning-product-display-7.png",
+    "folder": "review",
+    "productSlug": "slice-spice",
+    "role": "review",
+    "reason": "Legacy 'Pizza Seasoning' 100g render; candidate visual reference for proposed 'Slice Spice' (Garlic Oregano 40g, awaiting approval)."
+  },
+  {
+    "sourceFile": "FLOOF Pizza Seasoning Product Shot-5.png",
+    "status": "review_required",
+    "targetPath": "/images/floof/review/floof-pizza-seasoning-product-shot-5.png",
+    "folder": "review",
+    "productSlug": "slice-spice",
+    "role": "review",
+    "reason": "Legacy 'Pizza Seasoning' 100g render; candidate visual reference for proposed 'Slice Spice' (Garlic Oregano 40g, awaiting approval)."
+  },
+  {
+    "sourceFile": "FLOOF Pizza Seasoning Showcase-6.png",
+    "status": "review_required",
+    "targetPath": "/images/floof/review/floof-pizza-seasoning-showcase-6.png",
+    "folder": "review",
+    "productSlug": "slice-spice",
+    "role": "review",
+    "reason": "Legacy 'Pizza Seasoning' 100g render; candidate visual reference for proposed 'Slice Spice' (Garlic Oregano 40g, awaiting approval)."
+  },
+  {
+    "sourceFile": "FLOOF Pizza Seasoning Studio Showcase-1.png",
+    "status": "review_required",
+    "targetPath": "/images/floof/review/floof-pizza-seasoning-studio-showcase-1.png",
+    "folder": "review",
+    "productSlug": "slice-spice",
+    "role": "review",
+    "reason": "Legacy 'Pizza Seasoning' 100g render; candidate visual reference for proposed 'Slice Spice' (Garlic Oregano 40g, awaiting approval)."
+  },
+  {
+    "sourceFile": "FLOOF Rose-Tinted Mocktail Collection.png",
+    "status": "matched",
+    "targetPath": "/images/floof/packaging-labels/floof-rose-tinted-mocktail-collection.png",
+    "folder": "packaging-labels",
+    "productSlug": "rose-tinted",
+    "role": "label",
+    "reason": "Multi-panel carton, back label & sachet"
+  },
+  {
+    "sourceFile": "FLOOF Seasonings Mascot Collection.png",
+    "status": "review_required",
+    "targetPath": "/images/floof/review/floof-seasonings-mascot-collection.png",
+    "folder": "review",
+    "productSlug": null,
+    "role": "review",
+    "reason": "Unlisted/legacy seasoning concept (Italian Herbs / Garlic Herb / Mexican / BBQ / Taco / Chilli Flakes) not in the 6 documented seasonings."
+  },
+  {
+    "sourceFile": "FLOOF Shikanji Mix Packaging Collage-2.png",
+    "status": "review_required",
+    "targetPath": "/images/floof/review/floof-shikanji-mix-packaging-collage-2.png",
+    "folder": "review",
+    "productSlug": "shikanji-shake-up",
+    "role": "review",
+    "reason": "Early render labeled 'Shikanji Mix' / '10 Individual Sachets' instead of approved 'Shikanji Shake-Up' / '8 x 14 g (confirm)'."
+  },
+  {
+    "sourceFile": "FLOOF Shikanji Mix Packaging Collage-3.png",
+    "status": "review_required",
+    "targetPath": "/images/floof/review/floof-shikanji-mix-packaging-collage-3.png",
+    "folder": "review",
+    "productSlug": "shikanji-shake-up",
+    "role": "review",
+    "reason": "Early render labeled 'Shikanji Mix' / '10 Individual Sachets' instead of approved 'Shikanji Shake-Up' / '8 x 14 g (confirm)'."
+  },
+  {
+    "sourceFile": "FLOOF Shikanji Mix Packaging Mockup-1.png",
+    "status": "review_required",
+    "targetPath": "/images/floof/review/floof-shikanji-mix-packaging-mockup-1.png",
+    "folder": "review",
+    "productSlug": "shikanji-shake-up",
+    "role": "review",
+    "reason": "Early render labeled 'Shikanji Mix' / '10 Individual Sachets' instead of approved 'Shikanji Shake-Up' / '8 x 14 g (confirm)'."
+  },
+  {
+    "sourceFile": "FLOOF Shikanji Mix Packaging Mockup-4.png",
+    "status": "review_required",
+    "targetPath": "/images/floof/review/floof-shikanji-mix-packaging-mockup-4.png",
+    "folder": "review",
+    "productSlug": "shikanji-shake-up",
+    "role": "review",
+    "reason": "Early render labeled 'Shikanji Mix' / '10 Individual Sachets' instead of approved 'Shikanji Shake-Up' / '8 x 14 g (confirm)'."
+  },
+  {
+    "sourceFile": "FLOOF Strawberry Pancake Mix Pouch copy.png",
+    "status": "excluded_duplicate",
+    "targetPath": null,
+    "folder": null,
+    "productSlug": null,
+    "role": "duplicate",
+    "reason": "Byte-identical duplicate of FLOOF Strawberry Pancake Mix Pouch.png (SHA256 747C6C2C1AE9)"
+  },
+  {
+    "sourceFile": "FLOOF Strawberry Pancake Mix Pouch.png",
+    "status": "review_required",
+    "targetPath": "/images/floof/review/floof-strawberry-pancake-mix-pouch.png",
+    "folder": "review",
+    "productSlug": null,
+    "role": "review",
+    "reason": "Legacy/unlisted flavour: Strawberry Pancake Mix is not in the 4 approved pancake flavours (Milkshake Mix has Strawberry/Berry Much)."
+  },
+  {
+    "sourceFile": "FLOOF Strawberry Pancake Mix Showcase copy.png",
+    "status": "review_required",
+    "targetPath": "/images/floof/review/floof-strawberry-pancake-mix-showcase-copy.png",
+    "folder": "review",
+    "productSlug": null,
+    "role": "review",
+    "reason": "Legacy/unlisted flavour: Strawberry Pancake Mix is not in the 4 approved pancake flavours (Milkshake Mix has Strawberry/Berry Much)."
+  },
+  {
+    "sourceFile": "FLOOF Strawberry Pancake Mix Showcase.png",
+    "status": "review_required",
+    "targetPath": "/images/floof/review/floof-strawberry-pancake-mix-showcase.png",
+    "folder": "review",
+    "productSlug": null,
+    "role": "review",
+    "reason": "Legacy/unlisted flavour: Strawberry Pancake Mix is not in the 4 approved pancake flavours (Milkshake Mix has Strawberry/Berry Much)."
+  },
+  {
+    "sourceFile": "FLOOF Vanilla Cloud Pancake Mix Showcase.png",
+    "status": "matched",
+    "targetPath": "/images/floof/brand-campaigns/floof-vanilla-cloud-pancake-mix-showcase.png",
+    "folder": "brand-campaigns",
+    "productSlug": "vanilla-cloud",
+    "role": "packaging",
+    "reason": "4-panel brand showcase for Vanilla Cloud"
+  },
+  {
+    "sourceFile": "Garlic Herb Seasoning Showcase-4.png",
+    "status": "review_required",
+    "targetPath": "/images/floof/review/garlic-herb-seasoning-showcase-4.png",
+    "folder": "review",
+    "productSlug": null,
+    "role": "review",
+    "reason": "Unlisted/legacy seasoning concept (Italian Herbs / Garlic Herb / Mexican / BBQ / Taco / Chilli Flakes) not in the 6 documented seasonings."
+  },
+  {
+    "sourceFile": "Italian Herbs Seasoning Back Label-1.png",
+    "status": "review_required",
+    "targetPath": "/images/floof/review/italian-herbs-seasoning-back-label-1.png",
+    "folder": "review",
+    "productSlug": null,
+    "role": "review",
+    "reason": "Unlisted/legacy seasoning concept (Italian Herbs / Garlic Herb / Mexican / BBQ / Taco / Chilli Flakes) not in the 6 documented seasonings."
+  },
+  {
+    "sourceFile": "Kairi Kraze Mocktail Packaging Scene.png",
+    "status": "matched",
+    "targetPath": "/images/floof/mocktail-mixes/kairi-kraze-mocktail-packaging-scene.png",
+    "folder": "mocktail-mixes",
+    "productSlug": "kairi-kraze",
+    "role": "main",
+    "reason": "Carton + rimmed aam panna glass"
+  },
+  {
+    "sourceFile": "Lavender Checkerboard Pouch Still Life-7.png",
+    "status": "matched",
+    "targetPath": "/images/floof/packaging-labels/lavender-checkerboard-pouch-still-life-7.png",
+    "folder": "packaging-labels",
+    "productSlug": "vanilla-cloud",
+    "role": "packaging",
+    "reason": "Side gusset checkerboard pouch profile"
+  },
+  {
+    "sourceFile": "Melon Drama Watermelon Mint Mocktail Mix.png",
+    "status": "matched",
+    "targetPath": "/images/floof/mocktail-mixes/melon-drama-watermelon-mint-mocktail-mix.png",
+    "folder": "mocktail-mixes",
+    "productSlug": "melon-drama",
+    "role": "main",
+    "reason": "Carton + watermelon mint iced glass"
+  },
+  {
+    "sourceFile": "Rose-Tinted Lychee Rose Mocktail Set.png",
+    "status": "matched",
+    "targetPath": "/images/floof/mocktail-mixes/rose-tinted-lychee-rose-mocktail-set.png",
+    "folder": "mocktail-mixes",
+    "productSlug": "rose-tinted",
+    "role": "main",
+    "reason": "Carton + coupe glass with lychee & rose petals"
+  },
+  {
+    "sourceFile": "Side View of Herb Seasoning Bottle-2.png",
+    "status": "review_required",
+    "targetPath": "/images/floof/review/side-view-of-herb-seasoning-bottle-2.png",
+    "folder": "review",
+    "productSlug": null,
+    "role": "review",
+    "reason": "Unlisted/legacy seasoning concept (Italian Herbs / Garlic Herb / Mexican / BBQ / Taco / Chilli Flakes) not in the 6 documented seasonings."
+  },
+  {
+    "sourceFile": "Strawberry Pancake Breakfast Delight.png",
+    "status": "review_required",
+    "targetPath": "/images/floof/review/strawberry-pancake-breakfast-delight.png",
+    "folder": "review",
+    "productSlug": null,
+    "role": "review",
+    "reason": "Legacy/unlisted flavour: Strawberry Pancake Mix is not in the 4 approved pancake flavours (Milkshake Mix has Strawberry/Berry Much)."
+  },
+  {
+    "sourceFile": "Vanilla Cloud Pancake Delight-10.png",
+    "status": "matched",
+    "targetPath": "/images/floof/lifestyle/vanilla-cloud-pancake-delight-10.png",
+    "folder": "lifestyle",
+    "productSlug": "vanilla-cloud",
+    "role": "lifestyle",
+    "reason": "Plated vanilla pancake stack with butter, syrup & pouch"
+  },
+  {
+    "sourceFile": "Vanilla Cloud Pancake Mix Packaging-8.png",
+    "status": "matched",
+    "targetPath": "/images/floof/packaging-labels/vanilla-cloud-pancake-mix-packaging-8.png",
+    "folder": "packaging-labels",
+    "productSlug": "vanilla-cloud",
+    "role": "label",
+    "reason": "Back label mockup (contains illustrative info - pending final label)"
+  },
+  {
+    "sourceFile": "Vanilla Cloud Pancake Mix Packaging-9.png",
+    "status": "matched",
+    "targetPath": "/images/floof/pancakes-bakes/vanilla-cloud-pancake-mix-packaging-9.png",
+    "folder": "pancakes-bakes",
+    "productSlug": "vanilla-cloud",
+    "role": "gallery",
+    "reason": "Front pouch with pancake stack & milk jug"
+  },
+  {
+    "sourceFile": "Vanilla Cloud Pancake Mix Pouch-5.png",
+    "status": "matched",
+    "targetPath": "/images/floof/pancakes-bakes/vanilla-cloud-pancake-mix-pouch-5.png",
+    "folder": "pancakes-bakes",
+    "productSlug": "vanilla-cloud",
+    "role": "main",
+    "reason": "Front pouch 150g ADD MILK SHAKE POUR"
+  },
+  {
+    "sourceFile": "Vanilla Cloud Pancake Mix Shot-6.png",
+    "status": "matched",
+    "targetPath": "/images/floof/pancakes-bakes/vanilla-cloud-pancake-mix-shot-6.png",
+    "folder": "pancakes-bakes",
+    "productSlug": "vanilla-cloud",
+    "role": "gallery",
+    "reason": "Angled pouch with vanilla pods & cloth"
+  },
+  {
+    "sourceFile": "floof-shikanji-shake-up-carton.png",
+    "status": "matched",
+    "targetPath": "/images/floof/mocktail-mixes/floof-shikanji-shake-up-carton.png",
+    "folder": "mocktail-mixes",
+    "productSlug": "shikanji-shake-up",
+    "role": "main",
+    "reason": "Clean crop of Shikanji Shake-Up carton (8 Individual Sachets) from client FLOOF Mocktail Mix Collection.png"
+  }
+]

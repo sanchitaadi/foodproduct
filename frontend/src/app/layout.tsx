@@ -1,16 +1,12 @@
 import type { Metadata } from "next";
 import "@/styles/globals.css";
-import "@/styles/themes.css";
-import { ConceptSwitcherBar } from "@/components/common/ConceptSwitcherBar";
-import { CartDrawer } from "@/components/common/CartDrawer";
-import { ComingSoonModal } from "@/components/common/ComingSoonModal";
+import { StorefrontChrome } from "@/components/floof/StorefrontChrome";
 import ToastContainer from "@/components/common/ToastContainer";
-import QuickViewModal from "@/components/common/QuickViewModal";
-import ProductComparisonModal from "@/components/common/ProductComparisonModal";
 
 export const metadata: Metadata = {
-  title: "Peachy Plate — Gourmet & Artisanal Packaged Food E-Commerce",
-  description: "Artisanal snacks, craft sodas, confectionery, wellness pantry staples, and gourmet provisions. Experience three distinct visual concepts.",
+  title: "FLOOF™ by M/s Primova Foods — Big Flavour. Zero Fuss.",
+  description:
+    "Floof™ is a consumer food brand by M/s Primova Foods. Discover instant pancake mixes, milkshake mixes, zero-proof mocktail & summer mixes, and snack seasonings crafted for Indian kitchens.",
 };
 
 export default function RootLayout({
@@ -20,15 +16,16 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="antialiased min-h-screen flex flex-col bg-neutral-950 text-neutral-100">
-        <ConceptSwitcherBar />
-        <main className="flex-1 flex flex-col">
-          {children}
-        </main>
-        <CartDrawer />
-        <ComingSoonModal />
-        <QuickViewModal />
-        <ProductComparisonModal />
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;0,9..144,900;1,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Shrikhand&family=Space+Mono:wght@400;700&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body className="antialiased min-h-screen bg-floof-cream text-floof-brown font-sans">
+        <StorefrontChrome>{children}</StorefrontChrome>
         <ToastContainer />
       </body>
     </html>

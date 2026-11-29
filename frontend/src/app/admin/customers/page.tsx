@@ -1,203 +1,171 @@
 "use client";
 
-import React, { useState } from "react";
-import { useAdminStore, AdminCustomer } from "@/lib/admin/adminStore";
-import { Users, Search, ShieldCheck, Mail, Phone, MapPin, Star, X } from "lucide-react";
+import React, { useEffect, useState } from "react";
+import { Search, Trash2, Users } from "lucide-react";
+import { useAdminAuth } from "@/hooks/useAdminAuth";
+import { floofApi } from "@/lib/api";
+import { formatIndianDate, formatPricePaise } from "@/lib/formatters";
+import { useToast } from "@/hooks/useToast";
+
+type CustomerRow = Awaited<ReturnType<typeof floofApi.adminCustomers>>["customers"][number];
 
 export default function AdminCustomersPage() {
-  const { customers, updateCustomerStatus } = useAdminStore();
-
+  const { token } = useAdminAuth();
+  const { addToast } = useToast();
+  const [customers, setCustomers] = useState<CustomerRow[]>([]);
   const [search, setSearch] = useState("");
-  const [selectedCustomer, setSelectedCustomer] = useState<AdminCustomer | null>(null);
+  const [confirmDeleteId, setConfirmDeleteId] = useState<number | null>(null);
+  const [deletingId, setDeletingId] = useState<number | null>(null);
+  const [loading, setLoading] = useState(true);
 
-  const filteredCustomers = customers.filter(
+  const load = () => {
+    if (!token) return;
+    floofApi
+      .adminCustomers(token)
+      .then((res) => {
+        setCustomers(res.customers);
+        setLoading(false);
+      })
+      .catch(() => setLoading(false));
+  };
+
+  useEffect(() => {
+    load();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [token]);
+
+  const handleStatusChange = async (c: CustomerRow, next: "active" | "inactive" | "flagged") => {
+    if (!token) return;
+    try {
+      await floofApi.adminUpdateCustomer(c.id, next, token);
+      addToast("Customer status updated", c.email, "success");
+      load();
+    } catch (err) {
+      addToast("Update failed", err instanceof Error ? err.message : "Could not update status.", "warning");
+    }
+  };
+
+  const handleDelete = async (c: CustomerRow) => {
+    if (!token) return;
+    setDeletingId(c.id);
+    try {
+      await floofApi.adminDeleteCustomer(c.id, token);
+      addToast("Customer user deleted", c.email, "info");
+      setConfirmDeleteId(null);
+      load();
+    } catch (err) {
+      addToast("Delete blocked", err instanceof Error ? err.message : "Could not delete customer.", "warning");
+    } finally {
+      setDeletingId(null);
+    }
+  };
+
+  if (loading) return <div className="py-10 font-mono text-sm">Loading customers...</div>;
+
+  const q = search.trim().toLowerCase();
+  const visible = customers.filter(
     (c) =>
-      c.name.toLowerCase().includes(search.toLowerCase()) ||
-      c.email.toLowerCase().includes(search.toLowerCase()) ||
-      c.phone.includes(search) ||
-      c.city.toLowerCase().includes(search.toLowerCase())
+      !q ||
+      c.name.toLowerCase().includes(q) ||
+      c.email.toLowerCase().includes(q) ||
+      (c.phone || "").toLowerCase().includes(q)
   );
 
   return (
-    <div className="space-y-6 font-sans">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-800">
-        <div>
-          <h1 className="text-2xl sm:text-3xl font-bold font-serif text-white tracking-wide">
-            Customer Patrons & CRM
-          </h1>
-          <p className="text-xs text-slate-400 font-mono mt-1">
-            Registered patrons, delivery destinations, GSTIN records, and lifetime value across all 3 concepts.
-          </p>
-        </div>
+    <div className="space-y-6">
+      <div>
+        <h1 className="font-display text-3xl text-floof-plum">
+          Customer Directory ({customers.length})
+        </h1>
+        <p className="text-xs font-semibold text-floof-brown/75">
+          Registered buyers &amp; migrated customer accounts preserved during rebuild. Order
+          snapshots remain intact if an account is deleted.
+        </p>
       </div>
 
-      {/* Search */}
-      <div className="relative max-w-md text-xs font-mono">
+      <div className="relative max-w-md">
+        <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-floof-plum" />
         <input
           type="text"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          placeholder="Search by patron name, email, phone, or city..."
-          className="w-full bg-[#0F172A] border border-slate-800 rounded-xl px-4 py-2.5 text-white placeholder:text-slate-500"
+          placeholder="Search customer by name, email, or phone..."
+          className="w-full rounded-xl border-2 border-floof-brown bg-white py-2 pl-9 pr-3 text-xs font-bold"
         />
-        <Search className="w-4 h-4 text-slate-500 absolute right-3 top-3" />
       </div>
 
-      {/* Customer Table */}
-      <div className="bg-[#0F172A] border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs font-mono min-w-[700px]">
-            <thead className="bg-slate-900/80 border-b border-slate-800 text-slate-400 uppercase text-[10px]">
-              <tr>
-                <th className="py-3 px-4">Patron Name</th>
-                <th className="py-3 px-4">Contact Coordinates</th>
-                <th className="py-3 px-4">Primary Location</th>
-                <th className="py-3 px-4">GSTIN Status</th>
-                <th className="py-3 px-4 text-right">Lifetime Spend</th>
-                <th className="py-3 px-4">Patron Tier</th>
-                <th className="py-3 px-4 text-right">Actions</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-800/60">
-              {filteredCustomers.map((c) => (
-                <tr key={c.id} className="hover:bg-slate-800/40 transition-colors">
-                  <td className="py-3 px-4">
-                    <div className="font-bold text-white font-sans text-sm">{c.name}</div>
-                    <div className="text-[10px] text-slate-500">ID: {c.id}</div>
-                  </td>
-
-                  <td className="py-3 px-4">
-                    <div className="text-slate-300">{c.email}</div>
-                    <div className="text-[10px] text-slate-500">{c.phone}</div>
-                  </td>
-
-                  <td className="py-3 px-4 text-slate-300">
-                    {c.city}, {c.state} ({c.pincode})
-                  </td>
-
-                  <td className="py-3 px-4">
-                    {c.gstin ? (
-                      <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-mono text-[10px]">
-                        {c.gstin}
-                      </span>
-                    ) : (
-                      <span className="text-[10px] text-slate-500 italic">B2C Retail</span>
-                    )}
-                  </td>
-
-                  <td className="py-3 px-4 text-right">
-                    <div className="font-bold text-amber-400 text-sm">₹{c.totalSpend.toFixed(2)}</div>
-                    <div className="text-[10px] text-slate-500">{c.totalOrders} Orders</div>
-                  </td>
-
-                  <td className="py-3 px-4">
-                    <span
-                      className={`text-[9px] px-2 py-0.5 rounded font-bold uppercase ${
-                        c.status === "vip"
-                          ? "bg-purple-500/20 text-purple-300 border border-purple-500/30"
-                          : c.status === "flagged"
-                          ? "bg-rose-500/20 text-rose-400 border border-rose-500/30"
-                          : "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30"
-                      }`}
-                    >
-                      {c.status}
-                    </span>
-                  </td>
-
-                  <td className="py-3 px-4 text-right">
-                    <button
-                      onClick={() => setSelectedCustomer(c)}
-                      className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold"
-                    >
-                      Inspect Profile
-                    </button>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      {/* Customer Detail Modal */}
-      {selectedCustomer && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-          <div className="relative w-full max-w-md bg-[#0F172A] border border-slate-700 rounded-3xl p-6 shadow-2xl space-y-5 text-xs font-mono">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-800">
-              <h3 className="font-bold font-serif text-white text-lg">{selectedCustomer.name}</h3>
-              <button onClick={() => setSelectedCustomer(null)} className="text-slate-400 hover:text-white">
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            <div className="space-y-3">
-              <div className="flex justify-between">
-                <span className="text-slate-400">Patron ID:</span>
-                <span className="font-bold text-white">{selectedCustomer.id}</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-slate-400">Email:</span>
-                <span className="text-white">{selectedCustomer.email}</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-slate-400">Phone:</span>
-                <span className="text-white">{selectedCustomer.phone}</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-slate-400">Registered:</span>
-                <span className="text-slate-300">{selectedCustomer.registeredAt.slice(0, 10)}</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-slate-400">GSTIN Tax Registration:</span>
-                <span className="text-emerald-400 font-bold">{selectedCustomer.gstin || "None (Retail)"}</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-slate-400">Total Lifetime Value:</span>
-                <span className="text-amber-400 font-bold text-sm">₹{selectedCustomer.totalSpend.toFixed(2)}</span>
-              </div>
-
-              <div className="pt-3 border-t border-slate-800 space-y-2">
-                <span className="text-slate-400 block font-bold">Tier Management</span>
-                <div className="flex gap-2">
-                  <button
-                    onClick={() => updateCustomerStatus(selectedCustomer.id, "active")}
-                    className={`px-3 py-1.5 rounded-lg font-bold text-xs ${
-                      selectedCustomer.status === "active" ? "bg-emerald-500 text-black" : "bg-slate-800 text-slate-300"
-                    }`}
-                  >
-                    Active
-                  </button>
-                  <button
-                    onClick={() => updateCustomerStatus(selectedCustomer.id, "vip")}
-                    className={`px-3 py-1.5 rounded-lg font-bold text-xs ${
-                      selectedCustomer.status === "vip" ? "bg-purple-500 text-white" : "bg-slate-800 text-slate-300"
-                    }`}
-                  >
-                    VIP Patron
-                  </button>
-                  <button
-                    onClick={() => updateCustomerStatus(selectedCustomer.id, "flagged")}
-                    className={`px-3 py-1.5 rounded-lg font-bold text-xs ${
-                      selectedCustomer.status === "flagged" ? "bg-rose-500 text-white" : "bg-slate-800 text-slate-300"
-                    }`}
-                  >
-                    Flagged
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <div className="pt-4 border-t border-slate-800 flex justify-end">
-              <button
-                onClick={() => setSelectedCustomer(null)}
-                className="px-4 py-2 bg-slate-800 text-slate-200 rounded-xl"
-              >
-                Close
-              </button>
-            </div>
+      <div className="space-y-3">
+        {visible.length === 0 ? (
+          <div className="rounded-2xl border-2 border-floof-brown bg-white p-8 text-center text-sm text-floof-brown/75">
+            No customer accounts match your filter.
           </div>
-        </div>
-      )}
+        ) : (
+          visible.map((c) => (
+            <div
+              key={c.id}
+              className="rounded-2xl border-2 border-floof-brown bg-white p-4 shadow-retro-sm flex flex-wrap items-center justify-between gap-4 text-xs"
+            >
+              <div>
+                <div className="flex items-center gap-2">
+                  <Users className="h-4 w-4 text-floof-plum" />
+                  <span className="font-bold text-sm text-floof-plum">{c.name}</span>
+                </div>
+                <p className="font-mono text-floof-brown/80">
+                  {c.email} {c.phone ? `• ${c.phone}` : ""}
+                </p>
+                <p className="text-floof-brown/65">
+                  Joined {formatIndianDate(c.created_at)} • Orders: {c.total_orders} • Value:{" "}
+                  {formatPricePaise(c.total_spend_paise)}
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <select
+                  aria-label={`Status for ${c.email}`}
+                  value={c.status}
+                  onChange={(e) =>
+                    handleStatusChange(c, e.target.value as "active" | "inactive" | "flagged")
+                  }
+                  className="rounded-xl border-2 border-floof-brown bg-floof-ivory px-3 py-1.5 font-mono text-xs font-bold"
+                >
+                  <option value="active">active</option>
+                  <option value="inactive">inactive</option>
+                  <option value="flagged">flagged</option>
+                </select>
+
+                {confirmDeleteId === c.id ? (
+                  <div className="inline-flex items-center gap-1.5 rounded-xl border-2 border-floof-red bg-rose-50 px-2.5 py-1">
+                    <button
+                      type="button"
+                      disabled={deletingId === c.id}
+                      onClick={() => handleDelete(c)}
+                      className="rounded-lg bg-floof-red px-2.5 py-1 font-mono text-[10px] font-black uppercase text-white hover:bg-red-700 disabled:opacity-50"
+                    >
+                      {deletingId === c.id ? "Deleting..." : "Confirm Delete"}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setConfirmDeleteId(null)}
+                      className="rounded-lg border border-floof-brown/30 bg-white px-2.5 py-1 font-mono text-[10px] font-bold text-floof-brown hover:bg-floof-ivory"
+                    >
+                      Cancel
+                    </button>
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    aria-label={`Delete customer ${c.email}`}
+                    onClick={() => setConfirmDeleteId(c.id)}
+                    className="inline-flex items-center gap-1 rounded-xl border border-floof-brown/35 px-3 py-1.5 font-mono text-[11px] font-bold text-floof-red hover:bg-rose-50"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" /> Delete
+                  </button>
+                )}
+              </div>
+            </div>
+          ))
+        )}
+      </div>
     </div>
   );
 }

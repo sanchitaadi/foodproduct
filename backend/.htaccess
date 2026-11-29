@@ -1,0 +1,19 @@
+# FLOOF(TM) BY M/S PRIMOVA FOODS — Backend Root Protection
+# Blocks direct web access to environment files, SQL dumps, storage uploads, and logs.
+
+Options -Indexes
+
+<FilesMatch "(^\.|\.env|composer\.(json|lock)|database\.sql|\.sql$|\.log$)">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(storage|database)(/|$) - [F,L]
+</IfModule>

@@ -1,23 +1,21 @@
 "use client";
 
 import { create } from "zustand";
-import { DemoProduct } from "@/lib/demo-catalog";
+import type { Product } from "@/types/floof";
 
 interface QuickViewState {
-  selectedProduct: DemoProduct | null;
+  selectedProduct: Product | null;
   isOpen: boolean;
-  concept: "flavourverse" | "purepantry" | "snackattack";
-  openQuickView: (product: DemoProduct, concept?: "flavourverse" | "purepantry" | "snackattack") => void;
+  openQuickView: (product: Product) => void;
   closeQuickView: () => void;
 }
 
 export const useQuickView = create<QuickViewState>()((set) => ({
   selectedProduct: null,
   isOpen: false,
-  concept: "flavourverse",
 
-  openQuickView: (product, concept = "flavourverse") => {
-    set({ selectedProduct: product, isOpen: true, concept });
+  openQuickView: (product) => {
+    set({ selectedProduct: product, isOpen: true });
   },
 
   closeQuickView: () => {

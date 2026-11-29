@@ -1,63 +1,88 @@
 <?php
 /**
- * PEACHY PLATE — ReviewController
- * Customer Reviews & Ratings Submission
+ * FLOOF(TM) BY M/S PRIMOVA FOODS — Authentic Customer Reviews (Zero Fabricated Reviews)
  */
+declare(strict_types=1);
 
-namespace PeachyPlate\Controllers;
+namespace Floof\Controllers;
 
-use PeachyPlate\Config\Database;
+use Floof\Config\Auth;
+use Floof\Config\Database;
+use Floof\Config\Response;
 
-class ReviewController {
-    public static function index(string $productId): void {
-        $reviews = [
-            [
-                'id' => 1,
-                'product_id' => $productId,
-                'author' => 'Aniket R.',
-                'location' => 'Mumbai, India',
-                'rating' => 5,
-                'verified_buyer' => true,
-                'title' => 'Unreal crunch and seasoning',
-                'comment' => 'Tastes fresh and crisp without feeling soaked in grease. Perfect balance of spices.',
-                'date' => '2026-02-12'
-            ],
-            [
-                'id' => 2,
-                'product_id' => $productId,
-                'author' => 'Pooja V.',
-                'location' => 'Bengaluru, India',
-                'rating' => 5,
-                'verified_buyer' => true,
-                'title' => 'Best late night snack',
-                'comment' => 'Packaging is super cool and arrived in 2 days in mint condition.',
-                'date' => '2026-02-10'
-            ]
-        ];
-
-        echo json_encode([
-            'success' => true,
-            'productId' => $productId,
-            'count' => count($reviews),
-            'reviews' => $reviews
-        ]);
+class ReviewController
+{
+    public static function approvedGlobal(): void
+    {
+        $pdo = Database::getConnection();
+        $stmt = $pdo->query("
+            SELECT r.id, r.product_id, r.author_name, r.author_city, r.rating, r.title, r.comment, r.is_verified_buyer, r.created_at,
+                   p.name AS product_name, p.slug AS product_slug
+            FROM reviews r
+            INNER JOIN products p ON p.id = r.product_id AND p.publish_status = 'published' AND p.deleted_at IS NULL
+            WHERE r.status = 'approved'
+            ORDER BY r.created_at DESC
+            LIMIT 12
+        ");
+        Response::ok(['reviews' => $stmt->fetchAll()]);
     }
 
-    public static function store(): void {
-        $input = json_decode(file_get_contents('php://input'), true) ?? [];
-        $rating = (int)($input['rating'] ?? 5);
-        $comment = trim($input['comment'] ?? '');
+    public static function index(string $slug): void
+    {
+        $pdo = Database::getConnection();
+        $stmt = $pdo->prepare("
+            SELECT r.id, r.author_name, r.author_city, r.rating, r.title, r.comment, r.is_verified_buyer, r.created_at
+            FROM reviews r
+            INNER JOIN products p ON p.id = r.product_id
+            WHERE p.slug = :slug AND r.status = 'approved'
+            ORDER BY r.created_at DESC
+        ");
+        $stmt->execute(['slug' => $slug]);
+        Response::ok(['reviews' => $stmt->fetchAll()]);
+    }
 
-        if (empty($comment)) {
-            http_response_code(422);
-            echo json_encode(['success' => false, 'message' => 'Please provide review comments.']);
-            return;
+    public static function store(): void
+    {
+        $pdo = Database::getConnection();
+        $user = Auth::requireUser($pdo);
+        $input = Response::body();
+
+        $productId = (int)($input['productId'] ?? 0);
+        $rating = (int)($input['rating'] ?? 0);
+        $title = trim((string)($input['title'] ?? ''));
+        $comment = trim((string)($input['comment'] ?? ''));
+        $city = trim((string)($input['authorCity'] ?? ''));
+
+        if ($productId <= 0 || $rating < 1 || $rating > 5 || mb_strlen($comment) < 5) {
+            Response::error('Valid productId, rating (1-5), and comment are required.', 422);
         }
 
-        http_response_code(201);
-        echo json_encode([
-            'success' => true,
-            'message' => 'Thank you! Your verified review has been submitted.'
+        // Check if user actually ordered this product to set is_verified_buyer honestly
+        $vb = $pdo->prepare("
+            SELECT COUNT(*) FROM orders o
+            INNER JOIN order_items oi ON oi.order_id = o.id
+            WHERE (o.user_id = :uid OR LOWER(o.customer_email) = :email) AND oi.product_id = :pid
+        ");
+        $vb->execute(['uid' => $user['id'], 'email' => strtolower($user['email']), 'pid' => $productId]);
+        $isVerified = ((int)$vb->fetchColumn()) > 0 ? 1 : 0;
+
+        $stmt = $pdo->prepare("
+            INSERT INTO reviews (product_id, user_id, author_name, author_city, rating, title, comment, status, is_verified_buyer)
+            VALUES (:pid, :uid, :name, :city, :rating, :title, :comment, 'pending', :vb)
+        ");
+        $stmt->execute([
+            'pid' => $productId,
+            'uid' => $user['id'],
+            'name' => $user['name'],
+            'city' => $city !== '' ? $city : null,
+            'rating' => $rating,
+            'title' => $title !== '' ? $title : null,
+            'comment' => $comment,
+            'vb' => $isVerified,
+        ]);
+
+        Response::created([
+            'message' => 'Thank you! Your review has been submitted for moderation.',
         ]);
     }
 }

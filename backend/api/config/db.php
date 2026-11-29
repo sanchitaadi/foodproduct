@@ -1,41 +1,49 @@
 <?php
 /**
- * PEACHY PLATE — Database Connection Service (PDO MySQL)
- * cPanel & Production Ready with Environment Fallback
+ * FLOOF(TM) BY M/S PRIMOVA FOODS — PDO MySQL Connection
+ * Zero hardcoded credentials; loads strictly from environment / .env.
  */
+declare(strict_types=1);
 
-namespace PeachyPlate\Config;
+namespace Floof\Config;
 
 use PDO;
 use PDOException;
+use RuntimeException;
 
-class Database {
+class Database
+{
     private static ?PDO $instance = null;
 
-    public static function getConnection(): ?PDO {
-        if (self::$instance === null) {
-            $host = getenv('DB_HOST') ?: ($_ENV['DB_HOST'] ?? 'localhost');
-            $port = getenv('DB_PORT') ?: ($_ENV['DB_PORT'] ?? '3306');
-            $dbname = getenv('DB_NAME') ?: ($_ENV['DB_NAME'] ?? 'peachy_plate_db');
-            $username = getenv('DB_USER') ?: ($_ENV['DB_USER'] ?? 'root');
-            $password = getenv('DB_PASS') ?: ($_ENV['DB_PASS'] ?? '');
+    public static function getConnection(): PDO
+    {
+        if (self::$instance instanceof PDO) {
+            return self::$instance;
+        }
 
-            $dsn = "mysql:host={$host};port={$port};dbname={$dbname};charset=utf8mb4";
+        $host = Env::get('DB_HOST', 'localhost');
+        $port = Env::get('DB_PORT', '3306');
+        $dbname = Env::get('DB_NAME');
+        $user = Env::get('DB_USER');
+        $pass = Env::get('DB_PASS', '');
 
-            $options = [
-                PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
-                PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-                PDO::ATTR_EMULATE_PREPARES   => false,
-                PDO::MYSQL_ATTR_INIT_COMMAND => "SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci"
-            ];
+        if (!$dbname || !$user) {
+            throw new RuntimeException('Database configuration missing. Configure DB_NAME and DB_USER in backend/.env.');
+        }
 
-            try {
-                self::$instance = new PDO($dsn, $username, $password, $options);
-            } catch (PDOException $e) {
-                // If MySQL is not running or unconfigured (e.g. during local offline dev or testing),
-                // return null and controllers will use high-fidelity simulated repository fallback.
-                self::$instance = null;
-            }
+        $dsn = "mysql:host={$host};port={$port};dbname={$dbname};charset=utf8mb4";
+        $options = [
+            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+            PDO::ATTR_EMULATE_PREPARES => false,
+        ];
+
+        try {
+            self::$instance = new PDO($dsn, $user, $pass ?? '', $options);
+            self::$instance->exec("SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci");
+            self::$instance->exec("SET time_zone = '+05:30'");
+        } catch (PDOException $e) {
+            throw new RuntimeException('Database connection failed: ' . $e->getMessage(), 503);
         }
 
         return self::$instance;

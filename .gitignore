@@ -16,6 +16,8 @@ dist/
 *.zip
 *.tar.gz
 build_cpanel/
+dist_cpanel/
+_archive/
 
 # Misc
 .DS_Store

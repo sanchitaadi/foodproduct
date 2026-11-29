@@ -3,138 +3,122 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { UserPlus, Mail, Lock, Phone, User, ArrowRight, ArrowLeft } from "lucide-react";
+import { UserPlus } from "lucide-react";
 import { useCustomerAuth } from "@/hooks/useCustomerAuth";
+import { useToast } from "@/hooks/useToast";
+import { FloofLogo } from "@/components/floof/FloofLogo";
 
-export default function CustomerRegisterPage() {
+export default function RegisterPage() {
   const router = useRouter();
-  const { register } = useCustomerAuth();
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    password: "",
-  });
+  const { register, isLoading } = useCustomerAuth();
+  const { addToast } = useToast();
+
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.email.includes("@")) {
-      setError("Please provide a valid email address.");
+    setError(null);
+    if (password.length < 6) {
+      setError("Password must be at least 6 characters.");
       return;
     }
-    const ok = register(formData.name, formData.email, formData.phone, formData.password);
-    if (ok) {
+    try {
+      const user = await register({
+        name: name.trim(),
+        email: email.trim(),
+        phone: phone.trim() || undefined,
+        password,
+      });
+      addToast("Account created!", `Welcome to Floof™, ${user.name}`, "success");
       router.push("/account");
-    } else {
-      setError("Registration could not be completed.");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not register account.");
     }
   };
 
   return (
-    <div className="min-h-screen bg-[#0D0D11] text-zinc-100 py-16 px-4 flex items-center justify-center font-sans selection:bg-[#CCFF00] selection:text-black">
-      <div className="w-full max-w-md space-y-6">
-        <Link
-          href="/concepts"
-          className="inline-flex items-center gap-1.5 text-xs font-mono text-zinc-400 hover:text-[#CCFF00] transition-colors"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          <span>BACK TO CONCEPTS SHOWCASE</span>
-        </Link>
+    <div className="mx-auto flex w-full max-w-md flex-col justify-center px-4 py-12 sm:py-16">
+      <div className="rounded-4xl border-3 border-floof-brown bg-floof-paper p-6 sm:p-8 shadow-retro space-y-6">
+        <div className="text-center space-y-2">
+          <div className="flex justify-center">
+            <FloofLogo variant="plum" size="md" />
+          </div>
+          <h1 className="font-display text-3xl text-floof-plum">Create Account</h1>
+          <p className="text-xs font-semibold text-floof-brown/75">
+            Save shipping addresses, manage your wishlist, and view order status updates.
+          </p>
+        </div>
 
-        <div className="bg-zinc-900/90 border border-zinc-800 rounded-3xl p-8 space-y-6 shadow-2xl">
-          <div className="text-center space-y-2">
-            <div className="w-12 h-12 rounded-2xl bg-[#CCFF00]/10 border border-[#CCFF00]/30 text-[#CCFF00] flex items-center justify-center mx-auto mb-2">
-              <UserPlus className="w-6 h-6" />
-            </div>
-            <h1 className="text-2xl font-black text-white uppercase tracking-tight">Create Account</h1>
-            <p className="text-xs text-zinc-400">
-              Join the Gen-Z packaged food collective for order tracking and exclusive batch drops
-            </p>
+        {error && (
+          <div className="rounded-2xl border-2 border-floof-red bg-floof-red/10 px-4 py-3 text-xs font-bold text-floof-red">
+            {error}
+          </div>
+        )}
+
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
+            <label className="block font-mono text-[11px] font-black uppercase mb-1">Full Name *</label>
+            <input
+              type="text"
+              required
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              className="w-full rounded-xl border-2 border-floof-brown bg-floof-ivory px-3.5 py-2.5 text-sm font-semibold"
+            />
+          </div>
+          <div>
+            <label className="block font-mono text-[11px] font-black uppercase mb-1">
+              Email Address *
+            </label>
+            <input
+              type="email"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className="w-full rounded-xl border-2 border-floof-brown bg-floof-ivory px-3.5 py-2.5 text-sm font-semibold"
+            />
+          </div>
+          <div>
+            <label className="block font-mono text-[11px] font-black uppercase mb-1">
+              Phone Number (Optional)
+            </label>
+            <input
+              type="tel"
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+              placeholder="+91 98XXXXXXXX"
+              className="w-full rounded-xl border-2 border-floof-brown bg-floof-ivory px-3.5 py-2.5 text-sm font-semibold"
+            />
+          </div>
+          <div>
+            <label className="block font-mono text-[11px] font-black uppercase mb-1">
+              Password (min 6 chars) *
+            </label>
+            <input
+              type="password"
+              required
+              minLength={6}
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className="w-full rounded-xl border-2 border-floof-brown bg-floof-ivory px-3.5 py-2.5 text-sm font-semibold"
+            />
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div>
-              <label className="block text-xs font-mono text-zinc-400 mb-1">Full Name</label>
-              <div className="relative">
-                <User className="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
-                <input
-                  type="text"
-                  required
-                  value={formData.name}
-                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  placeholder="Karan Mehra"
-                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl pl-10 pr-3.5 py-2.5 text-xs text-white outline-none focus:border-[#CCFF00]"
-                />
-              </div>
-            </div>
+          <button type="submit" disabled={isLoading} className="w-full floof-btn-primary py-3.5 text-xs">
+            <UserPlus className="h-4 w-4" />
+            {isLoading ? "Creating Account..." : "Register"}
+          </button>
+        </form>
 
-            <div>
-              <label className="block text-xs font-mono text-zinc-400 mb-1">Email Address</label>
-              <div className="relative">
-                <Mail className="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
-                <input
-                  type="email"
-                  required
-                  value={formData.email}
-                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  placeholder="karan@domain.com"
-                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl pl-10 pr-3.5 py-2.5 text-xs text-white outline-none focus:border-[#CCFF00]"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-xs font-mono text-zinc-400 mb-1">Mobile (+91)</label>
-              <div className="relative">
-                <Phone className="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
-                <input
-                  type="tel"
-                  required
-                  value={formData.phone}
-                  onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                  placeholder="+91 98765 43210"
-                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl pl-10 pr-3.5 py-2.5 text-xs text-white outline-none focus:border-[#CCFF00]"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-xs font-mono text-zinc-400 mb-1">Password</label>
-              <div className="relative">
-                <Lock className="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
-                <input
-                  type="password"
-                  required
-                  value={formData.password}
-                  onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                  placeholder="••••••••"
-                  className="w-full bg-zinc-950 border border-zinc-800 rounded-xl pl-10 pr-3.5 py-2.5 text-xs text-white outline-none focus:border-[#CCFF00]"
-                />
-              </div>
-            </div>
-
-            {error && (
-              <div className="p-3 bg-rose-950/40 border border-rose-500/40 rounded-xl text-xs text-rose-400">
-                {error}
-              </div>
-            )}
-
-            <button
-              type="submit"
-              className="w-full py-3.5 rounded-xl bg-[#CCFF00] hover:bg-white text-black font-mono font-black text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-2"
-            >
-              <span>Create Account</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
-          </form>
-
-          <div className="text-center text-xs text-zinc-500">
-            Already registered?{" "}
-            <Link href="/login" className="text-[#CCFF00] hover:underline font-bold">
-              Sign In
-            </Link>
-          </div>
+        <div className="border-t border-floof-brown/15 pt-4 text-center text-xs font-bold">
+          Already registered?{" "}
+          <Link href="/login" className="text-floof-blue hover:underline">
+            Sign in
+          </Link>
         </div>
       </div>
     </div>

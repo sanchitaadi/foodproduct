@@ -1,106 +1,33 @@
-# cPanel & Production Deployment Guide: Peachy Plate 4-Brand E-Commerce Platform
+# FLOOF™ by M/s Primova Foods — cPanel Shared Hosting Deployment Guide
 
-This guide explains how to deploy both the **Next.js frontend** and the **PHP 8.2+ REST API with MySQL** onto a standard cPanel, VPS, or Apache/LiteSpeed web host.
+This platform deploys cleanly on standard cPanel shared hosting (Apache or LiteSpeed + PHP 8.2+ + MySQL / MariaDB) with **zero Node.js runtime required in production**.
 
----
+## Package Architecture
+Running `.\package_cpanel.ps1` compiles the Next.js static export (`NEXT_PUBLIC_API_URL=/api/v1`) and generates `dist_cpanel/floof-primova-cpanel-deploy.zip` containing:
+- `public_html/`: Static HTML/CSS/JS bundles for all storefront & Admin pages, `/images/floof/**` client product photography, `.htaccess` routing & secret guards, `/api/` PHP 8.2 REST controllers, `cpanel_setup.php`, and empty `storage/uploads/` & `storage/logs/`.
+- `database/`: `database.sql` (combined schema + approved catalogue seed), `migrations/001_floof_schema.sql`, and `seeders/001_floof_seed.sql`.
 
-## 1. Architecture Overview
+## Step-by-Step cPanel Deployment
+1. **Create Database in cPanel**:
+   - Open **MySQL® Databases** (or MariaDB) in cPanel.
+   - Create a database (e.g. `cpaneluser_floof_primova`) and database user with a strong password, then assign **ALL PRIVILEGES**.
+2. **Upload Files**:
+   - Open **File Manager → `public_html`** and upload & extract `public_html/` contents from `floof-primova-cpanel-deploy.zip` directly into `public_html/`.
+   - Verify `.htaccess` is present inside `public_html/` (enable *Show Hidden Files* in File Manager settings).
+   - Ensure `public_html/storage/uploads/` and `public_html/storage/logs/` have `0755` permissions.
+3. **Run 1-Click Installer**:
+   - Visit `https://yourdomain.com/cpanel_setup.php` over HTTPS.
+   - Confirm all PHP 8.2+ checks (`pdo_mysql`, `openssl`, `mbstring`, `fileinfo`, `json`) show `READY`.
+   - Enter your cPanel Database Host (`localhost`), Port (`3306`), Database Name, Username, Password, Website URL, and a **new custom Super Admin password (min 10 chars)**.
+   - Click **Import Schema, Seed Catalogue & Generate .env**.
+4. **Post-Install Security Hardening (MANDATORY)**:
+   - Immediately **delete** `public_html/cpanel_setup.php` and `public_html/database/` from cPanel File Manager!
+   - Confirm `public_html/.env` has `0600` permissions and contains `APP_ENV=production` plus a unique 64-character `APP_SECRET`.
+   - Test opening `https://yourdomain.com/.env` — Apache `.htaccess` must return **403 Forbidden**.
+   - Test opening `https://yourdomain.com/api/v1/health` — must return HTTP `200` JSON with `"paymentGateway":"coming_soon"`.
+5. **Client Catalogue Sign-off in Admin**:
+   - Sign in at `https://yourdomain.com/admin/login` using `admin@primovafoods.com`.
+   - Complete pricing (`MRP` and selling price), verify final printed label fields (`Ingredients`, `Nutrition`, `Manufacturer`, `FSSAI`), review `Pending Review` images under `/admin/images`, and publish Legal Policies & Proposed Seasonings only after final approval.
 
-- **Frontend**: Next.js App Router (TypeScript, Tailwind CSS, Framer Motion, GSAP, Lucide React).
-- **Backend API**: Structured PHP 8.2+ REST API with PDO prepared statements and JWT tokens.
-- **Database**: MySQL 8.0+ / MariaDB with UTF-8 mb4 encoding (15 unified modules).
-- **Routing**: Clean REST API at `/api/v1/...` served via Apache mod_rewrite / `.htaccess`.
-
----
-
-## 2. Directory Structure for cPanel
-
-```
-public_html/
-├── api/                   # PHP REST API (from peachy-plate/backend/api)
-│   ├── config/
-│   │   ├── db.php
-│   │   ├── cors.php
-│   │   └── auth.php
-│   ├── controllers/
-│   │   ├── AuthController.php
-│   │   ├── ProductController.php
-│   │   ├── CategoryController.php
-│   │   ├── OrderController.php
-│   │   ├── InventoryController.php
-│   │   ├── ReviewController.php
-│   │   ├── WishlistController.php
-│   │   ├── ContactController.php
-│   │   ├── NewsletterController.php
-│   │   ├── DiscountController.php
-│   │   └── SettingsController.php
-│   ├── .htaccess          # Rewrites requests to index.php
-│   └── index.php          # Front Controller Router
-├── database/
-│   └── database.sql       # MySQL schema and initial seed data
-├── cpanel_setup.php       # 1-Click web installer and database migration runner
-└── (Next.js static export files or Node.js reverse proxy)
-```
-
----
-
-## 3. Step-by-Step Deployment
-
-### Step A: Database Setup in cPanel
-
-1. Log into your **cPanel** dashboard.
-2. Click **MySQL® Database Wizard**:
-   - Create database: `cpaneluser_peachyplate`.
-   - Create user: `cpaneluser_dbuser` with a secure password.
-   - Assign user to database and grant **ALL PRIVILEGES**.
-3. Go to **phpMyAdmin**:
-   - Select the newly created database.
-   - Click **Import** > Choose File: `peachy-plate/backend/database/database.sql` > Click **Go**.
-   - All 15 tables with sample Indian packaged foods, demo customer, and coupons will be imported.
-
-*(Alternatively, you can run the web installer `https://yourdomain.com/cpanel_setup.php` which automatically tests the connection and imports the schema).*
-
-### Step B: PHP REST API Deployment
-
-1. Upload the contents of `peachy-plate/backend/api/` into `public_html/api/`.
-2. Ensure `.htaccess` is present inside `public_html/api/`.
-3. Configure environment variables in `public_html/api/config/db.php` or create a `.env` / Apache `SetEnv`:
-   ```apache
-   SetEnv DB_HOST localhost
-   SetEnv DB_NAME cpaneluser_peachyplate
-   SetEnv DB_USER cpaneluser_dbuser
-   SetEnv DB_PASS YourStrongPassword123!
-   ```
-4. Test the API:
-   - Visit: `https://yourdomain.com/api/v1/products`
-   - You should receive JSON containing the Indian packaged-food catalogue.
-
-### Step C: Frontend Deployment Options
-
-#### Option 1: Node.js Selector in cPanel (Recommended for full SSR)
-1. Go to cPanel **Setup Node.js App**.
-2. Select Node version 18.x or 20.x.
-3. Set Application root: `frontend_app` and Application URL: `/`.
-4. Upload `peachy-plate/frontend/` files.
-5. Run `npm install` and `npm run build`.
-6. Start application.
-
-#### Option 2: Static Export (Pure HTML/JS on standard Apache)
-1. In `peachy-plate/frontend/next.config.mjs`, set `output: 'export'`.
-2. Run `npm run build` locally in `frontend/`.
-3. Upload the generated `frontend/out/` directory directly into `public_html/`.
-
----
-
-## 4. Verification Checklist
-
-- [x] All 4 concepts accessible:
-  - `/concept-a-flavourverse`
-  - `/concept-b-purepantry`
-  - `/concept-c-snackattack`
-- [x] Concept comparison page at `/concepts` allows exploring and selecting brand with confetti animation.
-- [x] Shared Cart Drawer opens from any page and synchronizes line items.
-- [x] Demo checkout at `/checkout` collects Indian addresses, PIN code check, and places demo orders.
-- [x] Order confirmation at `/order-confirmation/[orderId]` displays 4-step dispatch tracker and printable receipt.
-- [x] Customer dashboard at `/account` displays profile, past orders, and saved stash.
-- [x] PHP REST API endpoints return compliant JSON with CORS headers.
+## Payment Gateway Policy
+Online payment checkout is intentionally set to **Online Payments Coming Soon**. Do not activate any third-party payment gateway until M/s Primova Foods supplies merchant credentials and activates Phase 2 payment hooks in `CartOrderController.php`.
