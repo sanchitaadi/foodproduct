@@ -11,7 +11,7 @@ export function FloofFooter() {
   const { data } = useStorefrontData();
   const s = data?.settings;
 
-  const line1 = s?.footer_line_1 || "Floof™ is a brand of M/s Primova Foods.";
+  const line1 = s?.footer_line_1 || "Primova Foods — M/s Primova Foods, New Delhi.";
   const email = s?.footer_customer_care_email || s?.support_email || "primovafoods@gmail.com";
   const phone = s?.footer_customer_care_phone || s?.support_phone || "+91 70422 37770";
   const phoneHref = `tel:${phone.replace(/\s+/g, "")}`;
@@ -35,14 +35,17 @@ export function FloofFooter() {
           <div className="lg:col-span-5 space-y-4">
             {customLogo ? (
               <div className="inline-flex rounded-2xl border-2 border-floof-brown bg-floof-cream px-3 py-2 shadow-retro-sm">
-                <img src={customLogo} alt="Floof™" className="h-10 w-auto object-contain" />
+                <img src={customLogo} alt="Primova Foods" className="h-10 w-auto object-contain" />
               </div>
             ) : (
               <FloofLogo variant="sticker" size="md" />
             )}
 
             <div className="rounded-2xl border-2 border-floof-brown bg-floof-cream p-4 text-floof-brown shadow-retro-sm max-w-md">
-              <p className="font-editorial text-lg font-extrabold text-floof-plum">{line1}</p>
+              <p className="font-mono text-[10px] font-black uppercase tracking-widest text-floof-red">
+                M/s Primova Foods
+              </p>
+              <p className="mt-0.5 font-editorial text-lg font-extrabold text-floof-plum">{line1}</p>
               <p className="mt-1.5 text-xs font-semibold leading-relaxed text-floof-brown/85">
                 Big flavour, zero fuss. Kitchen-crafted instant pancake mixes, milkshake mixes,
                 zero-proof mocktail &amp; summer mixes, and snack seasonings made in India for real,

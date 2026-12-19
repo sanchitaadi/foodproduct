@@ -94,7 +94,7 @@ export default function AdminLoginPage() {
 
         <div className="border-t border-white/10 pt-4 text-center text-xs text-floof-cream/65">
           <Link href="/" className="hover:text-floof-yellow underline">
-            ← Return to Floof™ Storefront
+            ← Return to Primova Foods Storefront
           </Link>
         </div>
       </div>

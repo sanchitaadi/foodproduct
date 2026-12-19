@@ -63,7 +63,7 @@ export function FloofReviewsSection({
             </p>
             <p className="text-sm font-medium text-floof-brown/85 max-w-2xl">
               {section?.bodyText ||
-                "Freshly launched from our New Delhi kitchen. Real admin-moderated reviews appear automatically here once patrons rate their Floof™ orders."}
+                "Freshly launched from our New Delhi kitchen. Real admin-moderated reviews appear automatically here once patrons rate their Primova Foods orders."}
             </p>
           </div>
           <Link href="/shop" className="floof-btn-secondary py-2.5 px-5 text-xs shrink-0">

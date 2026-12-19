@@ -4,9 +4,9 @@ import { StorefrontChrome } from "@/components/floof/StorefrontChrome";
 import ToastContainer from "@/components/common/ToastContainer";
 
 export const metadata: Metadata = {
-  title: "FLOOF™ by M/s Primova Foods — Big Flavour. Zero Fuss.",
+  title: "Primova Foods — Big Flavour. Zero Fuss.",
   description:
-    "Floof™ is a consumer food brand by M/s Primova Foods. Discover instant pancake mixes, milkshake mixes, zero-proof mocktail & summer mixes, and snack seasonings crafted for Indian kitchens.",
+    "M/s Primova Foods crafts instant pancake mixes, milkshake mixes, zero-proof mocktail & summer mixes, and snack seasonings for Indian kitchens.",
 };
 
 export default function RootLayout({

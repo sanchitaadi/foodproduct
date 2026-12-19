@@ -194,7 +194,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               <Menu className="h-5 w-5" />
             </button>
             <span className="font-mono text-xs font-extrabold uppercase tracking-wider text-floof-plum">
-              FLOOF™ by M/s Primova Foods — Admin Console
+              M/s Primova Foods — Admin Console
             </span>
           </div>
           <span className="hidden sm:inline rounded-full border border-floof-brown/30 bg-floof-yellow/50 px-3 py-0.5 font-mono text-[10px] font-black uppercase">

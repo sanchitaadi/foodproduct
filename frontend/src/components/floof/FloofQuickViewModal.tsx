@@ -2,7 +2,8 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { Heart, Minus, Plus, ShoppingBag, X } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { Heart, Minus, Plus, ShoppingBag, Trash2, X, Zap } from "lucide-react";
 import { useQuickView } from "@/hooks/useQuickView";
 import { useCart } from "@/hooks/useCart";
 import { useWishlist } from "@/hooks/useWishlist";
@@ -13,8 +14,9 @@ import { FloofProductVisual } from "./FloofPackArtwork";
 import { FloofBadgeList, RichTextWithBold, VegSymbol } from "./FloofBadges";
 
 export function FloofQuickViewModal() {
+  const router = useRouter();
   const { selectedProduct, isOpen, closeQuickView } = useQuickView();
-  const { addItem } = useCart();
+  const { items, addItem, updateQuantity, removeItem, closeCart } = useCart();
   const { token } = useCustomerAuth();
   const { isInWishlist, toggleWishlist } = useWishlist();
   const { addToast } = useToast();
@@ -54,6 +56,23 @@ export function FloofQuickViewModal() {
     addToast(`${selectedProduct.name} added`, `${qty} × ${variant.packSizeLabel}`, "success");
     closeQuickView();
   };
+
+  const handleBuyNow = () => {
+    if (!variant) return;
+    const existing = items.find((i) => i.variantId === variant.id);
+    if (!existing) {
+      const res = addItem(selectedProduct, variant, qty);
+      if (!res.ok) {
+        addToast("Pricing Pending", res.reason, "info");
+        return;
+      }
+    }
+    closeQuickView();
+    closeCart();
+    router.push("/checkout");
+  };
+
+  const existingInCart = variant ? items.find((i) => i.variantId === variant.id) : undefined;
 
   return (
     <div
@@ -182,12 +201,50 @@ export function FloofQuickViewModal() {
             )}
           </div>
 
-          <div className="mt-5 flex items-center gap-2.5">
+          <div className="mt-5 flex flex-wrap items-center gap-2.5">
             {isPriced && inStock ? (
-              <button type="button" onClick={handleAdd} className="flex-1 floof-btn-primary text-xs">
-                <ShoppingBag className="h-4 w-4" />
-                Add to Cart
-              </button>
+              <>
+                {existingInCart ? (
+                  <div className="flex flex-1 items-center justify-between gap-2 rounded-full border-2 border-floof-brown bg-floof-ivory px-3 py-1.5 shadow-retro-sm">
+                    <button
+                      type="button"
+                      onClick={() => updateQuantity(variant.id, existingInCart.quantity - 1)}
+                      aria-label="Decrease cart quantity"
+                      className="rounded-full p-1 hover:bg-floof-yellow"
+                    >
+                      <Minus className="h-3.5 w-3.5" />
+                    </button>
+                    <span className="font-mono text-xs font-black text-floof-plum">
+                      {existingInCart.quantity} in cart
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => updateQuantity(variant.id, existingInCart.quantity + 1)}
+                      aria-label="Increase cart quantity"
+                      className="rounded-full p-1 hover:bg-floof-yellow"
+                    >
+                      <Plus className="h-3.5 w-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => removeItem(variant.id)}
+                      aria-label="Remove item from cart"
+                      className="rounded-full p-1 text-floof-red hover:bg-floof-red hover:text-floof-cream"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                ) : (
+                  <button type="button" onClick={handleAdd} className="flex-1 floof-btn-secondary text-xs">
+                    <ShoppingBag className="h-4 w-4" />
+                    Add to Cart
+                  </button>
+                )}
+                <button type="button" onClick={handleBuyNow} className="flex-1 floof-btn-primary text-xs">
+                  <Zap className="h-4 w-4" />
+                  Buy Now
+                </button>
+              </>
             ) : (
               <Link
                 href={`/product/${selectedProduct.slug}`}

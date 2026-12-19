@@ -46,7 +46,7 @@ export default function AdminContentPage() {
             const parsed = JSON.parse(msgRow.setting_value);
             if (Array.isArray(parsed)) setTickerMessages(parsed.map(String));
           } catch {
-            setTickerMessages(["FLOOF™ BY M/S PRIMOVA FOODS", "BIG FLAVOUR. ZERO FUSS."]);
+            setTickerMessages(["M/S PRIMOVA FOODS", "BIG FLAVOUR. ZERO FUSS."]);
           }
         }
         setLoading(false);

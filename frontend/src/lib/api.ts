@@ -53,6 +53,14 @@ export class ApiError extends Error {
   }
 }
 
+import { handleStaticApiRequest } from "./staticBackend";
+
+let staticFallbackActive = false;
+
+export function isStaticPreviewMode(): boolean {
+  return staticFallbackActive;
+}
+
 async function request<T>(
   path: string,
   options: {
@@ -62,6 +70,10 @@ async function request<T>(
     token?: string | null;
   } = {}
 ): Promise<T> {
+  if (staticFallbackActive) {
+    return handleStaticApiRequest<T>(path, options);
+  }
+
   const { method = "GET", body, formData, token } = options;
   const headers: Record<string, string> = {
     Accept: "application/json",
@@ -73,19 +85,28 @@ async function request<T>(
     headers["Content-Type"] = "application/json";
   }
 
-  const res = await fetch(`${getApiBase()}${path}`, {
-    method,
-    headers,
-    body: formData ? formData : body !== undefined ? JSON.stringify(body) : undefined,
-    cache: "no-store",
-  });
+  let res: Response;
+  try {
+    res = await fetch(`${getApiBase()}${path}`, {
+      method,
+      headers,
+      body: formData ? formData : body !== undefined ? JSON.stringify(body) : undefined,
+      cache: "no-store",
+    });
+  } catch {
+    staticFallbackActive = true;
+    return handleStaticApiRequest<T>(path, options);
+  }
 
   const text = await res.text();
   let json: Record<string, unknown> = {};
   try {
     json = text ? (JSON.parse(text) as Record<string, unknown>) : {};
   } catch {
-    throw new ApiError("Invalid server response.", res.status);
+    // Static hosts (e.g., Netlify) return HTML 404/405 for /api/v1/* routes.
+    // Switch seamlessly to the bundled Primova Foods static snapshot + localStorage engine.
+    staticFallbackActive = true;
+    return handleStaticApiRequest<T>(path, options);
   }
 
   if (!res.ok || json.success === false) {

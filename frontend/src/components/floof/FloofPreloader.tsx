@@ -54,7 +54,7 @@ const FLOATING_PACKS = [
 ];
 
 const LOADER_MARQUEE = [
-  "★ FLOOF™ BY M/S PRIMOVA FOODS",
+  "★ M/S PRIMOVA FOODS",
   "BIG FLAVOUR. ZERO FUSS.",
   "100% VEGETARIAN & EGG-FREE",
   "PANCAKES & BAKES",
@@ -137,7 +137,7 @@ export function FloofPreloader() {
         <motion.div
           role="dialog"
           aria-modal="true"
-          aria-label="Floof brand intro loader"
+          aria-label="Primova Foods brand intro loader"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, y: "-6%" }}
           transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
@@ -271,7 +271,7 @@ export function FloofPreloader() {
                 </span>
               </div>
 
-              {/* Animated FLOOF™ Emblem Box */}
+              {/* Animated Primova Foods Emblem Box */}
               <div className="relative mt-4 inline-flex flex-col items-center">
                 <motion.div
                   animate={{ y: [0, -4, 0] }}
@@ -281,7 +281,7 @@ export function FloofPreloader() {
                   {customLogoUrl ? (
                     <img
                       src={customLogoUrl}
-                      alt="FLOOF™ by Primova Foods"
+                      alt="Primova Foods"
                       className="h-14 sm:h-16 w-auto object-contain"
                     />
                   ) : (

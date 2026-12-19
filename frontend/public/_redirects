@@ -1,0 +1,4 @@
+# Netlify static routing rules for Primova Foods
+# Pre-rendered pages in /out are served directly; dynamic fallbacks handle newly added preview slugs.
+/product/*  /product/index.html  200
+/category/* /category/index.html 200

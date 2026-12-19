@@ -36,7 +36,7 @@ export const useStorefrontData = create<StorefrontDataState>()((set, get) => ({
     } catch (err) {
       set({
         isLoading: false,
-        error: err instanceof Error ? err.message : "Could not load Floof™ storefront data.",
+        error: err instanceof Error ? err.message : "Could not load Primova Foods storefront data.",
       });
     }
   },

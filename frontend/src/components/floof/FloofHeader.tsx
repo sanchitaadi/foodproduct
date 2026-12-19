@@ -64,11 +64,11 @@ export function FloofHeader() {
       return barBanner.title.split("·").map((s) => s.trim()).filter(Boolean);
     }
     return [
-      "FLOOF™ BY M/S PRIMOVA FOODS",
+      "M/S PRIMOVA FOODS",
       "BIG FLAVOUR. ZERO FUSS.",
       "100% VEGETARIAN • EGG-FREE PANCAKE MIXES",
       "PAN-INDIA DELIVERY FROM NEW DELHI",
-      "ONLINE PAYMENTS COMING SOON",
+      "SOON YOU WILL BE ABLE TO BUY",
     ];
   }, [settings?.announcement_messages_json, data?.banners]);
 
@@ -150,14 +150,18 @@ export function FloofHeader() {
             ))}
           </nav>
 
-          {/* Center Logo (Admin customizable override OR vector Floof mark) */}
+          {/* Center Logo (Admin customizable override OR vector Primova Foods mark) */}
           <Link
             href="/"
-            aria-label="Floof™ Home"
-            className="flex shrink-0 items-center justify-center transition-transform hover:scale-105"
+            aria-label="Primova Foods — Home"
+            className="flex shrink-0 items-center justify-center py-0.5 transition-transform hover:scale-105"
           >
             {customLogoUrl ? (
-              <img src={customLogoUrl} alt="FLOOF™" className="h-10 sm:h-11 w-auto object-contain" />
+              <img
+                src={customLogoUrl}
+                alt="Primova Foods"
+                className="h-9 sm:h-11 w-auto object-contain"
+              />
             ) : (
               <FloofLogo variant="plum" size="md" />
             )}
@@ -241,7 +245,7 @@ export function FloofHeader() {
 
             <div className="mt-5 flex flex-col gap-2">
               <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-floof-plum">
-                Shop Floof™
+                Shop Primova Foods
               </p>
               <Link
                 href="/shop"
@@ -286,7 +290,7 @@ export function FloofHeader() {
             </div>
 
             <div className="mt-auto pt-6 text-xs text-floof-brown/75">
-              <p className="font-bold text-floof-plum">Floof™ is a brand of M/s Primova Foods.</p>
+              <p className="font-bold text-floof-plum">M/s Primova Foods — New Delhi, India.</p>
               <p>7/15 Roop Nagar, Delhi 110007, India</p>
             </div>
           </div>
@@ -327,7 +331,7 @@ export function FloofHeader() {
             <div className="mt-4 max-h-[60vh] space-y-2.5 overflow-y-auto pr-1">
               {searchResults.length === 0 ? (
                 <p className="py-8 text-center text-sm font-semibold text-floof-brown/70">
-                  No Floof™ products match &ldquo;{query}&rdquo;.
+                  No Primova Foods products match &ldquo;{query}&rdquo;.
                 </p>
               ) : (
                 searchResults.map((p) => (

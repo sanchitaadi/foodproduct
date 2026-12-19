@@ -56,18 +56,14 @@ export function FloofPackArtwork({
       className={`relative flex h-full w-full flex-col items-center justify-between overflow-hidden p-4 select-none bg-halftone-cream ${className}`}
       style={{ backgroundColor: palette.bg }}
     >
-      {/* Top label strip */}
-      <div className="flex w-full items-center justify-between gap-2 z-10">
-        <span className="rounded-full border border-floof-brown bg-floof-cream px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-floof-brown">
-          FLOOF™
+      {/* Top label strip safely inset below card corners */}
+      <div className="flex w-full items-center justify-center gap-2 pt-8 z-10">
+        <span className="rounded-full border border-floof-brown bg-floof-cream px-2.5 py-0.5 font-mono text-[9px] font-black uppercase tracking-wider text-floof-brown">
+          PRIMOVA FOODS
         </span>
-        {seasonalBadge ? (
-          <span className="rounded-full border border-floof-brown bg-floof-yellow px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase text-floof-brown">
+        {seasonalBadge && (
+          <span className="rounded-full border border-floof-brown bg-floof-yellow px-2.5 py-0.5 font-mono text-[9px] font-black uppercase text-floof-brown">
             {seasonalBadge}
-          </span>
-        ) : (
-          <span className="rounded-full border border-floof-brown/40 bg-white/80 px-2 py-0.5 font-mono text-[9px] font-bold uppercase text-floof-brown/80">
-            Pack Visual
           </span>
         )}
       </div>

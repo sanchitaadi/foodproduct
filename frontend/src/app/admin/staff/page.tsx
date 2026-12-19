@@ -135,7 +135,7 @@ export default function AdminStaffPage() {
             className="w-full rounded-xl border border-floof-brown bg-floof-ivory px-3 py-2"
           />
         </div>
-        <div className="sm:col-span-2">
+        <div className="sm:col-span-3">
           <label className="block font-mono text-[10px] font-black uppercase mb-1">Role *</label>
           <select
             value={roleId}
@@ -149,9 +149,9 @@ export default function AdminStaffPage() {
             ))}
           </select>
         </div>
-        <div className="sm:col-span-1">
-          <button type="submit" aria-label="Add staff user" className="w-full floof-btn-primary py-2 px-3 text-xs">
-            <Plus className="h-4 w-4" />
+        <div className="sm:col-span-12 flex justify-end pt-1">
+          <button type="submit" aria-label="Add staff user" className="floof-btn-primary py-2.5 px-5 text-xs">
+            <Plus className="h-4 w-4 shrink-0" /> Add Staff Member
           </button>
         </div>
       </form>
@@ -180,6 +180,7 @@ export default function AdminStaffPage() {
               <div className="flex flex-wrap items-center gap-2">
                 <select
                   aria-label={`Role for ${st.email}`}
+                  disabled={isSelf}
                   value={st.admin_role_id}
                   onChange={(e) =>
                     handleUpdate(
@@ -189,7 +190,7 @@ export default function AdminStaffPage() {
                       "Staff role updated"
                     )
                   }
-                  className="rounded-xl border border-floof-brown bg-floof-ivory px-3 py-1.5 font-bold"
+                  className="rounded-xl border border-floof-brown bg-floof-ivory px-3 py-1.5 font-bold disabled:opacity-60"
                 >
                   {data.roles.map((r) => (
                     <option key={r.id} value={r.id}>
@@ -199,6 +200,7 @@ export default function AdminStaffPage() {
                 </select>
                 <select
                   aria-label={`Status for ${st.email}`}
+                  disabled={isSelf}
                   value={st.status}
                   onChange={(e) =>
                     handleUpdate(
@@ -208,7 +210,7 @@ export default function AdminStaffPage() {
                       "Staff status updated"
                     )
                   }
-                  className="rounded-xl border border-floof-brown bg-floof-ivory px-3 py-1.5 font-mono font-bold"
+                  className="rounded-xl border border-floof-brown bg-floof-ivory px-3 py-1.5 font-mono font-bold disabled:opacity-60"
                 >
                   <option value="active">active</option>
                   <option value="inactive">inactive</option>

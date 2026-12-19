@@ -136,6 +136,62 @@
   animation: floof-spin-slow 16s linear infinite;
 }
 
+@keyframes floof-float-y {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+.floof-float-slow {
+  animation: floof-float-y 4.8s ease-in-out infinite;
+}
+
+.floof-float-delayed {
+  animation: floof-float-y 5.4s ease-in-out 1.4s infinite;
+}
+
+/* Analog cinema sprocket bar for filmstrip gallery */
+.bg-floof-film-perfs {
+  background-color: #16040e;
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0 10px,
+    rgba(255, 241, 210, 0.22) 10px 24px,
+    transparent 24px 34px
+  );
+}
+
+/* Glossy hover light sweep for product & category cards */
+.floof-sheen-target {
+  position: relative;
+  overflow: hidden;
+}
+
+.floof-sheen-target::after {
+  content: "";
+  position: absolute;
+  inset: -40% auto -40% -75%;
+  width: 55%;
+  transform: skewX(-22deg);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.42),
+    transparent
+  );
+  transition: left 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.group:hover .floof-sheen-target::after {
+  left: 135%;
+}
+
 /* Tactile retro button lift */
 .floof-btn-primary {
   @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-floof-brown bg-floof-red px-6 py-3 font-sans text-sm font-extrabold uppercase tracking-wider text-floof-cream shadow-retro-sm transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-floof-orange hover:text-floof-brown hover:shadow-retro active:translate-x-0.5 active:translate-y-0.5 active:shadow-none disabled:cursor-not-allowed disabled:opacity-50;

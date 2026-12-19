@@ -17,6 +17,7 @@ dist/
 *.tar.gz
 build_cpanel/
 dist_cpanel/
+dist_netlify/
 _archive/
 
 # Misc

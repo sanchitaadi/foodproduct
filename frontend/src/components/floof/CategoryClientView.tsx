@@ -125,7 +125,7 @@ export function CategoryClientView({ slugFromRoute }: { slugFromRoute?: string }
             href="/shop"
             className="inline-flex items-center gap-1.5 font-mono text-xs font-extrabold uppercase tracking-wider text-floof-blue hover:underline mb-4"
           >
-            <ArrowLeft className="h-3.5 w-3.5" /> All Floof™ Categories
+            <ArrowLeft className="h-3.5 w-3.5" /> All Primova Foods Categories
           </Link>
 
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">

@@ -1,11 +1,22 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, CheckCircle2, Clock, CreditCard, ShieldCheck, Tag, X } from "lucide-react";
+import {
+  ArrowLeft,
+  CheckCircle2,
+  Clock,
+  CreditCard,
+  ShieldCheck,
+  ShoppingBag,
+  Sparkles,
+  Tag,
+  X,
+} from "lucide-react";
 import { useCart } from "@/hooks/useCart";
 import { useCustomerAuth } from "@/hooks/useCustomerAuth";
+import { useStorefrontData } from "@/hooks/useStorefrontData";
 import { floofApi } from "@/lib/api";
 import { formatPricePaise } from "@/lib/formatters";
 import { useToast } from "@/hooks/useToast";
@@ -44,9 +55,12 @@ export default function CheckoutPage() {
     clearCart,
   } = useCart();
   const { user, token, addresses } = useCustomerAuth();
+  const { data: storefrontData, loadBootstrap } = useStorefrontData();
   const { addToast } = useToast();
 
   const [mounted, setMounted] = useState(false);
+  const [showPaymentBanner, setShowPaymentBanner] = useState(false);
+  const paymentBannerRef = useRef<HTMLDivElement>(null);
   const [customerName, setCustomerName] = useState("");
   const [customerEmail, setCustomerEmail] = useState("");
   const [customerPhone, setCustomerPhone] = useState("");
@@ -63,7 +77,8 @@ export default function CheckoutPage() {
 
   useEffect(() => {
     setMounted(true);
-  }, []);
+    loadBootstrap();
+  }, [loadBootstrap]);
 
   useEffect(() => {
     if (!mounted) return;
@@ -109,6 +124,24 @@ export default function CheckoutPage() {
     const res = await applyCoupon(couponInput);
     addToast(res.ok ? "Coupon applied" : "Coupon error", res.message, res.ok ? "success" : "warning");
     if (res.ok) setCouponInput("");
+  };
+
+  const paymentBannerTitle =
+    storefrontData?.settings?.payment_coming_soon_title || "Soon You Will Be Able To Buy";
+  const paymentBannerMessage =
+    storefrontData?.settings?.payment_coming_soon_message ||
+    "Online payments for M/s Primova Foods are launching shortly. Soon you will be able to buy directly online! No card, UPI, or netbanking charges are processed right now.";
+
+  const handleProceedToPayment = () => {
+    setShowPaymentBanner(true);
+    addToast(
+      paymentBannerTitle,
+      "Online checkout for M/s Primova Foods is launching soon.",
+      "info"
+    );
+    setTimeout(() => {
+      paymentBannerRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    }, 60);
   };
 
   const handleSaveOrderRequest = async (e: React.FormEvent) => {
@@ -159,7 +192,7 @@ export default function CheckoutPage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <span className="font-mono text-xs font-black uppercase tracking-widest text-floof-red">
-            Floof™ Checkout
+            M/s Primova Foods • Checkout
           </span>
           <h1 className="font-display text-4xl sm:text-5xl text-floof-plum">Checkout</h1>
         </div>
@@ -168,11 +201,57 @@ export default function CheckoutPage() {
         </Link>
       </div>
 
+      {showPaymentBanner && (
+        <div
+          ref={paymentBannerRef}
+          role="status"
+          data-testid="soon-able-to-buy-banner"
+          className="relative overflow-hidden rounded-4xl border-4 border-floof-brown bg-floof-yellow p-6 sm:p-8 text-floof-brown shadow-retro-lg animate-fade-in"
+        >
+          <button
+            type="button"
+            onClick={() => setShowPaymentBanner(false)}
+            aria-label="Close payment preview banner"
+            className="absolute right-4 top-4 rounded-full border-2 border-floof-brown bg-floof-cream p-1.5 text-floof-brown hover:bg-floof-pink"
+          >
+            <X className="h-4 w-4" />
+          </button>
+
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between pr-8">
+            <div className="space-y-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-floof-brown bg-floof-plum px-3.5 py-1 font-mono text-[11px] font-black uppercase tracking-widest text-floof-yellow shadow-retro-sm">
+                <Sparkles className="h-3.5 w-3.5" />
+                M/s Primova Foods • Payment Preview
+              </span>
+              <h2 className="font-display text-3xl sm:text-4xl text-floof-plum leading-tight">
+                {paymentBannerTitle}
+              </h2>
+              <p className="max-w-2xl text-sm sm:text-base font-bold text-floof-brown/90 leading-relaxed">
+                {paymentBannerMessage}
+              </p>
+            </div>
+
+            <div className="flex shrink-0 flex-wrap gap-2.5">
+              <Link href="/shop" className="floof-btn-secondary py-2.5 px-4 text-xs">
+                <ShoppingBag className="h-4 w-4" /> Continue Shopping
+              </Link>
+              <button
+                type="button"
+                onClick={() => setShowPaymentBanner(false)}
+                className="floof-btn-primary py-2.5 px-4 text-xs"
+              >
+                Okay, Got It
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {items.length === 0 ? (
         <div className="rounded-3xl border-2 border-floof-brown bg-floof-paper p-10 text-center shadow-retro space-y-4">
           <h2 className="font-display text-2xl text-floof-plum">Your cart is empty</h2>
           <p className="text-sm text-floof-brown/80">
-            Add priced Floof™ items before proceeding to checkout.
+            Add priced Primova Foods items before proceeding to checkout.
           </p>
           <Link href="/shop" className="floof-btn-primary text-xs">
             Browse Products
@@ -325,17 +404,15 @@ export default function CheckoutPage() {
 
               <div className="rounded-2xl border-2 border-floof-yellow/60 bg-floof-plumDeep p-5 space-y-2">
                 <p className="font-mono text-sm font-black uppercase tracking-wider text-floof-yellow">
-                  ONLINE PAYMENTS COMING SOON
+                  {paymentBannerTitle} — Online Payments Coming Soon
                 </p>
                 <p className="text-sm leading-relaxed text-floof-cream/90">
-                  Online payment checkout is currently under scheduled activation for Floof™ by
-                  M/s Primova Foods. No third-party payment gateway is active yet, and we do not
-                  accept card, UPI, or netbanking inputs on this screen.
+                  {paymentBannerMessage}
                 </p>
                 <p className="text-xs text-floof-pink font-semibold pt-1">
-                  Submitting this form records your order request in our database (`Payment Status:
-                  Coming Soon`) with a trackable Order ID—no fake charge or simulated payment is
-                  performed.
+                  Click &ldquo;Proceed to Payment&rdquo; to preview the upcoming checkout notice,
+                  or save your order request below (`Payment Status: Coming Soon`) with a trackable
+                  Order ID—no fake charge or simulated payment is performed.
                 </p>
               </div>
             </div>
@@ -419,17 +496,27 @@ export default function CheckoutPage() {
               </div>
 
               <button
-                type="submit"
-                disabled={submitting}
+                type="button"
+                onClick={handleProceedToPayment}
+                data-testid="proceed-to-payment-btn"
                 className="w-full floof-btn-primary py-4 text-xs"
               >
+                <CreditCard className="h-4 w-4" />
+                Proceed to Payment
+              </button>
+
+              <button
+                type="submit"
+                disabled={submitting}
+                className="w-full floof-btn-secondary py-3 text-xs"
+              >
                 <CheckCircle2 className="h-4 w-4" />
-                {submitting ? "Recording Order Request..." : "Save Order Request (Payments Coming Soon)"}
+                {submitting ? "Recording Order Request..." : "Save Order Request (Pay Later / Track ID)"}
               </button>
 
               <p className="flex items-center justify-center gap-1.5 text-[11px] font-bold text-floof-brown/75">
                 <ShieldCheck className="h-4 w-4 text-emerald-700" />
-                No card or UPI payment is collected right now.
+                M/s Primova Foods • Soon you will be able to buy online. No card or UPI collected.
               </p>
             </div>
           </div>

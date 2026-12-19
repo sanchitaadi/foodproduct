@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   AlertTriangle,
   ArrowLeft,
@@ -14,6 +15,8 @@ import {
   ShoppingBag,
   Sparkles,
   Star,
+  Trash2,
+  Zap,
 } from "lucide-react";
 import { floofApi, resolveAssetUrl } from "@/lib/api";
 import { calculateDiscountPercent, formatIndianDate, formatPricePaise } from "@/lib/formatters";
@@ -43,6 +46,7 @@ function LabelRow({ label, value }: { label: string; value?: string | null }) {
 }
 
 export function ProductDetailClientView({ slugFromRoute }: { slugFromRoute?: string }) {
+  const router = useRouter();
   const [slug, setSlug] = useState(slugFromRoute || "");
   const [product, setProduct] = useState<Product | null>(null);
   const [relatedProducts, setRelatedProducts] = useState<Product[]>([]);
@@ -59,7 +63,7 @@ export function ProductDetailClientView({ slugFromRoute }: { slugFromRoute?: str
   const [reviewComment, setReviewComment] = useState("");
   const [submittingReview, setSubmittingReview] = useState(false);
 
-  const { addItem } = useCart();
+  const { items, addItem, updateQuantity, removeItem, closeCart } = useCart();
   const { isInWishlist, toggleWishlist } = useWishlist();
   const { user, token } = useCustomerAuth();
   const { addToast } = useToast();
@@ -126,7 +130,7 @@ export function ProductDetailClientView({ slugFromRoute }: { slugFromRoute?: str
     return (
       <div className="mx-auto max-w-2xl px-4 py-16 text-center">
         <h1 className="font-display text-3xl text-floof-plum">Product Not Found</h1>
-        <p className="mt-2 text-sm text-floof-brown/80">{error || "This Floof™ SKU could not be loaded."}</p>
+        <p className="mt-2 text-sm text-floof-brown/80">{error || "This Primova Foods SKU could not be loaded."}</p>
         <Link href="/shop" className="mt-6 floof-btn-primary text-xs">
           <ArrowLeft className="h-4 w-4" /> Browse Shop All
         </Link>
@@ -142,6 +146,8 @@ export function ProductDetailClientView({ slugFromRoute }: { slugFromRoute?: str
   const activeImage = product.images[selectedImageIdx]?.imageUrl ?? product.primaryImage;
   const wished = isInWishlist(product.id);
 
+  const cartItem = variant ? items.find((i) => i.variantId === variant.id) : undefined;
+
   const handleAdd = () => {
     if (!variant) return;
     const res = addItem(product, variant, quantity);
@@ -150,6 +156,19 @@ export function ProductDetailClientView({ slugFromRoute }: { slugFromRoute?: str
       return;
     }
     addToast(`${product.name} added to cart`, `${quantity} × ${variant.packSizeLabel}`, "success");
+  };
+
+  const handleBuyNow = () => {
+    if (!variant) return;
+    if (!cartItem) {
+      const res = addItem(product, variant, quantity);
+      if (!res.ok) {
+        addToast("Pricing Pending", res.reason, "info");
+        return;
+      }
+    }
+    closeCart();
+    router.push("/checkout");
   };
 
   const handleReviewSubmit = async (e: React.FormEvent) => {
@@ -255,6 +274,9 @@ export function ProductDetailClientView({ slugFromRoute }: { slugFromRoute?: str
               >
                 {product.category.name}
               </Link>
+              <span className="rounded-full border border-floof-brown bg-floof-ivory px-3 py-0.5 font-mono text-[11px] font-black uppercase text-floof-plum">
+                M/s Primova Foods
+              </span>
               {product.labelInfo.vegetarianSymbol && <VegSymbol label />}
             </div>
 
@@ -376,10 +398,18 @@ export function ProductDetailClientView({ slugFromRoute }: { slugFromRoute?: str
                     <button
                       type="button"
                       onClick={handleAdd}
-                      className="flex-1 floof-btn-primary text-xs py-3.5"
+                      className="flex-1 floof-btn-secondary text-xs py-3.5"
                     >
                       <ShoppingBag className="h-4 w-4" />
                       Add to Cart
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleBuyNow}
+                      className="flex-1 floof-btn-primary text-xs py-3.5"
+                    >
+                      <Zap className="h-4 w-4" />
+                      Buy Now
                     </button>
                   </>
                 ) : (
@@ -412,6 +442,49 @@ export function ProductDetailClientView({ slugFromRoute }: { slugFromRoute?: str
                   {wished ? "Wishlisted" : "Wishlist"}
                 </button>
               </div>
+
+              {cartItem && (
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-floof-brown bg-floof-mint/35 px-4 py-3">
+                  <div className="flex items-center gap-2 font-mono text-xs font-black text-floof-brown">
+                    <span>In your cart: {cartItem.quantity} pack(s)</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <div className="inline-flex items-center rounded-full border-2 border-floof-brown bg-floof-paper px-1 py-0.5">
+                      <button
+                        type="button"
+                        onClick={() => updateQuantity(variant.id, cartItem.quantity - 1)}
+                        aria-label="Decrease cart quantity"
+                        className="rounded-full p-1.5 hover:bg-floof-yellow"
+                      >
+                        <Minus className="h-3.5 w-3.5" />
+                      </button>
+                      <span className="w-8 text-center font-mono text-xs font-black">
+                        {cartItem.quantity}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => updateQuantity(variant.id, cartItem.quantity + 1)}
+                        disabled={cartItem.quantity >= (variant.availableStock || 99)}
+                        aria-label="Increase cart quantity"
+                        className="rounded-full p-1.5 hover:bg-floof-yellow disabled:opacity-40"
+                      >
+                        <Plus className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        removeItem(variant.id);
+                        addToast(`${product.name} removed from cart`, undefined, "info");
+                      }}
+                      aria-label="Remove item from cart"
+                      className="inline-flex items-center gap-1 rounded-full border-2 border-floof-brown bg-floof-paper px-3 py-1.5 font-mono text-[11px] font-black text-floof-red hover:bg-floof-red hover:text-floof-cream transition"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" /> Remove
+                    </button>
+                  </div>
+                </div>
+              )}
             </div>
           )}
 
@@ -675,7 +748,7 @@ export function ProductDetailClientView({ slugFromRoute }: { slugFromRoute?: str
             required
             value={reviewComment}
             onChange={(e) => setReviewComment(e.target.value)}
-            placeholder="Share your experience preparing or tasting this Floof™ product..."
+            placeholder="Share your experience preparing or tasting this Primova Foods product..."
             className="w-full rounded-xl border-2 border-floof-brown bg-floof-ivory px-3 py-2 text-sm font-semibold"
           />
           <button

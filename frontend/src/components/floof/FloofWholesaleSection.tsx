@@ -86,7 +86,7 @@ export function FloofWholesaleSection({ section }: { section?: HomepageSectionCo
               {section?.subheading || "WHOLESALE & BUSINESS ENQUIRIES"}
             </span>
             <h2 className="font-display text-3xl sm:text-5xl text-floof-plum">
-              {section?.heading || "STOCK FLOOF™ IN YOUR STORE, CAFÉ OR BAR"}
+              {section?.heading || "STOCK PRIMOVA FOODS IN YOUR STORE, CAFÉ OR BAR"}
             </h2>
             <p className="mx-auto max-w-2xl text-sm font-semibold text-floof-brown/90">
               {section?.bodyText ||

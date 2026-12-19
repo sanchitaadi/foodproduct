@@ -149,8 +149,8 @@ export default function AdminGalleryPage() {
             <option value="campaign">campaign</option>
             <option value="packaging">packaging</option>
           </select>
-          <button type="submit" className="floof-btn-primary py-2 px-3 text-xs">
-            <Plus className="h-4 w-4" />
+          <button type="submit" className="floof-btn-primary py-2 px-4 text-xs shrink-0">
+            <Plus className="h-4 w-4 shrink-0" /> Add
           </button>
         </div>
       </form>

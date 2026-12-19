@@ -114,14 +114,14 @@ export default function ContactPage() {
       <section className="border-b-4 border-floof-brown bg-[#FFE5BC] py-12 bg-halftone-warm">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 space-y-3">
           <span className="inline-block rounded-full border-2 border-floof-brown bg-floof-yellow px-4 py-1 font-mono text-xs font-black uppercase">
-            Floof™ • M/s Primova Foods
+            M/s Primova Foods
           </span>
           <h1 className="font-display text-4xl sm:text-5xl text-floof-plum">
             {page?.title || "Contact Us"}
           </h1>
           <p className="max-w-2xl text-sm sm:text-base font-semibold text-floof-brown/90">
             {page?.subtitle ||
-              "We're always happy to hear from you — whether you have a question about an order, want to stock Floof™, or just want to say hello."}
+              "We're always happy to hear from you — whether you have a question about an order, want to stock Primova Foods, or just want to say hello."}
           </p>
         </div>
       </section>

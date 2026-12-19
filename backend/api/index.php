@@ -54,7 +54,7 @@ try {
     // Health endpoint
     if ($uri === '/api' || $uri === '/api/v1' || $uri === '/api/v1/health') {
         \Floof\Config\Response::ok([
-            'api' => 'Floof™ by M/s Primova Foods REST API',
+            'api' => 'Primova Foods REST API',
             'php' => PHP_VERSION,
             'paymentGateway' => 'coming_soon',
             'timestamp' => date('c'),

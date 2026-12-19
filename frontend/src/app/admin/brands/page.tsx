@@ -55,7 +55,7 @@ export default function AdminBrandsPage() {
       <div>
         <h1 className="font-display text-3xl text-floof-plum">Brand Architecture</h1>
         <p className="text-xs font-semibold text-floof-brown/75">
-          Single unified consumer brand: FLOOF™ by M/s Primova Foods.
+          Single unified consumer brand: M/s Primova Foods.
         </p>
       </div>
 

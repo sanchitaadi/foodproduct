@@ -48,7 +48,7 @@ export default function AboutPage() {
         <div className="mx-auto max-w-5xl px-4 sm:px-6 space-y-4">
           <span className="inline-flex items-center gap-2 rounded-full border-2 border-floof-brown bg-floof-yellow px-4 py-1 font-mono text-xs font-black uppercase text-floof-brown shadow-retro-sm">
             <Sparkles className="h-3.5 w-3.5 text-floof-red" />
-            Floof™ is a consumer brand of M/s Primova Foods
+            M/s Primova Foods • New Delhi, India
           </span>
           <h1 className="font-display text-4xl sm:text-6xl text-floof-cream">
             {page?.title || "About Primova Foods"}
@@ -141,7 +141,7 @@ export default function AboutPage() {
                 Send an Enquiry <ArrowRight className="h-4 w-4" />
               </Link>
               <Link href="/shop" className="floof-btn-secondary text-xs">
-                Shop Floof™
+                Shop Primova Foods
               </Link>
             </div>
           </div>

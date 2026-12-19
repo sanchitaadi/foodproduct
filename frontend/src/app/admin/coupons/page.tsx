@@ -87,11 +87,11 @@ export default function AdminCouponsPage() {
             required
             value={code}
             onChange={(e) => setCode(e.target.value.toUpperCase())}
-            placeholder="FLOOF10"
+            placeholder="PRIMOVA10"
             className="w-full rounded-xl border border-floof-brown bg-floof-ivory px-3 py-2 font-mono font-bold uppercase"
           />
         </div>
-        <div className="md:col-span-3">
+        <div className="md:col-span-4">
           <label className="block font-mono text-[10px] font-black uppercase mb-1">
             Description
           </label>
@@ -137,9 +137,9 @@ export default function AdminCouponsPage() {
             className="w-full rounded-xl border border-floof-brown bg-floof-ivory px-3 py-2 font-mono font-bold"
           />
         </div>
-        <div className="md:col-span-1">
-          <button type="submit" className="w-full floof-btn-primary py-2 px-3 text-xs">
-            <Plus className="h-4 w-4" />
+        <div className="md:col-span-12 flex justify-end pt-1">
+          <button type="submit" className="floof-btn-primary py-2.5 px-5 text-xs">
+            <Plus className="h-4 w-4 shrink-0" /> Create Coupon
           </button>
         </div>
       </form>

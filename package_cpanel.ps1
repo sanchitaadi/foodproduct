@@ -14,18 +14,24 @@ $RootDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $FrontendDir = Join-Path $RootDir "frontend"
 $BackendDir = Join-Path $RootDir "backend"
 $DistDir = Join-Path $RootDir "dist_cpanel"
+$NetlifyDir = Join-Path $RootDir "dist_netlify"
 $PublicHtmlDir = Join-Path $DistDir "public_html"
 $DatabaseOutDir = Join-Path $DistDir "database"
-$ZipPath = Join-Path $DistDir "floof-primova-cpanel-deploy.zip"
+$ZipPath = Join-Path $DistDir "primova-foods-cpanel-deploy.zip"
+$NetlifyZipPath = Join-Path $RootDir "primova-foods-netlify-deploy.zip"
 
-Write-Host "=== FLOOF(TM) by M/s Primova Foods — cPanel Packager ===" -ForegroundColor Magenta
+Write-Host "=== M/s Primova Foods — cPanel & Netlify Packager ===" -ForegroundColor Magenta
 
-# Clean output directory
+# Clean output directories
 if (Test-Path $DistDir) {
     Remove-Item -Recurse -Force $DistDir
 }
+if (Test-Path $NetlifyDir) {
+    Remove-Item -Recurse -Force $NetlifyDir
+}
 New-Item -ItemType Directory -Force -Path $PublicHtmlDir | Out-Null
 New-Item -ItemType Directory -Force -Path $DatabaseOutDir | Out-Null
+New-Item -ItemType Directory -Force -Path $NetlifyDir | Out-Null
 
 # Ensure production same-origin build config unless overridden
 if (-not $env:NEXT_PUBLIC_API_URL) {
@@ -72,7 +78,16 @@ Copy-Item -Path (Join-Path $BackendDir "database\*") -Destination $DatabaseOutDi
 New-Item -ItemType Directory -Force -Path (Join-Path $PublicHtmlDir "database") | Out-Null
 Copy-Item -Path (Join-Path $BackendDir "database\database.sql") -Destination (Join-Path $PublicHtmlDir "database\database.sql") -Force
 
-Write-Host "5. Compressing floof-primova-cpanel-deploy.zip..."
+Write-Host "5. Staging standalone Netlify folder (dist_netlify/) & compressing archives..."
+Copy-Item -Path "$OutDir\*" -Destination $NetlifyDir -Recurse -Force
+if (Test-Path (Join-Path $OutDir "_redirects")) {
+    Copy-Item -Path (Join-Path $OutDir "_redirects") -Destination (Join-Path $NetlifyDir "_redirects") -Force
+}
+if (Test-Path $NetlifyZipPath) {
+    Remove-Item -Force $NetlifyZipPath
+}
+Compress-Archive -Path "$NetlifyDir\*" -DestinationPath $NetlifyZipPath -Force
 Compress-Archive -Path "$PublicHtmlDir", "$DatabaseOutDir" -DestinationPath $ZipPath -Force
 
-Write-Host "PACKAGING COMPLETE: $ZipPath" -ForegroundColor Green
+Write-Host "CPANEL PACKAGE COMPLETE: $ZipPath" -ForegroundColor Green
+Write-Host "NETLIFY PACKAGE COMPLETE: $NetlifyDir (and $NetlifyZipPath)" -ForegroundColor Green

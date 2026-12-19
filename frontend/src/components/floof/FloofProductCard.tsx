@@ -1,8 +1,10 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { Check, Eye, Heart, ShoppingBag } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { motion, useReducedMotion } from "framer-motion";
+import { Check, Eye, Heart, Minus, Plus, ShoppingBag, Trash2, Zap } from "lucide-react";
 import type { Product } from "@/types/floof";
 import { resolveAssetUrl } from "@/lib/api";
 import { calculateDiscountPercent, formatPricePaise } from "@/lib/formatters";
@@ -19,13 +21,20 @@ function cleanPackChip(label: string): string {
 }
 
 export function FloofProductCard({ product }: { product: Product }) {
-  const { addItem } = useCart();
+  const router = useRouter();
+  const shouldReduceMotion = useReducedMotion();
+  const { items, addItem, updateQuantity, removeItem, closeCart } = useCart();
   const { token } = useCustomerAuth();
   const { isInWishlist, toggleWishlist } = useWishlist();
   const { openQuickView } = useQuickView();
   const { addToast } = useToast();
   const [selectedVariantIndex, setSelectedVariantIndex] = useState(0);
   const [addedFeedback, setAddedFeedback] = useState(false);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const variant = product.variants[selectedVariantIndex] ?? product.variants[0];
   const isPriced =
@@ -34,6 +43,7 @@ export function FloofProductCard({ product }: { product: Product }) {
   const discountPct = calculateDiscountPercent(variant?.mrpPaise, variant?.pricePaise);
   const wished = isInWishlist(product.id);
   const secondaryImg = product.images[1]?.imageUrl ?? null;
+  const cartItem = mounted && variant ? items.find((i) => i.variantId === variant.id) : undefined;
 
   const handleAddToCart = () => {
     if (!variant) return;
@@ -47,6 +57,25 @@ export function FloofProductCard({ product }: { product: Product }) {
     addToast(`${product.name} added to cart`, cleanPackChip(variant.packSizeLabel), "success");
   };
 
+  const handleBuyNow = () => {
+    if (!variant) return;
+    if (!cartItem) {
+      const res = addItem(product, variant, 1);
+      if (!res.ok) {
+        addToast("Cannot buy item yet", res.reason, "info");
+        return;
+      }
+    }
+    closeCart();
+    router.push("/checkout");
+  };
+
+  const handleRemoveFromCart = () => {
+    if (!variant) return;
+    removeItem(variant.id);
+    addToast(`${product.name} removed from cart`, cleanPackChip(variant.packSizeLabel), "info");
+  };
+
   const handleWishlist = async () => {
     const added = await toggleWishlist(product.id, token);
     addToast(
@@ -58,8 +87,8 @@ export function FloofProductCard({ product }: { product: Product }) {
 
   return (
     <article className="group relative flex flex-col overflow-hidden rounded-3xl border-2 border-floof-brown bg-floof-paper shadow-retro transition-all duration-300 hover:-translate-y-1.5 hover:shadow-retro-lg">
-      {/* Visual container with smooth hover crossfade when 2nd image exists */}
-      <div className="relative aspect-[4/4.1] w-full overflow-hidden border-b-2 border-floof-brown bg-floof-ivory">
+      {/* Visual container with smooth hover crossfade & sheen sweep */}
+      <div className="floof-sheen-target relative aspect-[4/4.1] w-full overflow-hidden border-b-2 border-floof-brown bg-floof-ivory">
         <Link href={`/product/${product.slug}`} className="block h-full w-full relative">
           <FloofProductVisual
             src={product.primaryImage}
@@ -96,8 +125,9 @@ export function FloofProductCard({ product }: { product: Product }) {
 
         {/* Top right quick actions */}
         <div className="absolute right-3 top-3 z-10 flex flex-col gap-1.5">
-          <button
+          <motion.button
             type="button"
+            whileTap={shouldReduceMotion ? undefined : { scale: 0.82 }}
             onClick={handleWishlist}
             aria-label={wished ? "Remove from wishlist" : "Add to wishlist"}
             className={`inline-flex h-9 w-9 items-center justify-center rounded-full border-2 border-floof-brown shadow-retro-sm transition hover:scale-105 ${
@@ -107,15 +137,16 @@ export function FloofProductCard({ product }: { product: Product }) {
             }`}
           >
             <Heart className={`h-4 w-4 ${wished ? "fill-current" : ""}`} />
-          </button>
-          <button
+          </motion.button>
+          <motion.button
             type="button"
+            whileTap={shouldReduceMotion ? undefined : { scale: 0.85 }}
             onClick={() => openQuickView(product)}
             aria-label={`Quick view ${product.name}`}
             className="inline-flex h-9 w-9 items-center justify-center rounded-full border-2 border-floof-brown bg-floof-paper text-floof-brown shadow-retro-sm transition hover:scale-105 hover:bg-floof-yellow"
           >
             <Eye className="h-4 w-4" />
-          </button>
+          </motion.button>
         </div>
       </div>
 
@@ -203,27 +234,84 @@ export function FloofProductCard({ product }: { product: Product }) {
             </span>
           </div>
 
-          <div className="grid grid-cols-1 gap-2">
+          <div className="space-y-2">
             {isPriced && inStock ? (
-              <button
-                type="button"
-                onClick={handleAddToCart}
-                className={`w-full py-2.5 text-xs ${
-                  addedFeedback
-                    ? "inline-flex items-center justify-center gap-2 rounded-full border-2 border-floof-brown bg-floof-mint px-5 font-extrabold uppercase text-floof-brown shadow-retro-sm"
-                    : "floof-btn-primary"
-                }`}
-              >
-                {addedFeedback ? (
-                  <>
-                    <Check className="h-4 w-4" /> Added to Cart!
-                  </>
-                ) : (
-                  <>
-                    <ShoppingBag className="h-4 w-4" /> Add to Cart
-                  </>
-                )}
-              </button>
+              cartItem ? (
+                <>
+                  <div
+                    data-testid={`card-qty-bar-${product.slug}`}
+                    className="flex items-center justify-between gap-1.5 rounded-full border-2 border-floof-brown bg-floof-ivory px-1.5 py-1 shadow-retro-sm"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => updateQuantity(variant.id, cartItem.quantity - 1)}
+                      aria-label={`Decrease quantity of ${product.name}`}
+                      className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-floof-brown bg-floof-paper text-floof-brown hover:bg-floof-yellow transition"
+                    >
+                      <Minus className="h-3.5 w-3.5" />
+                    </button>
+                    <span className="font-mono text-xs font-black text-floof-plum">
+                      {cartItem.quantity} in cart
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => updateQuantity(variant.id, cartItem.quantity + 1)}
+                      disabled={cartItem.quantity >= (variant.availableStock || 99)}
+                      aria-label={`Increase quantity of ${product.name}`}
+                      className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-floof-brown bg-floof-paper text-floof-brown hover:bg-floof-yellow disabled:opacity-40 transition"
+                    >
+                      <Plus className="h-3.5 w-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleRemoveFromCart}
+                      aria-label={`Remove ${product.name} from cart`}
+                      className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-floof-brown bg-floof-red/15 text-floof-red hover:bg-floof-red hover:text-floof-cream transition"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                  <motion.button
+                    type="button"
+                    whileTap={shouldReduceMotion ? undefined : { scale: 0.96 }}
+                    onClick={handleBuyNow}
+                    className="w-full floof-btn-primary py-2 text-xs"
+                  >
+                    <Zap className="h-3.5 w-3.5" /> Buy Now
+                  </motion.button>
+                </>
+              ) : (
+                <div className="grid grid-cols-2 gap-2">
+                  <motion.button
+                    type="button"
+                    whileTap={shouldReduceMotion ? undefined : { scale: 0.95 }}
+                    onClick={handleAddToCart}
+                    className={`py-2.5 px-2 text-[11px] ${
+                      addedFeedback
+                        ? "inline-flex items-center justify-center gap-1 rounded-full border-2 border-floof-brown bg-floof-mint font-extrabold uppercase text-floof-brown shadow-retro-sm"
+                        : "floof-btn-secondary"
+                    }`}
+                  >
+                    {addedFeedback ? (
+                      <>
+                        <Check className="h-3.5 w-3.5" /> Added!
+                      </>
+                    ) : (
+                      <>
+                        <ShoppingBag className="h-3.5 w-3.5" /> Add
+                      </>
+                    )}
+                  </motion.button>
+                  <motion.button
+                    type="button"
+                    whileTap={shouldReduceMotion ? undefined : { scale: 0.95 }}
+                    onClick={handleBuyNow}
+                    className="floof-btn-primary py-2.5 px-2 text-[11px]"
+                  >
+                    <Zap className="h-3.5 w-3.5" /> Buy Now
+                  </motion.button>
+                </div>
+              )
             ) : (
               <Link
                 href={`/product/${product.slug}`}

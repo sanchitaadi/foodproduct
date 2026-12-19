@@ -199,7 +199,7 @@ class AdminOperationsController
         $rows = $pdo->query("SELECT ticket_number, full_name, email, phone, city, enquiry_type, order_id_ref, message, status, internal_notes, created_at FROM contact_enquiries ORDER BY created_at DESC")->fetchAll();
 
         header('Content-Type: text/csv; charset=UTF-8');
-        header('Content-Disposition: attachment; filename="floof-enquiries-' . date('Ymd-His') . '.csv"');
+        header('Content-Disposition: attachment; filename="primova-enquiries-' . date('Ymd-His') . '.csv"');
         $out = fopen('php://output', 'w');
         fputcsv($out, ['Ticket', 'Full Name', 'Email', 'Phone', 'City', 'Enquiry Type', 'Order ID', 'Message', 'Status', 'Internal Notes', 'Submitted At']);
         foreach ($rows as $r) {
@@ -577,7 +577,7 @@ class AdminOperationsController
         Auth::requireStaff($pdo, 'content.manage');
         $rows = $pdo->query("SELECT id, email, status, subscribed_at FROM newsletter_subscribers ORDER BY subscribed_at DESC")->fetchAll();
         header('Content-Type: text/csv; charset=UTF-8');
-        header('Content-Disposition: attachment; filename="floof-newsletter-' . date('Ymd-His') . '.csv"');
+        header('Content-Disposition: attachment; filename="primova-newsletter-' . date('Ymd-His') . '.csv"');
         $out = fopen('php://output', 'w');
         fputcsv($out, ['ID', 'Email', 'Status', 'Subscribed At']);
         foreach ($rows as $r) {
@@ -692,6 +692,12 @@ class AdminOperationsController
             Response::error('Name, valid email, password (min 8 chars), and staff role are required.', 422);
         }
 
+        $dup = $pdo->prepare("SELECT id FROM users WHERE email = :e LIMIT 1");
+        $dup->execute(['e' => $email]);
+        if ($dup->fetch()) {
+            Response::error('An account with this email already exists.', 409);
+        }
+
         $hash = password_hash($password, PASSWORD_BCRYPT);
         $pdo->prepare("INSERT INTO users (name, email, phone, password_hash, role, admin_role_id, status) VALUES (:n,:e,:p,:h,'staff',:rid,'active')")
             ->execute(['n' => $name, 'e' => $email, 'p' => $in['phone'] ?? null, 'h' => $hash, 'rid' => $roleId]);
@@ -715,6 +721,16 @@ class AdminOperationsController
 
         $roleId = isset($in['adminRoleId']) ? (int)$in['adminRoleId'] : (int)$ex['admin_role_id'];
         $status = in_array(($in['status'] ?? $ex['status']), ['active', 'inactive'], true) ? ($in['status'] ?? $ex['status']) : $ex['status'];
+
+        if ($id === (int)$admin['id'] && $status !== 'active') {
+            Response::error('You cannot deactivate your own active admin account.', 422);
+        }
+        if ((int)$ex['admin_role_id'] === 1 && $ex['status'] === 'active' && ($status !== 'active' || $roleId !== 1)) {
+            $supCount = (int)$pdo->query("SELECT COUNT(*) FROM users WHERE role = 'staff' AND admin_role_id = 1 AND status = 'active' AND deleted_at IS NULL")->fetchColumn();
+            if ($supCount <= 1) {
+                Response::error('At least one active Super Admin account must remain.', 422);
+            }
+        }
 
         $pdo->prepare("UPDATE users SET admin_role_id = :rid, status = :st WHERE id = :id")
             ->execute(['rid' => $roleId, 'st' => $status, 'id' => $id]);

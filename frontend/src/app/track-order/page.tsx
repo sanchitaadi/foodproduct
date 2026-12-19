@@ -48,7 +48,7 @@ function TrackOrderContent() {
           <h1 className="font-display text-4xl">Order Tracking</h1>
         </div>
         <p className="text-sm font-medium text-floof-brown/85">
-          Enter your Floof™ Order Number (e.g. from your Checkout confirmation) to view genuine
+          Enter your Primova Foods Order Number (e.g. from your Checkout confirmation) to view genuine
           fulfilment status and courier tracking details once dispatched.
         </p>
 

@@ -187,7 +187,7 @@ class CatalogController
                 ],
                 'brand' => [
                     'id' => (int)$row['brand_id'],
-                    'name' => $row['brand_name'] ?? 'Floof™',
+                    'name' => $row['brand_name'] ?? 'Primova Foods',
                     'legalEntity' => $row['brand_legal_entity'] ?? 'M/s Primova Foods',
                 ],
                 'badges' => $badgesByPid[$pid] ?? [],

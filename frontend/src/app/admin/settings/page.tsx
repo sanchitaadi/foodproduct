@@ -52,7 +52,7 @@ export default function AdminSettingsPage() {
       const fd = new FormData();
       fd.append("image", file);
       fd.append("image_role", "campaign");
-      fd.append("alt_text", "FLOOF™ Custom Logo");
+      fd.append("alt_text", "PRIMOVA FOODS Custom Logo");
       const res = await floofApi.adminUploadImage(fd, token);
       const url = String(res.image?.image_url || "");
       if (url) {
@@ -91,7 +91,7 @@ export default function AdminSettingsPage() {
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 items-center">
           <div>
             <label className="block font-mono text-[10px] font-black uppercase text-floof-brown/75 mb-1">
-              Custom Logo Image URL (leave empty to use vector Floof™ emblem)
+              Custom Logo Image URL (leave empty to use vector Primova Foods emblem)
             </label>
             <div className="flex gap-2">
               <input

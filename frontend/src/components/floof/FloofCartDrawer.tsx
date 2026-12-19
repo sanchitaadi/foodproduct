@@ -43,7 +43,12 @@ export function FloofCartDrawer() {
         <div className="flex items-center justify-between border-b-2 border-floof-brown bg-floof-plum px-5 py-4 text-floof-cream">
           <div className="flex items-center gap-2.5">
             <ShoppingBag className="h-5 w-5 text-floof-yellow" />
-            <h2 className="font-display text-xl tracking-wide">Your Floof™ Cart</h2>
+            <div>
+              <h2 className="font-display text-xl tracking-wide leading-none">Your Primova Cart</h2>
+              <p className="font-mono text-[9px] font-bold uppercase tracking-widest text-floof-yellow">
+                M/s Primova Foods
+              </p>
+            </div>
           </div>
           <button
             type="button"
@@ -159,8 +164,8 @@ export function FloofCartDrawer() {
             </div>
 
             <div className="rounded-xl border border-floof-brown/30 bg-floof-yellow/30 px-3 py-2 text-[11px] font-bold text-floof-brown">
-              Online payments are currently <strong>Coming Soon</strong>. Save your order request at
-              checkout!
+              <strong>Soon you will be able to buy online</strong> with M/s Primova Foods. Preview
+              checkout or save an order request!
             </div>
 
             <div className="grid grid-cols-2 gap-2.5 pt-1">

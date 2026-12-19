@@ -55,7 +55,7 @@ export default function AdminDashboardPage() {
   };
 
   if (loading || !data) {
-    return <div className="py-12 font-mono text-sm">Loading Floof™ Operations Overview...</div>;
+    return <div className="py-12 font-mono text-sm">Loading Primova Foods Operations Overview...</div>;
   }
 
   const { kpis, recentOrders, recentEnquiries, notifications, recentLogs } = data;
@@ -119,7 +119,7 @@ export default function AdminDashboardPage() {
             Operations Dashboard
           </h1>
           <p className="text-xs font-semibold text-floof-brown/75">
-            FLOOF™ by M/s Primova Foods • Live MySQL / MariaDB Control Center
+            M/s Primova Foods • Live MySQL / MariaDB Control Center
           </p>
         </div>
 

@@ -7,6 +7,8 @@ import { FloofFooter } from "./FloofFooter";
 import { FloofCartDrawer } from "./FloofCartDrawer";
 import { FloofQuickViewModal } from "./FloofQuickViewModal";
 import { FloofPreloader } from "./FloofPreloader";
+import { PageTransition } from "@/components/animation/PageTransition";
+import { CinematicScrollBar } from "@/components/animation/CinematicScrollBar";
 
 export function StorefrontChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname() || "/";
@@ -18,9 +20,12 @@ export function StorefrontChrome({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-screen flex flex-col bg-floof-cream floof-grain text-floof-brown">
+      <CinematicScrollBar />
       <FloofPreloader />
       <FloofHeader />
-      <main className="flex-1 flex flex-col">{children}</main>
+      <main className="flex-1 flex flex-col">
+        <PageTransition key={pathname}>{children}</PageTransition>
+      </main>
       <FloofFooter />
       <FloofCartDrawer />
       <FloofQuickViewModal />
