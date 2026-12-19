@@ -118,7 +118,7 @@ export function FloofHeader() {
         )}
 
         {/* Main Header Bar */}
-        <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between gap-2 px-3 sm:px-5 lg:h-[72px] xl:gap-4 xl:px-6">
+        <div className="mx-auto flex h-[68px] max-w-[1320px] items-center justify-between gap-2 px-3 sm:px-4 lg:h-[78px] xl:gap-3 xl:px-5">
           {/* Mobile Left: Hamburger Menu Button */}
           <div className="flex items-center lg:hidden">
             <button
@@ -135,7 +135,7 @@ export function FloofHeader() {
           <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 shrink-0" aria-label="Primary categories">
             <Link
               href="/shop"
-              className="whitespace-nowrap rounded-full border border-transparent px-2.5 xl:px-3 py-1.5 text-[11px] xl:text-xs font-extrabold uppercase tracking-wider text-floof-brown transition-all hover:border-floof-brown hover:bg-floof-yellow hover:shadow-retro-sm"
+              className="whitespace-nowrap rounded-full border border-transparent px-2.5 py-1.5 text-xs font-extrabold uppercase tracking-wider text-floof-brown transition-all hover:border-floof-brown hover:bg-floof-yellow hover:shadow-retro-sm"
             >
               Shop All
             </Link>
@@ -143,14 +143,14 @@ export function FloofHeader() {
               <Link
                 key={cat.href}
                 href={cat.href}
-                className="whitespace-nowrap rounded-full px-2 xl:px-2.5 py-1.5 text-[11px] xl:text-xs font-bold tracking-tight xl:tracking-normal text-floof-brown/90 transition-colors hover:bg-floof-pink/50 hover:text-floof-plum"
+                className="whitespace-nowrap rounded-full px-2.5 py-1.5 text-xs font-bold tracking-normal text-floof-brown/90 transition-colors hover:bg-floof-pink/50 hover:text-floof-plum"
               >
                 {cat.label}
               </Link>
             ))}
           </nav>
 
-          {/* Center Logo (Admin customizable override OR vector Primova Foods mark) */}
+          {/* Center Logo (Admin customizable override OR prominent vector Primova Foods mark) */}
           <Link
             href="/"
             aria-label="Primova Foods — Home"
@@ -160,7 +160,7 @@ export function FloofHeader() {
               <img
                 src={customLogoUrl}
                 alt="Primova Foods"
-                className="h-9 sm:h-10 w-auto object-contain"
+                className="h-11 sm:h-12 xl:h-14 w-auto object-contain"
               />
             ) : (
               <FloofLogo variant="plum" size="md" />
