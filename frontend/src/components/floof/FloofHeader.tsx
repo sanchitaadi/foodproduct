@@ -118,7 +118,7 @@ export function FloofHeader() {
         )}
 
         {/* Main Header Bar */}
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-3 sm:px-6 lg:h-[74px]">
+        <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between gap-2 px-3 sm:px-5 lg:h-[72px] xl:gap-4 xl:px-6">
           {/* Mobile Left: Hamburger Menu Button */}
           <div className="flex items-center lg:hidden">
             <button
@@ -132,10 +132,10 @@ export function FloofHeader() {
           </div>
 
           {/* Desktop Left Navigation */}
-          <nav className="hidden lg:flex items-center gap-1" aria-label="Primary categories">
+          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 shrink-0" aria-label="Primary categories">
             <Link
               href="/shop"
-              className="rounded-full border border-transparent px-3.5 py-2 text-xs font-extrabold uppercase tracking-wider text-floof-brown transition-all hover:border-floof-brown hover:bg-floof-yellow hover:shadow-retro-sm"
+              className="whitespace-nowrap rounded-full border border-transparent px-2.5 xl:px-3 py-1.5 text-[11px] xl:text-xs font-extrabold uppercase tracking-wider text-floof-brown transition-all hover:border-floof-brown hover:bg-floof-yellow hover:shadow-retro-sm"
             >
               Shop All
             </Link>
@@ -143,7 +143,7 @@ export function FloofHeader() {
               <Link
                 key={cat.href}
                 href={cat.href}
-                className="rounded-full px-3 py-2 text-xs font-bold tracking-wide text-floof-brown/90 transition-colors hover:bg-floof-pink/50 hover:text-floof-plum"
+                className="whitespace-nowrap rounded-full px-2 xl:px-2.5 py-1.5 text-[11px] xl:text-xs font-bold tracking-tight xl:tracking-normal text-floof-brown/90 transition-colors hover:bg-floof-pink/50 hover:text-floof-plum"
               >
                 {cat.label}
               </Link>
@@ -160,7 +160,7 @@ export function FloofHeader() {
               <img
                 src={customLogoUrl}
                 alt="Primova Foods"
-                className="h-9 sm:h-11 w-auto object-contain"
+                className="h-9 sm:h-10 w-auto object-contain"
               />
             ) : (
               <FloofLogo variant="plum" size="md" />
@@ -168,23 +168,23 @@ export function FloofHeader() {
           </Link>
 
           {/* Desktop Right Navigation & Utility Icons */}
-          <div className="flex items-center gap-1.5 sm:gap-2.5">
-            <div className="hidden xl:flex items-center gap-1 mr-1">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <div className="hidden xl:flex items-center gap-0.5 mr-1">
               <Link
                 href="/about"
-                className="rounded-full px-3 py-1.5 text-xs font-bold text-floof-brown hover:bg-floof-ivory"
+                className="whitespace-nowrap rounded-full px-2.5 py-1.5 text-xs font-bold text-floof-brown hover:bg-floof-ivory"
               >
                 About Us
               </Link>
               <Link
                 href="/track-order"
-                className="rounded-full px-3 py-1.5 text-xs font-bold text-floof-brown hover:bg-floof-ivory"
+                className="whitespace-nowrap rounded-full px-2.5 py-1.5 text-xs font-bold text-floof-brown hover:bg-floof-ivory"
               >
                 Track Order
               </Link>
               <Link
                 href="/contact"
-                className="rounded-full px-3 py-1.5 text-xs font-bold text-floof-brown hover:bg-floof-ivory"
+                className="whitespace-nowrap rounded-full px-2.5 py-1.5 text-xs font-bold text-floof-brown hover:bg-floof-ivory"
               >
                 Contact
               </Link>
@@ -194,7 +194,7 @@ export function FloofHeader() {
               type="button"
               onClick={() => setSearchOpen(true)}
               aria-label="Search products"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border-2 border-floof-brown bg-floof-ivory text-floof-brown shadow-retro-sm transition hover:-translate-y-0.5 hover:bg-floof-yellow"
+              className="inline-flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl border-2 border-floof-brown bg-floof-ivory text-floof-brown shadow-retro-sm transition hover:-translate-y-0.5 hover:bg-floof-yellow"
             >
               <Search className="h-4 w-4 sm:h-[18px] sm:w-[18px]" />
             </button>
@@ -202,7 +202,7 @@ export function FloofHeader() {
             <Link
               href={mounted && user ? (user.role === "staff" ? "/admin" : "/account") : "/account"}
               aria-label="Customer Account"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border-2 border-floof-brown bg-floof-ivory text-floof-brown shadow-retro-sm transition hover:-translate-y-0.5 hover:bg-floof-pink/70"
+              className="inline-flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl border-2 border-floof-brown bg-floof-ivory text-floof-brown shadow-retro-sm transition hover:-translate-y-0.5 hover:bg-floof-pink/70"
             >
               <UserIcon className="h-4 w-4 sm:h-[18px] sm:w-[18px]" />
             </Link>
@@ -211,7 +211,7 @@ export function FloofHeader() {
               type="button"
               onClick={openCart}
               aria-label="Open Cart"
-              className="relative inline-flex h-10 items-center gap-1.5 rounded-xl border-2 border-floof-brown bg-floof-red px-2.5 sm:px-3.5 text-floof-cream shadow-retro-sm transition hover:-translate-y-0.5 hover:bg-floof-orange hover:text-floof-brown"
+              className="relative inline-flex h-9 sm:h-10 items-center gap-1.5 whitespace-nowrap rounded-xl border-2 border-floof-brown bg-floof-red px-2.5 sm:px-3 text-floof-cream shadow-retro-sm transition hover:-translate-y-0.5 hover:bg-floof-orange hover:text-floof-brown"
             >
               <ShoppingBag className="h-4 w-4 sm:h-[18px] sm:w-[18px]" />
               <span className="hidden sm:inline font-mono text-xs font-bold uppercase">Cart</span>

@@ -17,10 +17,10 @@ export function FloofLogo({ variant = "plum", size = "md", className = "" }: Flo
 
   const sizeClass =
     size === "sm"
-      ? "h-8 sm:h-9"
+      ? "h-8"
       : size === "lg"
         ? "h-14 sm:h-16"
-        : "h-10 sm:h-12";
+        : "h-9 sm:h-10";
 
   const wrapperClass =
     variant === "sticker"
@@ -30,67 +30,67 @@ export function FloofLogo({ variant = "plum", size = "md", className = "" }: Flo
   return (
     <span className={`${wrapperClass} ${className}`}>
       <svg
-        viewBox="0 0 280 78"
+        viewBox="0 0 246 74"
         className={`${sizeClass} w-auto select-none`}
         role="img"
         aria-label="Primova Foods"
       >
         <text
-          x="10"
-          y="44"
+          x="4"
+          y="42"
           fill={fill}
           fontFamily="'Shrikhand', 'Fraunces', Georgia, serif"
-          fontSize="41"
+          fontSize="40"
           fontWeight="900"
-          letterSpacing="-0.8"
+          letterSpacing="-1"
         >
           Primova
         </text>
         <text
-          x="244"
-          y="22"
+          x="225"
+          y="20"
           fill={accentStar}
           fontFamily="'Plus Jakarta Sans', sans-serif"
-          fontSize="14"
+          fontSize="13"
           fontWeight="900"
         >
           ★
         </text>
         {/* Signature golden retro swoosh */}
         <path
-          d="M12 52 C 74 60, 165 60, 238 49"
+          d="M6 50 C 64 58, 150 58, 218 47"
           stroke={swooshFill}
-          strokeWidth="6"
+          strokeWidth="5.8"
           strokeLinecap="round"
           fill="none"
         />
         {/* 3 playful rays */}
         <path
-          d="M244 43 L255 37 M247 50 L261 49 M244 58 L255 62"
+          d="M224 41 L234 36 M227 48 L240 47 M224 55 L234 59"
           stroke={swooshFill}
-          strokeWidth="3.6"
+          strokeWidth="3.4"
           strokeLinecap="round"
         />
         {/* Crisp FOODS ribbon tag */}
         <rect
-          x="150"
-          y="55"
-          width="74"
-          height="19"
-          rx="9.5"
+          x="134"
+          y="53"
+          width="72"
+          height="18"
+          rx="9"
           fill={foodsBg}
           stroke="#38241E"
           strokeWidth="2"
         />
         <text
-          x="187"
-          y="68"
+          x="170"
+          y="65.5"
           textAnchor="middle"
           fill={foodsText}
           fontFamily="'Space Mono', monospace"
-          fontSize="11"
+          fontSize="10.5"
           fontWeight="900"
-          letterSpacing="2.2"
+          letterSpacing="2"
         >
           FOODS
         </text>
