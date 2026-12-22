@@ -93,7 +93,7 @@ export default function AdminStaffPage() {
       <div>
         <h1 className="font-display text-3xl text-floof-plum">Staff &amp; Role Permissions</h1>
         <p className="text-xs font-semibold text-floof-brown/75">
-          Manage Primova Foods staff accounts and role-based permission scopes.
+          Manage PRIMOVA Foods staff accounts and role-based permission scopes.
         </p>
       </div>
 

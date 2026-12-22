@@ -143,7 +143,7 @@ class AdminCatalogController
                 ->execute(['pid' => $pid, 'al' => $in['allergenSummary'] ?? null]);
             $pdo->prepare("INSERT INTO product_nutritional_facts (product_id, verification_status) VALUES (:pid, 'pending_final_label')")
                 ->execute(['pid' => $pid]);
-            $pdo->prepare("INSERT INTO product_labels (product_id, net_quantity, country_of_origin, consumer_care_details, vegetarian_symbol, verification_status) VALUES (:pid, :nq, 'India', 'M/s Primova Foods, 7/15 Roop Nagar, Delhi 110007, India | primovafoods@gmail.com | +91 70422 37770', 1, 'pending_final_label')")
+            $pdo->prepare("INSERT INTO product_labels (product_id, net_quantity, country_of_origin, consumer_care_details, vegetarian_symbol, verification_status) VALUES (:pid, :nq, 'India', 'M/s PRIMOVA Foods, 7/15 Roop Nagar, Delhi 110007, India | primovafoods@gmail.com | +91 70422 37770', 1, 'pending_final_label')")
                 ->execute(['pid' => $pid, 'nq' => $packLabel]);
 
             if (!empty($in['primaryImage'])) {
@@ -551,7 +551,7 @@ class AdminCatalogController
         $pdo->prepare("UPDATE brands SET name=:n, legal_entity=:le, tagline=:t, description=:d, is_active=:ia WHERE id=:id")
             ->execute([
                 'n' => trim((string)($in['name'] ?? 'Floof™')),
-                'le' => trim((string)($in['legal_entity'] ?? 'M/s Primova Foods')),
+                'le' => trim((string)($in['legal_entity'] ?? 'M/s PRIMOVA Foods')),
                 't' => $in['tagline'] ?? null,
                 'd' => $in['description'] ?? null,
                 'ia' => array_key_exists('is_active', $in) ? (!empty($in['is_active']) ? 1 : 0) : 1,

@@ -80,7 +80,7 @@ export default function AccountPage() {
       <div className="mx-auto max-w-xl px-4 py-16 text-center space-y-5">
         <div className="rounded-4xl border-3 border-floof-brown bg-floof-paper p-8 shadow-retro space-y-4">
           <UserIcon className="mx-auto h-12 w-12 text-floof-plum" />
-          <h1 className="font-display text-3xl text-floof-plum">Your Primova Foods Account</h1>
+          <h1 className="font-display text-3xl text-floof-plum">Your PRIMOVA Foods Account</h1>
           <p className="text-sm font-medium text-floof-brown/80">
             Sign in or register to view saved shipping addresses, your wishlist, and order tracking.
           </p>
@@ -223,7 +223,7 @@ export default function AccountPage() {
                 fulfilment updates.
               </p>
               <Link href="/shop" className="mt-4 floof-btn-primary text-xs">
-                Shop Primova Foods
+                Shop PRIMOVA Foods
               </Link>
             </div>
           ) : (

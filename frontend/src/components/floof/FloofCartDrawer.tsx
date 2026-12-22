@@ -44,9 +44,9 @@ export function FloofCartDrawer() {
           <div className="flex items-center gap-2.5">
             <ShoppingBag className="h-5 w-5 text-floof-yellow" />
             <div>
-              <h2 className="font-display text-xl tracking-wide leading-none">Your Primova Cart</h2>
+              <h2 className="font-display text-xl tracking-wide leading-none">Your PRIMOVA Cart</h2>
               <p className="font-mono text-[9px] font-bold uppercase tracking-widest text-floof-yellow">
-                M/s Primova Foods
+                M/s PRIMOVA Foods
               </p>
             </div>
           </div>
@@ -70,7 +70,7 @@ export function FloofCartDrawer() {
               <h3 className="font-display text-2xl text-floof-plum">Your cart is empty!</h3>
               <p className="mt-2 text-sm text-floof-brown/80">
                 Explore pancake mixes, milkshakes, mocktails, and snack seasonings crafted by
-                Primova Foods.
+                PRIMOVA Foods.
               </p>
               <Link href="/shop" onClick={closeCart} className="mt-5 floof-btn-primary text-xs">
                 Browse Shop All
@@ -164,7 +164,7 @@ export function FloofCartDrawer() {
             </div>
 
             <div className="rounded-xl border border-floof-brown/30 bg-floof-yellow/30 px-3 py-2 text-[11px] font-bold text-floof-brown">
-              <strong>Soon you will be able to buy online</strong> with M/s Primova Foods. Preview
+              <strong>Soon you will be able to buy online</strong> with M/s PRIMOVA Foods. Preview
               checkout or save an order request!
             </div>
 

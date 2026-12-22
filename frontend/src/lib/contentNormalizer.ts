@@ -22,7 +22,7 @@ export function normalizePageSections(raw: unknown): ContentSection[] {
     if (intro && typeof intro === "object") {
       out.push({
         id: "intro",
-        heading: String(intro.heading || "About Primova Foods"),
+        heading: String(intro.heading || "About PRIMOVA Foods"),
         body: [intro.lead, intro.body].filter(Boolean).join("\n\n"),
         highlightedLead: true,
       });

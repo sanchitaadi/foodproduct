@@ -317,7 +317,7 @@ export default function HomePage() {
               <div className="pt-2 text-center">
                 <MagneticButton strength={0.16}>
                   <Link href="/shop" className="floof-btn-primary text-xs px-8 py-3.5">
-                    View Full Primova Foods Catalogue ({products.length} Published SKUs) →
+                    View Full PRIMOVA Foods Catalogue ({products.length} Published SKUs) →
                   </Link>
                 </MagneticButton>
               </div>
@@ -444,16 +444,16 @@ export default function HomePage() {
             <div className="grid grid-cols-1 items-center gap-8 rounded-4xl border-[3px] border-floof-brown bg-floof-paper p-6 sm:p-10 shadow-retro lg:grid-cols-12">
               <ScrollReveal direction="right" className="lg:col-span-7 space-y-4">
                 <span className="font-mono text-xs font-black uppercase tracking-widest text-floof-red">
-                  Meet M/s Primova Foods
+                  Meet M/s PRIMOVA Foods
                 </span>
                 <h2 className="font-display text-3xl sm:text-4xl text-floof-plum">
-                  {sections.brand_intro?.heading || "Made for Real Kitchens by M/s Primova Foods"}
+                  {sections.brand_intro?.heading || "Made for Real Kitchens by M/s PRIMOVA Foods"}
                 </h2>
                 <p className="text-base leading-relaxed text-floof-brown/90">
                   <RichTextWithBold
                     text={
                       sections.brand_intro?.bodyText ||
-                      "Primova Foods is a food company based in New Delhi that makes flavour-forward products for young India. Everything starts with one question: is this as tasty as it can be?"
+                      "PRIMOVA Foods is a food company based in New Delhi that makes flavour-forward products for young India. Everything starts with one question: is this as tasty as it can be?"
                     }
                   />
                 </p>
@@ -464,7 +464,7 @@ export default function HomePage() {
                     </Link>
                   </MagneticButton>
                   <Link href="/contact" className="floof-btn-secondary text-xs">
-                    Contact Primova Foods
+                    Contact PRIMOVA Foods
                   </Link>
                 </div>
               </ScrollReveal>
@@ -473,7 +473,7 @@ export default function HomePage() {
                 <div className="group floof-sheen-target overflow-hidden rounded-2xl border-2 border-floof-brown bg-floof-cream shadow-retro-sm -rotate-1 transition-transform duration-300 hover:rotate-0">
                   <img
                     src="/images/floof/lifestyle/vanilla-cloud-pancake-delight-10.png"
-                    alt="Primova Foods Vanilla Cloud kitchen scene"
+                    alt="PRIMOVA Foods Vanilla Cloud kitchen scene"
                     loading="lazy"
                     className="h-44 w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
@@ -481,7 +481,7 @@ export default function HomePage() {
                 <div className="group floof-sheen-target overflow-hidden rounded-2xl border-2 border-floof-brown bg-floof-cream shadow-retro-sm rotate-1 transition-transform duration-300 hover:rotate-0">
                   <img
                     src="/images/floof/lifestyle/floof-choconana-pancake-breakfast-23.png"
-                    alt="Primova Foods Choconana pancake breakfast"
+                    alt="PRIMOVA Foods Choconana pancake breakfast"
                     loading="lazy"
                     className="h-44 w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
@@ -549,7 +549,7 @@ export default function HomePage() {
               <div className="lg:col-span-6 space-y-5">
                 <div className="hero-stagger inline-flex items-center gap-2 rounded-full border-2 border-floof-brown bg-floof-yellow px-4 py-1.5 font-mono text-xs font-black uppercase tracking-widest text-floof-brown shadow-retro-sm">
                   <Sparkles className="h-3.5 w-3.5 text-floof-red" />
-                  <span>M/s Primova Foods</span>
+                  <span>M/s PRIMOVA Foods</span>
                 </div>
 
                 <h1 className="hero-stagger font-display text-5xl sm:text-6xl xl:text-[4.6rem] leading-[0.95] tracking-tight text-floof-plum">
@@ -569,7 +569,7 @@ export default function HomePage() {
                 <p className="hero-stagger max-w-xl font-sans text-base sm:text-lg font-semibold leading-relaxed text-floof-brown/90">
                   {mainBanner?.subtitle ||
                     sections.hero?.bodyText ||
-                    "Primova Foods offers 28 products across four categories: pancake mixes, milkshake mixes, mocktail mixes and snack seasonings. Every recipe is egg-free and suitable for vegetarians."}
+                    "PRIMOVA Foods offers 28 products across four categories: pancake mixes, milkshake mixes, mocktail mixes and snack seasonings. Every recipe is egg-free and suitable for vegetarians."}
                 </p>
 
                 <div className="hero-stagger flex flex-wrap items-center gap-3.5 pt-1">
@@ -578,7 +578,7 @@ export default function HomePage() {
                       href={mainBanner?.cta_link || "/shop"}
                       className="floof-btn-primary text-sm px-7 py-3.5"
                     >
-                      {mainBanner?.cta_label || "Shop All Primova Foods"}
+                      {mainBanner?.cta_label || "Shop All PRIMOVA Foods"}
                       <ArrowRight className="h-4 w-4" />
                     </Link>
                   </MagneticButton>
@@ -660,7 +660,7 @@ export default function HomePage() {
                             heroSpotlightProduct?.primaryImage ||
                             "/images/floof/pancakes-bakes/vanilla-cloud-pancake-mix-pouch-5.png"
                           }
-                          alt={heroSpotlightProduct?.name || "Primova Foods Vanilla Cloud Pancake Mix"}
+                          alt={heroSpotlightProduct?.name || "PRIMOVA Foods Vanilla Cloud Pancake Mix"}
                           name={heroSpotlightProduct?.name || "Vanilla Cloud"}
                           plainName={heroSpotlightProduct?.plainName || "Classic Vanilla Pancake Mix"}
                           categorySlug={heroSpotlightProduct?.category.slug || "pancakes-bakes"}
@@ -730,7 +730,7 @@ export default function HomePage() {
 
       {error && (
         <div className="mx-auto mt-6 max-w-4xl rounded-2xl border-2 border-floof-red bg-floof-red/10 px-5 py-4 text-sm font-bold text-floof-red">
-          API Notice: {error}. Ensure the Primova Foods PHP backend is running to load live database
+          API Notice: {error}. Ensure the PRIMOVA Foods PHP backend is running to load live database
           catalogue records.
         </div>
       )}
@@ -753,7 +753,7 @@ export default function HomePage() {
             <h2 className="font-display text-3xl sm:text-5xl text-floof-plum">
               {data?.settings?.newsletter_heading ||
                 sections.newsletter?.heading ||
-                "First in line for Primova Foods drops"}
+                "First in line for PRIMOVA Foods drops"}
             </h2>
             <p className="mx-auto mt-2 max-w-xl text-sm sm:text-base font-semibold text-floof-brown/85">
               {data?.settings?.newsletter_subheading ||

@@ -93,7 +93,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   if (!mounted || !checkedSession || !adminUser || adminUser.role !== "staff") {
     return (
       <div className="min-h-screen flex items-center justify-center bg-[#180A14] text-floof-cream font-mono text-sm">
-        Verifying Primova Foods Admin session...
+        Verifying PRIMOVA Foods Admin session...
       </div>
     );
   }
@@ -194,7 +194,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               <Menu className="h-5 w-5" />
             </button>
             <span className="font-mono text-xs font-extrabold uppercase tracking-wider text-floof-plum">
-              M/s Primova Foods — Admin Console
+              M/s PRIMOVA Foods — Admin Console
             </span>
           </div>
           <span className="hidden sm:inline rounded-full border border-floof-brown/30 bg-floof-yellow/50 px-3 py-0.5 font-mono text-[10px] font-black uppercase">

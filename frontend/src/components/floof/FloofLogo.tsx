@@ -30,24 +30,24 @@ export function FloofLogo({ variant = "plum", size = "md", className = "" }: Flo
   return (
     <span className={`${wrapperClass} ${className}`}>
       <svg
-        viewBox="0 0 240 72"
+        viewBox="0 0 254 72"
         className={`${sizeClass} w-auto select-none`}
         role="img"
-        aria-label="Primova Foods"
+        aria-label="PRIMOVA FOODS"
       >
         <text
           x="3"
-          y="41"
+          y="40"
           fill={fill}
           fontFamily="'Shrikhand', 'Fraunces', Georgia, serif"
-          fontSize="41"
+          fontSize="35"
           fontWeight="900"
-          letterSpacing="-1"
+          letterSpacing="0.4"
         >
-          Primova
+          PRIMOVA
         </text>
         <text
-          x="220"
+          x="232"
           y="19"
           fill={accentStar}
           fontFamily="'Plus Jakarta Sans', sans-serif"
@@ -58,7 +58,7 @@ export function FloofLogo({ variant = "plum", size = "md", className = "" }: Flo
         </text>
         {/* Signature golden retro swoosh */}
         <path
-          d="M5 49 C 62 57, 146 57, 214 46"
+          d="M5 49 C 68 57, 158 57, 226 46"
           stroke={swooshFill}
           strokeWidth="6"
           strokeLinecap="round"
@@ -66,16 +66,16 @@ export function FloofLogo({ variant = "plum", size = "md", className = "" }: Flo
         />
         {/* 3 playful rays */}
         <path
-          d="M220 40 L230 35 M223 47 L236 46 M220 54 L230 58"
+          d="M232 40 L243 35 M235 47 L249 46 M232 54 L243 58"
           stroke={swooshFill}
           strokeWidth="3.5"
           strokeLinecap="round"
         />
         {/* Crisp FOODS ribbon tag */}
         <rect
-          x="130"
+          x="140"
           y="51"
-          width="76"
+          width="78"
           height="19"
           rx="9.5"
           fill={foodsBg}
@@ -83,7 +83,7 @@ export function FloofLogo({ variant = "plum", size = "md", className = "" }: Flo
           strokeWidth="2"
         />
         <text
-          x="168"
+          x="179"
           y="64"
           textAnchor="middle"
           fill={foodsText}

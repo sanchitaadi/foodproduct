@@ -150,16 +150,16 @@ export function FloofHeader() {
             ))}
           </nav>
 
-          {/* Center Logo (Admin customizable override OR prominent vector Primova Foods mark) */}
+          {/* Center Logo (Admin customizable override OR prominent vector PRIMOVA Foods mark) */}
           <Link
             href="/"
-            aria-label="Primova Foods — Home"
+            aria-label="PRIMOVA Foods — Home"
             className="flex shrink-0 items-center justify-center py-0.5 transition-transform hover:scale-105"
           >
             {customLogoUrl ? (
               <img
                 src={customLogoUrl}
-                alt="Primova Foods"
+                alt="PRIMOVA Foods"
                 className="h-11 sm:h-12 xl:h-14 w-auto object-contain"
               />
             ) : (
@@ -245,7 +245,7 @@ export function FloofHeader() {
 
             <div className="mt-5 flex flex-col gap-2">
               <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-floof-plum">
-                Shop Primova Foods
+                Shop PRIMOVA Foods
               </p>
               <Link
                 href="/shop"
@@ -272,7 +272,7 @@ export function FloofHeader() {
                 Brand &amp; Support
               </p>
               {[
-                { label: "About Primova Foods", href: "/about" },
+                { label: "About PRIMOVA Foods", href: "/about" },
                 { label: "Contact Us", href: "/contact" },
                 { label: "Track Order", href: "/track-order" },
                 { label: "Customer Account", href: "/account" },
@@ -290,7 +290,7 @@ export function FloofHeader() {
             </div>
 
             <div className="mt-auto pt-6 text-xs text-floof-brown/75">
-              <p className="font-bold text-floof-plum">M/s Primova Foods — New Delhi, India.</p>
+              <p className="font-bold text-floof-plum">M/s PRIMOVA Foods — New Delhi, India.</p>
               <p>7/15 Roop Nagar, Delhi 110007, India</p>
             </div>
           </div>
@@ -331,7 +331,7 @@ export function FloofHeader() {
             <div className="mt-4 max-h-[60vh] space-y-2.5 overflow-y-auto pr-1">
               {searchResults.length === 0 ? (
                 <p className="py-8 text-center text-sm font-semibold text-floof-brown/70">
-                  No Primova Foods products match &ldquo;{query}&rdquo;.
+                  No PRIMOVA Foods products match &ldquo;{query}&rdquo;.
                 </p>
               ) : (
                 searchResults.map((p) => (

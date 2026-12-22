@@ -104,7 +104,7 @@ async function request<T>(
     json = text ? (JSON.parse(text) as Record<string, unknown>) : {};
   } catch {
     // Static hosts (e.g., Netlify) return HTML 404/405 for /api/v1/* routes.
-    // Switch seamlessly to the bundled Primova Foods static snapshot + localStorage engine.
+    // Switch seamlessly to the bundled PRIMOVA Foods static snapshot + localStorage engine.
     staticFallbackActive = true;
     return handleStaticApiRequest<T>(path, options);
   }

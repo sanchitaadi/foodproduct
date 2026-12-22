@@ -52,7 +52,7 @@ export default function AdminCategoriesPage() {
         <div>
           <h1 className="font-display text-3xl text-floof-plum">Product Categories</h1>
           <p className="text-xs font-semibold text-floof-brown/75">
-            Four official Primova Foods lines across all 28 products.
+            Four official PRIMOVA Foods lines across all 28 products.
           </p>
         </div>
         <button

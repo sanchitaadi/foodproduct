@@ -101,7 +101,7 @@ export function FloofHorizontalGallery({
               <div className="floof-sheen-target relative aspect-[4/3.6] overflow-hidden rounded-2xl bg-floof-cream border border-floof-brown/20">
                 <img
                   src={resolveAssetUrl(item.image_url)}
-                  alt={item.caption || item.title || "Primova Foods kitchen photography"}
+                  alt={item.caption || item.title || "PRIMOVA Foods kitchen photography"}
                   loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-108"
                 />
@@ -116,7 +116,7 @@ export function FloofHorizontalGallery({
               </div>
               <div className="px-1.5 pt-2.5 pb-1">
                 <p className="font-display text-base text-floof-plum truncate">
-                  {item.title || "Primova Foods Moment"}
+                  {item.title || "PRIMOVA Foods Moment"}
                 </p>
                 {item.caption && (
                   <p className="mt-0.5 text-xs font-semibold text-floof-brown/75 line-clamp-1">
@@ -181,7 +181,7 @@ export function FloofHorizontalGallery({
                     </span>
                   )}
                   <h3 className="font-display text-2xl sm:text-3xl text-floof-plum">
-                    {activeItem.title || "Primova Foods Gallery"}
+                    {activeItem.title || "PRIMOVA Foods Gallery"}
                   </h3>
                   {activeItem.caption && (
                     <p className="text-sm font-medium leading-relaxed text-floof-brown/85">

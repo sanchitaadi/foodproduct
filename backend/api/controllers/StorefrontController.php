@@ -200,7 +200,7 @@ class StorefrontController
         $ticket = 'FLF-ENQ-' . strtoupper(bin2hex(random_bytes(3)));
         $recipient = Env::get('MAIL_TO_ENQUIRIES', 'primovafoods@gmail.com');
 
-        $mailBody = "New Primova Foods Website Contact Enquiry ({$ticket})\n\n"
+        $mailBody = "New PRIMOVA Foods Website Contact Enquiry ({$ticket})\n\n"
             . "Full Name: {$fullName}\n"
             . "Email Address: {$email}\n"
             . "Phone Number: {$phone}\n"
@@ -209,7 +209,7 @@ class StorefrontController
             . "Order ID: " . ($orderIdRef !== '' ? $orderIdRef : 'N/A') . "\n\n"
             . "Message:\n{$message}\n";
 
-        $dispatched = Response::dispatchMail($recipient, "[Primova Foods Enquiry {$ticket}] {$enquiryType} - {$fullName}", $mailBody);
+        $dispatched = Response::dispatchMail($recipient, "[PRIMOVA Foods Enquiry {$ticket}] {$enquiryType} - {$fullName}", $mailBody);
 
         $stmt = $pdo->prepare("
             INSERT INTO contact_enquiries (ticket_number, full_name, email, phone, city, enquiry_type, order_id_ref, message, status, email_dispatched, ip_address)
@@ -258,7 +258,7 @@ class StorefrontController
         ");
         $stmt->execute(['email' => $email]);
 
-        Response::ok(['message' => 'Subscribed to Primova Foods updates!']);
+        Response::ok(['message' => 'Subscribed to PRIMOVA Foods updates!']);
     }
 
     public static function checkShipping(): void

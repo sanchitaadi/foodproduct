@@ -39,7 +39,7 @@ export default function LoginPage() {
           </div>
           <h1 className="font-display text-3xl text-floof-plum">Customer Sign In</h1>
           <p className="text-xs font-semibold text-floof-brown/75">
-            Access your Primova Foods wishlist, saved addresses, and order tracking history.
+            Access your PRIMOVA Foods wishlist, saved addresses, and order tracking history.
           </p>
         </div>
 
@@ -89,7 +89,7 @@ export default function LoginPage() {
         </form>
 
         <div className="border-t border-floof-brown/15 pt-4 text-center text-xs font-bold">
-          New to Primova Foods?{" "}
+          New to PRIMOVA Foods?{" "}
           <Link href="/register" className="text-floof-red hover:underline inline-flex items-center gap-1">
             Create an account <ArrowRight className="h-3.5 w-3.5" />
           </Link>

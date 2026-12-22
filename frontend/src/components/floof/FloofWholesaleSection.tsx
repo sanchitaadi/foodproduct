@@ -90,7 +90,7 @@ export function FloofWholesaleSection({ section }: { section?: HomepageSectionCo
             </h2>
             <p className="mx-auto max-w-2xl text-sm font-semibold text-floof-brown/90">
               {section?.bodyText ||
-                "Starting in Delhi and expanding across India—partner with M/s Primova Foods for retail shelves, café beverage programs, mocktail mixers, or corporate gifting."}
+                "Starting in Delhi and expanding across India—partner with M/s PRIMOVA Foods for retail shelves, café beverage programs, mocktail mixers, or corporate gifting."}
             </p>
           </div>
 

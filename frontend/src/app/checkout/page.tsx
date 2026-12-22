@@ -130,13 +130,13 @@ export default function CheckoutPage() {
     storefrontData?.settings?.payment_coming_soon_title || "Soon You Will Be Able To Buy";
   const paymentBannerMessage =
     storefrontData?.settings?.payment_coming_soon_message ||
-    "Online payments for M/s Primova Foods are launching shortly. Soon you will be able to buy directly online! No card, UPI, or netbanking charges are processed right now.";
+    "Online payments for M/s PRIMOVA Foods are launching shortly. Soon you will be able to buy directly online! No card, UPI, or netbanking charges are processed right now.";
 
   const handleProceedToPayment = () => {
     setShowPaymentBanner(true);
     addToast(
       paymentBannerTitle,
-      "Online checkout for M/s Primova Foods is launching soon.",
+      "Online checkout for M/s PRIMOVA Foods is launching soon.",
       "info"
     );
     setTimeout(() => {
@@ -192,7 +192,7 @@ export default function CheckoutPage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <span className="font-mono text-xs font-black uppercase tracking-widest text-floof-red">
-            M/s Primova Foods • Checkout
+            M/s PRIMOVA Foods • Checkout
           </span>
           <h1 className="font-display text-4xl sm:text-5xl text-floof-plum">Checkout</h1>
         </div>
@@ -221,7 +221,7 @@ export default function CheckoutPage() {
             <div className="space-y-2">
               <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-floof-brown bg-floof-plum px-3.5 py-1 font-mono text-[11px] font-black uppercase tracking-widest text-floof-yellow shadow-retro-sm">
                 <Sparkles className="h-3.5 w-3.5" />
-                M/s Primova Foods • Payment Preview
+                M/s PRIMOVA Foods • Payment Preview
               </span>
               <h2 className="font-display text-3xl sm:text-4xl text-floof-plum leading-tight">
                 {paymentBannerTitle}
@@ -251,7 +251,7 @@ export default function CheckoutPage() {
         <div className="rounded-3xl border-2 border-floof-brown bg-floof-paper p-10 text-center shadow-retro space-y-4">
           <h2 className="font-display text-2xl text-floof-plum">Your cart is empty</h2>
           <p className="text-sm text-floof-brown/80">
-            Add priced Primova Foods items before proceeding to checkout.
+            Add priced PRIMOVA Foods items before proceeding to checkout.
           </p>
           <Link href="/shop" className="floof-btn-primary text-xs">
             Browse Products
@@ -516,7 +516,7 @@ export default function CheckoutPage() {
 
               <p className="flex items-center justify-center gap-1.5 text-[11px] font-bold text-floof-brown/75">
                 <ShieldCheck className="h-4 w-4 text-emerald-700" />
-                M/s Primova Foods • Soon you will be able to buy online. No card or UPI collected.
+                M/s PRIMOVA Foods • Soon you will be able to buy online. No card or UPI collected.
               </p>
             </div>
           </div>

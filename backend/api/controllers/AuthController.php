@@ -111,7 +111,7 @@ class AuthController
 
             Response::dispatchMail(
                 $user['email'],
-                'Primova Foods Password Reset Request',
+                'PRIMOVA Foods Password Reset Request',
                 "Hello {$user['name']},\n\nUse this password reset code within 30 minutes:\n{$rawToken}\n\nIf you did not request this, ignore this email."
             );
         }

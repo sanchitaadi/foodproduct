@@ -477,7 +477,7 @@ export default function AdminProductsPage() {
 
       {/* Product Rows */}
       {loading ? (
-        <div className="py-10 font-mono text-sm">Loading Primova Foods catalogue...</div>
+        <div className="py-10 font-mono text-sm">Loading PRIMOVA Foods catalogue...</div>
       ) : (
         <div className="space-y-3">
           {visible.map((p) => (

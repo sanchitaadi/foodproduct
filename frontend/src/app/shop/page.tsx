@@ -92,9 +92,9 @@ function ShopAllContent() {
       {/* Header Banner */}
       <div className="mb-8 rounded-4xl border-3 border-floof-brown bg-floof-paper p-6 sm:p-9 shadow-retro bg-halftone-cream">
         <span className="font-mono text-xs font-black uppercase tracking-widest text-floof-red">
-          M/s Primova Foods
+          M/s PRIMOVA Foods
         </span>
-        <h1 className="mt-1 font-display text-4xl sm:text-5xl text-floof-plum">Shop All Primova Foods</h1>
+        <h1 className="mt-1 font-display text-4xl sm:text-5xl text-floof-plum">Shop All PRIMOVA Foods</h1>
         <p className="mt-2 max-w-2xl text-sm sm:text-base font-medium text-floof-brown/85">
           Browse our entire pantry lineup across Pancakes &amp; Bakes, Milkshake Mixes, Mocktail
           Mixes, and Snack Seasonings. Proposed product names remain in draft review until client
@@ -247,7 +247,7 @@ function ShopAllContent() {
         <div className="rounded-3xl border-2 border-floof-brown bg-floof-paper p-12 text-center shadow-retro">
           <h2 className="font-display text-2xl text-floof-plum">No matching products found</h2>
           <p className="mt-2 text-sm text-floof-brown/75">
-            Try clearing a filter or searching for another Primova Foods flavour.
+            Try clearing a filter or searching for another PRIMOVA Foods flavour.
           </p>
         </div>
       ) : (

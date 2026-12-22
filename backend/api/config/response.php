@@ -50,7 +50,7 @@ class Response
     public static function dispatchMail(string $to, string $subject, string $bodyText): bool
     {
         $fromAddr = Env::get('MAIL_FROM_ADDRESS', 'no-reply@primovafoods.com');
-        $fromName = Env::get('MAIL_FROM_NAME', 'Floof by Primova Foods');
+        $fromName = Env::get('MAIL_FROM_NAME', 'Floof by PRIMOVA Foods');
         $mode = Env::get('MAIL_MODE', 'mail');
 
         $logDir = dirname(__DIR__, 2) . '/storage/logs';
@@ -74,7 +74,7 @@ class Response
             "From: {$fromName} <{$fromAddr}>",
             "Reply-To: {$fromAddr}",
             'Content-Type: text/plain; charset=UTF-8',
-            'X-Mailer: Floof-Primova-PHP/' . PHP_VERSION,
+            'X-Mailer: Floof-PRIMOVA-PHP/' . PHP_VERSION,
         ]);
 
         return @mail($to, $subject, $bodyText, $headers);

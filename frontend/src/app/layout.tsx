@@ -4,9 +4,9 @@ import { StorefrontChrome } from "@/components/floof/StorefrontChrome";
 import ToastContainer from "@/components/common/ToastContainer";
 
 export const metadata: Metadata = {
-  title: "Primova Foods — Big Flavour. Zero Fuss.",
+  title: "PRIMOVA Foods — Big Flavour. Zero Fuss.",
   description:
-    "M/s Primova Foods crafts instant pancake mixes, milkshake mixes, zero-proof mocktail & summer mixes, and snack seasonings for Indian kitchens.",
+    "M/s PRIMOVA Foods crafts instant pancake mixes, milkshake mixes, zero-proof mocktail & summer mixes, and snack seasonings for Indian kitchens.",
 };
 
 export default function RootLayout({

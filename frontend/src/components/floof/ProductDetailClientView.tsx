@@ -19,7 +19,7 @@ import {
   Zap,
 } from "lucide-react";
 import { floofApi, resolveAssetUrl } from "@/lib/api";
-import { calculateDiscountPercent, formatIndianDate, formatPricePaise } from "@/lib/formatters";
+import { formatIndianDate, formatPricePaise } from "@/lib/formatters";
 import { useCart } from "@/hooks/useCart";
 import { useWishlist } from "@/hooks/useWishlist";
 import { useCustomerAuth } from "@/hooks/useCustomerAuth";
@@ -130,7 +130,7 @@ export function ProductDetailClientView({ slugFromRoute }: { slugFromRoute?: str
     return (
       <div className="mx-auto max-w-2xl px-4 py-16 text-center">
         <h1 className="font-display text-3xl text-floof-plum">Product Not Found</h1>
-        <p className="mt-2 text-sm text-floof-brown/80">{error || "This Primova Foods SKU could not be loaded."}</p>
+        <p className="mt-2 text-sm text-floof-brown/80">{error || "This PRIMOVA Foods SKU could not be loaded."}</p>
         <Link href="/shop" className="mt-6 floof-btn-primary text-xs">
           <ArrowLeft className="h-4 w-4" /> Browse Shop All
         </Link>
@@ -142,7 +142,6 @@ export function ProductDetailClientView({ slugFromRoute }: { slugFromRoute?: str
   const isPriced =
     variant?.pricePaise !== null && variant?.pricePaise !== undefined && variant.pricePaise > 0;
   const inStock = (variant?.availableStock ?? 0) > 0;
-  const discountPct = calculateDiscountPercent(variant?.mrpPaise, variant?.pricePaise);
   const activeImage = product.images[selectedImageIdx]?.imageUrl ?? product.primaryImage;
   const wished = isInWishlist(product.id);
 
@@ -275,7 +274,7 @@ export function ProductDetailClientView({ slugFromRoute }: { slugFromRoute?: str
                 {product.category.name}
               </Link>
               <span className="rounded-full border border-floof-brown bg-floof-ivory px-3 py-0.5 font-mono text-[11px] font-black uppercase text-floof-plum">
-                M/s Primova Foods
+                M/s PRIMOVA Foods
               </span>
               {product.labelInfo.vegetarianSymbol && <VegSymbol label />}
             </div>
@@ -340,16 +339,6 @@ export function ProductDetailClientView({ slugFromRoute }: { slugFromRoute?: str
                       <span className="font-mono text-3xl font-black text-floof-plum">
                         {formatPricePaise(variant.pricePaise)}
                       </span>
-                      {variant.mrpPaise && variant.mrpPaise > (variant.pricePaise || 0) && (
-                        <span className="font-mono text-sm text-floof-brown/50 line-through">
-                          MRP {formatPricePaise(variant.mrpPaise)}
-                        </span>
-                      )}
-                      {discountPct !== null && (
-                        <span className="rounded-full bg-floof-red px-2.5 py-0.5 font-mono text-xs font-bold text-floof-cream">
-                          SAVE {discountPct}%
-                        </span>
-                      )}
                     </div>
                   ) : (
                     <div className="inline-flex items-center gap-2 rounded-xl border border-floof-brown/40 bg-floof-cream px-3 py-1.5 font-mono text-xs font-extrabold text-floof-brown">
@@ -748,7 +737,7 @@ export function ProductDetailClientView({ slugFromRoute }: { slugFromRoute?: str
             required
             value={reviewComment}
             onChange={(e) => setReviewComment(e.target.value)}
-            placeholder="Share your experience preparing or tasting this Primova Foods product..."
+            placeholder="Share your experience preparing or tasting this PRIMOVA Foods product..."
             className="w-full rounded-xl border-2 border-floof-brown bg-floof-ivory px-3 py-2 text-sm font-semibold"
           />
           <button

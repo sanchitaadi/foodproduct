@@ -9,6 +9,7 @@ import { FloofQuickViewModal } from "./FloofQuickViewModal";
 import { FloofPreloader } from "./FloofPreloader";
 import { PageTransition } from "@/components/animation/PageTransition";
 import { CinematicScrollBar } from "@/components/animation/CinematicScrollBar";
+import { RetroCursorAndPopups } from "@/components/animation/RetroCursorAndPopups";
 
 export function StorefrontChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname() || "/";
@@ -20,6 +21,7 @@ export function StorefrontChrome({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-screen flex flex-col bg-floof-cream floof-grain text-floof-brown">
+      <RetroCursorAndPopups />
       <CinematicScrollBar />
       <FloofPreloader />
       <FloofHeader />

@@ -91,7 +91,7 @@ export default function AdminSettingsPage() {
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 items-center">
           <div>
             <label className="block font-mono text-[10px] font-black uppercase text-floof-brown/75 mb-1">
-              Custom Logo Image URL (leave empty to use vector Primova Foods emblem)
+              Custom Logo Image URL (leave empty to use vector PRIMOVA Foods emblem)
             </label>
             <div className="flex gap-2">
               <input

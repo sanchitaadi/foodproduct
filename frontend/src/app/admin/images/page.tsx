@@ -210,7 +210,7 @@ export default function AdminImagesPage() {
               <div className="aspect-square overflow-hidden rounded-xl border border-floof-brown/20 bg-floof-ivory p-2 flex items-center justify-center">
                 <img
                   src={resolveAssetUrl(img.image_url)}
-                  alt={img.alt_text || "Primova Foods asset"}
+                  alt={img.alt_text || "PRIMOVA Foods asset"}
                   loading="lazy"
                   className="max-h-full max-w-full object-contain"
                 />

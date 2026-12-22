@@ -7,7 +7,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { Check, Eye, Heart, Minus, Plus, ShoppingBag, Trash2, Zap } from "lucide-react";
 import type { Product } from "@/types/floof";
 import { resolveAssetUrl } from "@/lib/api";
-import { calculateDiscountPercent, formatPricePaise } from "@/lib/formatters";
+import { formatPricePaise } from "@/lib/formatters";
 import { useCart } from "@/hooks/useCart";
 import { useWishlist } from "@/hooks/useWishlist";
 import { useCustomerAuth } from "@/hooks/useCustomerAuth";
@@ -40,7 +40,6 @@ export function FloofProductCard({ product }: { product: Product }) {
   const isPriced =
     variant?.pricePaise !== null && variant?.pricePaise !== undefined && variant.pricePaise > 0;
   const inStock = (variant?.availableStock ?? 0) > 0;
-  const discountPct = calculateDiscountPercent(variant?.mrpPaise, variant?.pricePaise);
   const wished = isInWishlist(product.id);
   const secondaryImg = product.images[1]?.imageUrl ?? null;
   const cartItem = mounted && variant ? items.find((i) => i.variantId === variant.id) : undefined;
@@ -113,14 +112,9 @@ export function FloofProductCard({ product }: { product: Product }) {
           )}
         </Link>
 
-        {/* Top left Veg mark & Discount */}
+        {/* Top left Veg mark */}
         <div className="absolute left-3 top-3 z-10 flex items-center gap-1.5">
           {product.labelInfo.vegetarianSymbol && <VegSymbol />}
-          {discountPct !== null && (
-            <span className="rounded-full border border-floof-brown bg-floof-red px-2 py-0.5 font-mono text-[10px] font-black text-floof-cream shadow-xs">
-              -{discountPct}%
-            </span>
-          )}
         </div>
 
         {/* Top right quick actions */}
@@ -218,11 +212,6 @@ export function FloofProductCard({ product }: { product: Product }) {
                 <span className="font-mono text-lg font-black text-floof-plum">
                   {formatPricePaise(variant.pricePaise)}
                 </span>
-                {variant.mrpPaise && variant.mrpPaise > (variant.pricePaise || 0) && (
-                  <span className="font-mono text-xs text-floof-brown/50 line-through">
-                    {formatPricePaise(variant.mrpPaise)}
-                  </span>
-                )}
               </div>
             ) : (
               <span className="rounded-lg border border-floof-brown/30 bg-floof-cream px-2 py-1 font-mono text-[10px] font-bold text-floof-brown">

@@ -38,7 +38,7 @@ export function PolicyDraftView({ slug }: { slug: string }) {
       <div className="rounded-4xl border-3 border-floof-brown bg-floof-paper p-6 sm:p-9 shadow-retro">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-floof-brown bg-floof-cream px-3 py-1 font-mono text-[11px] font-black uppercase text-floof-plum">
-            <FileText className="h-3.5 w-3.5" /> M/s Primova Foods Legal &amp; Policy CMS
+            <FileText className="h-3.5 w-3.5" /> M/s PRIMOVA Foods Legal &amp; Policy CMS
           </span>
 
           {isDraft ? (
@@ -65,7 +65,7 @@ export function PolicyDraftView({ slug }: { slug: string }) {
         {isDraft && (
           <div className="mt-5 rounded-2xl border-2 border-floof-brown bg-floof-yellow/40 p-4 text-xs sm:text-sm font-semibold text-floof-brown">
             {page?.clientApprovalNote ||
-              "Final legal policy wording has not yet been supplied by M/s Primova Foods. This editable CMS draft template can be completed and published in the Admin Panel."}
+              "Final legal policy wording has not yet been supplied by M/s PRIMOVA Foods. This editable CMS draft template can be completed and published in the Admin Panel."}
           </div>
         )}
       </div>

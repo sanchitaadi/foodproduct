@@ -244,7 +244,7 @@ class CartOrderController
 
             $pdo->prepare("
                 INSERT INTO order_status_history (order_id, status, note)
-                VALUES (:oid, 'placed', 'Order request saved. Online payments are currently Coming Soon; M/s Primova Foods team will confirm payment & dispatch.')
+                VALUES (:oid, 'placed', 'Order request saved. Online payments are currently Coming Soon; M/s PRIMOVA Foods team will confirm payment & dispatch.')
             ")->execute(['oid' => $orderId]);
 
             $pdo->prepare("

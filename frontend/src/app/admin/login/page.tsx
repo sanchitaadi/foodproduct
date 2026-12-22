@@ -37,11 +37,11 @@ export default function AdminLoginPage() {
             <FloofLogo variant="sticker" size="md" />
           </div>
           <div className="inline-flex items-center gap-1.5 rounded-full bg-floof-yellow/15 border border-floof-yellow/40 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-floof-yellow">
-            <ShieldCheck className="h-3.5 w-3.5" /> Primova Foods RBAC Console
+            <ShieldCheck className="h-3.5 w-3.5" /> PRIMOVA Foods RBAC Console
           </div>
           <h1 className="font-display text-3xl text-floof-cream">Admin Sign In</h1>
           <p className="text-xs text-floof-cream/70">
-            Authorized M/s Primova Foods staff only. Customer accounts are strictly blocked.
+            Authorized M/s PRIMOVA Foods staff only. Customer accounts are strictly blocked.
           </p>
         </div>
 
@@ -94,7 +94,7 @@ export default function AdminLoginPage() {
 
         <div className="border-t border-white/10 pt-4 text-center text-xs text-floof-cream/65">
           <Link href="/" className="hover:text-floof-yellow underline">
-            ← Return to Primova Foods Storefront
+            ← Return to PRIMOVA Foods Storefront
           </Link>
         </div>
       </div>

@@ -17,7 +17,7 @@ const DEFAULT_BENEFITS: BrandBenefitItem[] = [
     number: "02",
     title: "ZERO BOWL PANCAKE FORMAT",
     description:
-      "Pour into the reusable Primova Foods shaker, add cold milk, shake smooth, and pour straight onto the pan—almost zero dishes to wash.",
+      "Pour into the reusable PRIMOVA Foods shaker, add cold milk, shake smooth, and pour straight onto the pan—almost zero dishes to wash.",
     accentColor: "#F4B9B1",
   },
   {

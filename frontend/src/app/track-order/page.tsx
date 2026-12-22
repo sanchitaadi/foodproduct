@@ -48,7 +48,7 @@ function TrackOrderContent() {
           <h1 className="font-display text-4xl">Order Tracking</h1>
         </div>
         <p className="text-sm font-medium text-floof-brown/85">
-          Enter your Primova Foods Order Number (e.g. from your Checkout confirmation) to view genuine
+          Enter your PRIMOVA Foods Order Number (e.g. from your Checkout confirmation) to view genuine
           fulfilment status and courier tracking details once dispatched.
         </p>
 
@@ -81,7 +81,7 @@ function TrackOrderContent() {
               Order Request Saved ({order.order_number}) — Online Payments Coming Soon
             </p>
             <p className="mt-0.5 text-xs">
-              M/s Primova Foods has recorded your request without processing an online payment. You
+              M/s PRIMOVA Foods has recorded your request without processing an online payment. You
               can revisit this page anytime to track real status updates.
             </p>
           </div>
@@ -149,7 +149,7 @@ function TrackOrderContent() {
             ) : (
               <p className="text-xs italic text-floof-brown/75">
                 Courier name, AWB number, and live tracking link will appear here only after M/s
-                Primova Foods dispatches your parcel.
+                PRIMOVA Foods dispatches your parcel.
               </p>
             )}
           </div>

@@ -15,9 +15,9 @@ const DEFAULT_STAGES: TimelineStage[] = [
     stepNumber: "ACT 01",
     label: "THE SPARK • NEW DELHI",
     title: "BUILT AROUND FLAVOUR FIRST",
-    subtitle: "M/s Primova Foods Origin",
+    subtitle: "M/s PRIMOVA Foods Origin",
     description:
-      "Primova Foods started with a simple observation: India had plenty of ready mixes and seasonings, but very few tasted the way young India actually wanted. Every Primova Foods recipe is egg-free and 100% vegetarian.",
+      "PRIMOVA Foods started with a simple observation: India had plenty of ready mixes and seasonings, but very few tasted the way young India actually wanted. Every PRIMOVA Foods recipe is egg-free and 100% vegetarian.",
     imageUrl: "/images/floof/lifestyle/vanilla-cloud-pancake-delight-10.png",
     highlights: ["100% Vegetarian", "Made in New Delhi"],
   },
@@ -28,7 +28,7 @@ const DEFAULT_STAGES: TimelineStage[] = [
     title: "THE ZERO-BOWL PANCAKE RITUAL",
     subtitle: "Pancakes & Mug Cake",
     description:
-      "Our pancake mixes are made to be cooked with milk for a richer café finish. Pour into the reusable Primova Foods shaker, add milk, shake until smooth, and pour straight onto a warm pan.",
+      "Our pancake mixes are made to be cooked with milk for a richer café finish. Pour into the reusable PRIMOVA Foods shaker, add milk, shake until smooth, and pour straight onto a warm pan.",
     imageUrl: "/images/floof/pancakes-bakes/floof-choconana-pancake-mix-pouch-20.png",
     highlights: ["No Mixing Bowl", "Egg-Free Recipes"],
   },

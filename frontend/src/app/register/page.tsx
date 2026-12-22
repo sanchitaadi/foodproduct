@@ -33,7 +33,7 @@ export default function RegisterPage() {
         phone: phone.trim() || undefined,
         password,
       });
-      addToast("Account created!", `Welcome to Primova Foods, ${user.name}`, "success");
+      addToast("Account created!", `Welcome to PRIMOVA Foods, ${user.name}`, "success");
       router.push("/account");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not register account.");

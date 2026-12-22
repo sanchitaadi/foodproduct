@@ -72,7 +72,7 @@ export default function CartPage() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <span className="font-mono text-xs font-black uppercase tracking-widest text-floof-red">
-            M/s Primova Foods • Shopping Bag
+            M/s PRIMOVA Foods • Shopping Bag
           </span>
           <h1 className="font-display text-4xl sm:text-5xl text-floof-plum">Your Cart</h1>
         </div>
@@ -86,7 +86,7 @@ export default function CartPage() {
           <ShoppingBag className="mx-auto h-12 w-12 text-floof-plum" />
           <h2 className="font-display text-3xl text-floof-plum">Your cart is currently empty</h2>
           <p className="mx-auto max-w-md text-sm text-floof-brown/80">
-            Browse Primova Foods Pancake Mixes, Milkshake Mixes, Mocktail Mixes, and Snack Seasonings to
+            Browse PRIMOVA Foods Pancake Mixes, Milkshake Mixes, Mocktail Mixes, and Snack Seasonings to
             fill your pantry bag.
           </p>
           <Link href="/shop" className="floof-btn-primary text-xs">
@@ -252,7 +252,7 @@ export default function CartPage() {
               </div>
 
               <div className="rounded-xl border border-floof-brown/30 bg-floof-yellow/35 p-3 text-xs font-bold text-floof-brown">
-                M/s Primova Foods • <strong>Soon you will be able to buy online</strong> — proceed
+                M/s PRIMOVA Foods • <strong>Soon you will be able to buy online</strong> — proceed
                 to Checkout to view the payment notice or record an order request.
               </div>
 

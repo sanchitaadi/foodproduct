@@ -1,5 +1,5 @@
 /**
- * Primova Foods — Seamless Static Snapshot + LocalStorage Backend Engine
+ * PRIMOVA Foods — Seamless Static Snapshot + LocalStorage Backend Engine
  * Automatically activates ONLY when hosted on a static-only host (e.g., Netlify)
  * where the PHP 8.2 + MySQL REST API (/api/v1) is not running.
  * On cPanel / live PHP servers, real PHP + MySQL endpoints are always used.
@@ -108,7 +108,7 @@ interface StaticDbState {
   }>;
 }
 
-const STORAGE_KEY = "primova-static-db-v2";
+const STORAGE_KEY = "primova-static-db-v3";
 const ALL_ADMIN_PERMISSIONS = [
   "dashboard.view",
   "products.manage",
@@ -168,7 +168,7 @@ async function getDb(): Promise<StaticDbState> {
       const raw = window.localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw) as StaticDbState;
-        if (parsed && parsed.version === 2 && Array.isArray(parsed.products) && parsed.products.length > 0) {
+        if (parsed && parsed.version === 3 && Array.isArray(parsed.products) && parsed.products.length > 0) {
           memoryDb = parsed;
           return memoryDb;
         }
@@ -187,7 +187,7 @@ async function getDb(): Promise<StaticDbState> {
   });
 
   const db: StaticDbState = {
-    version: 2,
+    version: 3,
     products: snap.allProducts || snap.bootstrap.products || [],
     categories: snap.bootstrap.categories || [],
     banners: snap.bootstrap.banners || [],
@@ -220,9 +220,9 @@ async function getDb(): Promise<StaticDbState> {
     notifications: [
       {
         id: 1,
-        title: "Primova Foods Static Preview Active",
+        title: "PRIMOVA Foods Static Preview Active",
         message:
-          "Viewing Primova Foods in browser-backed preview mode. Edits save locally in this browser; deploy to cPanel for shared live MySQL storage.",
+          "Viewing PRIMOVA Foods in browser-backed preview mode. Edits save locally in this browser; deploy to cPanel for shared live MySQL storage.",
         category: "system",
         link: "/admin/products",
         is_read: 0,
@@ -492,7 +492,7 @@ export async function handleStaticApiRequest<T>(
     return {
       ticketNumber: ticket,
       recipientEmail: "primovafoods@gmail.com",
-      message: `Thank you ${fullName}. Your enquiry has been recorded under ticket ${ticket} for M/s Primova Foods (primovafoods@gmail.com).`,
+      message: `Thank you ${fullName}. Your enquiry has been recorded under ticket ${ticket} for M/s PRIMOVA Foods (primovafoods@gmail.com).`,
     } as unknown as T;
   }
 
@@ -513,7 +513,7 @@ export async function handleStaticApiRequest<T>(
       });
     }
     saveDb(db);
-    return { message: "Subscribed to Primova Foods updates!" } as unknown as T;
+    return { message: "Subscribed to PRIMOVA Foods updates!" } as unknown as T;
   }
 
   if (method === "GET" && pathname === "/shipping/check") {
@@ -633,7 +633,7 @@ export async function handleStaticApiRequest<T>(
           id: 1,
           order_id: orderId,
           status: "placed",
-          note: "Order request recorded with M/s Primova Foods (Online payments coming soon).",
+          note: "Order request recorded with M/s PRIMOVA Foods (Online payments coming soon).",
           created_at: now,
         },
       ],
@@ -834,7 +834,7 @@ export async function handleStaticApiRequest<T>(
     };
     db.reviews.unshift(review);
     saveDb(db);
-    return { message: "Review submitted for Primova Foods moderation!" } as unknown as T;
+    return { message: "Review submitted for PRIMOVA Foods moderation!" } as unknown as T;
   }
 
   // ---------------- ADMIN PREVIEW API ----------------
@@ -848,7 +848,7 @@ export async function handleStaticApiRequest<T>(
       return {
         token: "static-admin-token",
         user: makeStaffUser(),
-        message: "Signed in to Primova Foods Admin (Preview Mode).",
+        message: "Signed in to PRIMOVA Foods Admin (Preview Mode).",
       } as unknown as T;
     }
     throw new ApiError("Invalid staff credentials.", 401);
