@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { Instagram, Lock, Mail, MapPin, Phone, ShieldAlert, Youtube } from "lucide-react";
 import { FloofLogo } from "./FloofLogo";
@@ -19,7 +19,18 @@ export function FloofFooter() {
   const grievanceFull =
     s?.footer_grievance_officer ||
     `${s?.grievance_officer_name || "Priyanshi Garg"}, ${s?.grievance_officer_title || "Founder"}`;
-  const copyrightLine = s?.footer_copyright || s?.copyright_line || "© 2027 M/s PRIMOVA Foods. All rights reserved.";
+  const START_YEAR = 2026;
+  const [currentYear, setCurrentYear] = useState<number>(START_YEAR);
+
+  useEffect(() => {
+    const yr = new Date().getFullYear();
+    if (yr >= START_YEAR) {
+      setCurrentYear(yr);
+    }
+  }, []);
+
+  const yearDisplay =
+    currentYear > START_YEAR ? `${START_YEAR} - ${currentYear}` : `${currentYear}`;
   const customLogo = s?.brand_logo_url ? resolveAssetUrl(s.brand_logo_url) : "";
   const instagram = (s?.social_instagram || "").trim();
   const youtube = (s?.social_youtube || "").trim();
@@ -233,7 +244,18 @@ export function FloofFooter() {
         </div>
 
         <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-floof-cream/20 pt-6 text-center text-xs sm:flex-row sm:text-left">
-          <p className="font-semibold text-floof-cream/90">{copyrightLine}</p>
+          <p className="font-semibold text-floof-cream/90 leading-relaxed">
+            Copyright © {yearDisplay} M/s PRIMOVA Foods | Developed By{" "}
+            <a
+              href="https://bashank.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-extrabold text-floof-yellow underline decoration-floof-yellow/70 underline-offset-4 hover:text-white transition-colors"
+            >
+              Bashank InfoTech
+            </a>{" "}
+            | All rights reserved.
+          </p>
           <div className="flex flex-wrap items-center justify-center gap-3 sm:justify-end">
             <p className="font-mono text-[11px] uppercase tracking-wider text-floof-yellow">
               Online Payments Coming Soon • Pan-India D2C
