@@ -1,8 +1,12 @@
-# FLOOF(TM) BY M/S PRIMOVA FOODS — cPanel Apache / LiteSpeed Configuration
+# M/S PRIMOVA FOODS — Hostinger / cPanel Apache & LiteSpeed Configuration
 Options -Indexes
 
 <IfModule mod_rewrite.c>
     RewriteEngine On
+
+    # Forward Authorization header cleanly to PHP on Hostinger LiteSpeed / FastCGI
+    RewriteCond %{HTTP:Authorization} ^(.*)
+    RewriteRule .* - [e=HTTP_AUTHORIZATION:%1]
 
     # Never expose dotfiles, environment secrets, SQL dumps, logs, or storage internals
     RewriteRule ^(\.env|storage/|database/|.*\.sql$|.*\.log$) - [F,L,NC]

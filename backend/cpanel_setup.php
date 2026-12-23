@@ -1,6 +1,6 @@
 <?php
 /**
- * FLOOF(TM) BY M/S PRIMOVA FOODS — cPanel 1-Click Setup & Database Installer
+ * M/S PRIMOVA FOODS — Hostinger / cPanel 1-Click Setup & Database Installer
  * Security Warning: Delete or restrict this file immediately after completing setup!
  */
 declare(strict_types=1);
@@ -152,8 +152,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['run_setup'])) {
             // Write .env cleanly
             $appSecret = bin2hex(random_bytes(32));
             $escapedPass = str_replace('"', '\\"', $dbPass);
-            $envContent = "# FLOOF(TM) BY M/S PRIMOVA FOODS — PRODUCTION ENV\n"
-                . "APP_NAME=\"Floof by M/s Primova Foods\"\n"
+            $envContent = "# M/S PRIMOVA FOODS — PRODUCTION ENV\n"
+                . "APP_NAME=\"M/s PRIMOVA FOODS\"\n"
                 . "APP_ENV=production\n"
                 . "APP_URL={$siteUrl}\n"
                 . "FRONTEND_URL={$siteUrl}\n"
@@ -166,20 +166,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['run_setup'])) {
                 . "APP_SECRET={$appSecret}\n"
                 . "MAIL_TO_ENQUIRIES=primovafoods@gmail.com\n"
                 . "MAIL_FROM_ADDRESS=no-reply@" . preg_replace('#^https?://(www\.)?#i', '', $siteUrl) . "\n"
-                . "MAIL_FROM_NAME=\"Floof by Primova Foods\"\n"
+                . "MAIL_FROM_NAME=\"M/s PRIMOVA FOODS\"\n"
                 . "MAIL_MODE=mail\n";
 
             if (@file_put_contents($envPath, $envContent) !== false) {
                 @chmod($envPath, 0600);
-                $details[] = 'Generated backend/.env with unique 64-char APP_SECRET.';
+                $details[] = 'Generated .env with unique 64-char APP_SECRET.';
             } else {
-                $details[] = 'Could not write backend/.env automatically; copy .env.example to .env manually.';
+                $details[] = 'Could not write .env automatically; copy .env.example to .env manually.';
             }
 
             @mkdir(__DIR__ . '/storage/uploads', 0755, true);
             @mkdir(__DIR__ . '/storage/logs', 0755, true);
 
-            $message = 'Floof™ by M/s Primova Foods backend setup completed! Delete cpanel_setup.php immediately for security.';
+            $message = 'M/s PRIMOVA FOODS backend setup completed! Delete cpanel_setup.php and database/ immediately for security.';
             $messageType = 'success';
         } catch (Throwable $e) {
             $message = 'Setup error: ' . $e->getMessage();
@@ -193,7 +193,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['run_setup'])) {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Floof™ by Primova Foods — cPanel Setup</title>
+  <title>M/s PRIMOVA FOODS — Hostinger / cPanel Setup</title>
   <style>
     body { font-family: system-ui, -apple-system, sans-serif; background: #FFF1D2; color: #38241E; margin: 0; padding: 32px 16px; }
     .card { max-width: 680px; margin: 0 auto; background: #FFFFFF; border: 3px solid #38241E; border-radius: 24px; padding: 32px; box-shadow: 8px 8px 0 #38241E; }
