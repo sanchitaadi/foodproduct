@@ -19,8 +19,10 @@ export function FloofFooter() {
   const grievanceFull =
     s?.footer_grievance_officer ||
     `${s?.grievance_officer_name || "Priyanshi Garg"}, ${s?.grievance_officer_title || "Founder"}`;
-  const START_YEAR = 2026;
-  const [currentYear, setCurrentYear] = useState<number>(START_YEAR);
+  const START_YEAR = 2017;
+  const [currentYear, setCurrentYear] = useState<number>(() =>
+    Math.max(START_YEAR, new Date().getFullYear())
+  );
 
   useEffect(() => {
     const yr = new Date().getFullYear();
@@ -29,8 +31,7 @@ export function FloofFooter() {
     }
   }, []);
 
-  const yearDisplay =
-    currentYear > START_YEAR ? `${START_YEAR} - ${currentYear}` : `${currentYear}`;
+  const yearDisplay = `${START_YEAR} - ${currentYear}`;
   const customLogo = s?.brand_logo_url ? resolveAssetUrl(s.brand_logo_url) : "";
   const instagram = (s?.social_instagram || "").trim();
   const youtube = (s?.social_youtube || "").trim();
@@ -245,7 +246,7 @@ export function FloofFooter() {
 
         <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-floof-cream/20 pt-6 text-center text-xs sm:flex-row sm:text-left">
           <p className="font-semibold text-floof-cream/90 leading-relaxed">
-            Copyright © {yearDisplay} M/s PRIMOVA Foods | Developed By{" "}
+            Copyright © <span suppressHydrationWarning>{yearDisplay}</span> PRIMOVA Foods | Developed By{" "}
             <a
               href="https://bashank.com"
               target="_blank"
